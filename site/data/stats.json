@@ -1,13 +1,13 @@
 {
- "generated": "2026-11-28T14:15:54.707749+00:00",
+ "generated": "2026-11-28T21:18:55.880205+00:00",
  "sponsors": 119978,
- "sponsors_checked": 107167,
- "boards": 3384,
- "jobs": 20162,
- "companies": 2067,
+ "sponsors_checked": 109788,
+ "boards": 3405,
+ "jobs": 20344,
+ "companies": 2077,
  "quality": {
-  "hidden_by_pay": 65,
-  "hidden_by_employer_profile": 91,
+  "hidden_by_pay": 74,
+  "hidden_by_employer_profile": 95,
   "review": [
    {
     "phrase": "back of house nandoca",
@@ -184,7 +184,7 @@
     "phrase": "engineering supervisor",
     "jobs": 2,
     "example": "Engineering Supervisor",
-    "company": "Arriva UK Bus",
+    "company": "Arriva",
     "auto": true
    },
    {
@@ -206,6 +206,13 @@
     "jobs": 2,
     "example": "Assistant Maintenance Supervisor (Offshore) - Floating Production Storage & Offloading Facility",
     "company": "vGroup International",
+    "auto": true
+   },
+   {
+    "phrase": "care field supervisor",
+    "jobs": 2,
+    "example": "Care Field Supervisor",
+    "company": "GoodOaks Homecare",
     "auto": true
    },
    {
@@ -258,6 +265,20 @@
     "auto": true
    },
    {
+    "phrase": "executive assistant",
+    "jobs": 1,
+    "example": "Executive Assistant",
+    "company": "Greene King",
+    "auto": true
+   },
+   {
+    "phrase": "ceo executive assistant",
+    "jobs": 1,
+    "example": "CEO Executive Assistant",
+    "company": "Greene King",
+    "auto": true
+   },
+   {
     "phrase": "night transport supervisor",
     "jobs": 1,
     "example": "Nights Transport Supervisor",
@@ -279,17 +300,10 @@
     "auto": true
    },
    {
-    "phrase": "executive assistant",
+    "phrase": "seasonal supervisor",
     "jobs": 1,
-    "example": "Executive Assistant",
-    "company": "Greene King",
-    "auto": true
-   },
-   {
-    "phrase": "ceo executive assistant",
-    "jobs": 1,
-    "example": "CEO Executive Assistant",
-    "company": "Greene King",
+    "example": "Seasonal Supervisor",
+    "company": "Mulberry Co (Design)",
     "auto": true
    },
    {
@@ -297,13 +311,6 @@
     "jobs": 1,
     "example": "Accounts Payable Assistant - Property (FTC)",
     "company": "Mountain Warehouse",
-    "auto": true
-   },
-   {
-    "phrase": "seasonal supervisor",
-    "jobs": 1,
-    "example": "Seasonal Supervisor",
-    "company": "Mulberry Co (Design)",
     "auto": true
    },
    {
@@ -349,17 +356,24 @@
     "auto": true
    },
    {
-    "phrase": "luxury skincare advisor",
-    "jobs": 1,
-    "example": "Luxury Skincare Advisor",
-    "company": "Space NK",
-    "auto": true
+    "phrase": "visiting care professional",
+    "jobs": 66,
+    "example": "Visiting Care Professional (Domiciliary)",
+    "company": "GoodOaks Homecare",
+    "auto": false
    },
    {
     "phrase": "assistant manager",
     "jobs": 41,
     "example": "Assistant Manager",
     "company": "Aramark",
+    "auto": false
+   },
+   {
+    "phrase": "live",
+    "jobs": 41,
+    "example": "Live-in Care Assistant",
+    "company": "Cera Care",
     "auto": false
    },
    {
@@ -420,7 +434,7 @@
    },
    {
     "phrase": "customer experience manager",
-    "jobs": 12,
+    "jobs": 11,
     "example": "Customer Experience Manager",
     "company": "J Sainsbury",
     "auto": false
@@ -461,6 +475,13 @@
     "auto": false
    },
    {
+    "phrase": "care coordinator",
+    "jobs": 9,
+    "example": "Care Coordinator",
+    "company": "GoodOaks Homecare",
+    "auto": false
+   },
+   {
     "phrase": "assistant general manager",
     "jobs": 8,
     "example": "Assistant General Manager | Durham",
@@ -492,7 +513,7 @@
     "phrase": "shift fitter",
     "jobs": 6,
     "example": "Shift Fitter",
-    "company": "Arriva UK Bus",
+    "company": "Arriva",
     "auto": false
    },
    {
@@ -555,7 +576,7 @@
     "phrase": "site operation manager",
     "jobs": 4,
     "example": "Site Operations Manager - London East",
-    "company": "Arriva UK Bus",
+    "company": "Arriva",
     "auto": false
    },
    {
@@ -573,10 +594,10 @@
     "auto": false
    },
    {
-    "phrase": "human resource business partner",
+    "phrase": "head of dei",
     "jobs": 4,
-    "example": "HR Business Partner - Aintree",
-    "company": "Pladis (UK)",
+    "example": "Head of DEI - Belfast",
+    "company": "Stagecoach Holdings",
     "auto": false
    },
    {
@@ -594,6 +615,13 @@
     "auto": false
    },
    {
+    "phrase": "human resource business partner",
+    "jobs": 4,
+    "example": "HR Business Partner - Aintree",
+    "company": "Pladis (UK)",
+    "auto": false
+   },
+   {
     "phrase": "lead online manager",
     "jobs": 4,
     "example": "Lead Online Manager",
@@ -606,64 +634,36 @@
     "example": "Lead Customer Experience Manager",
     "company": "J Sainsbury",
     "auto": false
-   },
-   {
-    "phrase": "instrument technician",
-    "jobs": 4,
-    "example": "Instrument Technician for Floating Production Storage & Offloading Facility",
-    "company": "vGroup International",
-    "auto": false
-   },
-   {
-    "phrase": "cargo operator",
-    "jobs": 4,
-    "example": "Cargo Operator for Floating Production Storage & Offloading Facility",
-    "company": "vGroup International",
-    "auto": false
-   },
-   {
-    "phrase": "pumpman",
-    "jobs": 4,
-    "example": "Pumpman for Product Tanker \u2013 mid February (Hiring Office: India)",
-    "company": "vGroup International",
-    "auto": false
-   },
-   {
-    "phrase": "4th engineer",
-    "jobs": 4,
-    "example": "4th Engineer for Tanker Crude (Hiring Office: Ukraine)",
-    "company": "vGroup International",
-    "auto": false
    }
   ],
   "signals": {
-   "ns": 411,
-   "pt": 1340,
-   "hr": 363,
-   "tmp": 108
+   "ns": 475,
+   "pt": 1363,
+   "hr": 452,
+   "tmp": 112
   }
  },
  "eligibility": {
-  "eligible": 3736,
-  "shortage_list": 398,
-  "unlikely": 4912,
+  "eligible": 3740,
+  "shortage_list": 400,
+  "unlikely": 5011,
   "removed_by_owner": 13,
-  "unlabelled": 11103
+  "unlabelled": 11180
  },
  "sources": {
   "Ashby": 1952,
-  "BambooHR": 683,
+  "BambooHR": 685,
   "Breezy": 290,
   "Greenhouse": 4258,
   "Lever": 722,
-  "Oracle": 845,
-  "Personio": 137,
-  "Pinpoint": 2210,
+  "Oracle": 830,
+  "Personio": 138,
+  "Pinpoint": 2213,
   "Recruitee": 214,
   "SmartRecruiters": 3760,
-  "Teamtailor": 1916,
+  "Teamtailor": 2066,
   "Workable": 6,
-  "Workday": 3169
+  "Workday": 3210
  },
  "suggestions_unmatched": [
   "SLB",
@@ -714,12 +714,12 @@
   "J Sainsbury Plc": {
    "sponsor": "J Sainsbury Plc",
    "boards": 1,
-   "jobs": 288
+   "jobs": 274
   },
   "JPMorgan Chase Bank": {
    "sponsor": "JPMorgan Chase Bank, National Association",
    "boards": 1,
-   "jobs": 557
+   "jobs": 556
   },
   "Kpler": {
    "sponsor": "Kpler Limited",
