@@ -1,12 +1,12 @@
 {
- "generated": "2026-11-27T22:19:34.200152+00:00",
+ "generated": "2026-11-28T14:15:54.707749+00:00",
  "sponsors": 119978,
- "sponsors_checked": 104404,
- "boards": 3371,
- "jobs": 20072,
- "companies": 2061,
+ "sponsors_checked": 107167,
+ "boards": 3384,
+ "jobs": 20162,
+ "companies": 2067,
  "quality": {
-  "hidden_by_pay": 68,
+  "hidden_by_pay": 65,
   "hidden_by_employer_profile": 91,
   "review": [
    {
@@ -184,7 +184,7 @@
     "phrase": "engineering supervisor",
     "jobs": 2,
     "example": "Engineering Supervisor",
-    "company": "Arriva",
+    "company": "Arriva UK Bus",
     "auto": true
    },
    {
@@ -258,20 +258,6 @@
     "auto": true
    },
    {
-    "phrase": "executive assistant",
-    "jobs": 1,
-    "example": "Executive Assistant",
-    "company": "Greene King",
-    "auto": true
-   },
-   {
-    "phrase": "ceo executive assistant",
-    "jobs": 1,
-    "example": "CEO Executive Assistant",
-    "company": "Greene King",
-    "auto": true
-   },
-   {
     "phrase": "night transport supervisor",
     "jobs": 1,
     "example": "Nights Transport Supervisor",
@@ -290,6 +276,20 @@
     "jobs": 1,
     "example": "Service Desk Supervisor",
     "company": "InPost",
+    "auto": true
+   },
+   {
+    "phrase": "executive assistant",
+    "jobs": 1,
+    "example": "Executive Assistant",
+    "company": "Greene King",
+    "auto": true
+   },
+   {
+    "phrase": "ceo executive assistant",
+    "jobs": 1,
+    "example": "CEO Executive Assistant",
+    "company": "Greene King",
     "auto": true
    },
    {
@@ -378,7 +378,7 @@
    },
    {
     "phrase": "general manager",
-    "jobs": 23,
+    "jobs": 25,
     "example": "General Manager | Birmingham",
     "company": "Blank Street",
     "auto": false
@@ -492,7 +492,7 @@
     "phrase": "shift fitter",
     "jobs": 6,
     "example": "Shift Fitter",
-    "company": "Arriva",
+    "company": "Arriva UK Bus",
     "auto": false
    },
    {
@@ -555,7 +555,14 @@
     "phrase": "site operation manager",
     "jobs": 4,
     "example": "Site Operations Manager - London East",
-    "company": "Arriva",
+    "company": "Arriva UK Bus",
+    "auto": false
+   },
+   {
+    "phrase": "hotel staff",
+    "jobs": 4,
+    "example": "Hotel Staff",
+    "company": "Greene King",
     "auto": false
    },
    {
@@ -566,10 +573,10 @@
     "auto": false
    },
    {
-    "phrase": "lead customer experience manager",
+    "phrase": "human resource business partner",
     "jobs": 4,
-    "example": "Lead Customer Experience Manager",
-    "company": "J Sainsbury",
+    "example": "HR Business Partner - Aintree",
+    "company": "Pladis (UK)",
     "auto": false
    },
    {
@@ -584,6 +591,20 @@
     "jobs": 4,
     "example": "Supply Nursery Educator",
     "company": "Storal Learning",
+    "auto": false
+   },
+   {
+    "phrase": "lead online manager",
+    "jobs": 4,
+    "example": "Lead Online Manager",
+    "company": "J Sainsbury",
+    "auto": false
+   },
+   {
+    "phrase": "lead customer experience manager",
+    "jobs": 4,
+    "example": "Lead Customer Experience Manager",
+    "company": "J Sainsbury",
     "auto": false
    },
    {
@@ -613,56 +634,36 @@
     "example": "4th Engineer for Tanker Crude (Hiring Office: Ukraine)",
     "company": "vGroup International",
     "auto": false
-   },
-   {
-    "phrase": "human resource business partner",
-    "jobs": 4,
-    "example": "HR Business Partner - Aintree",
-    "company": "Pladis (UK)",
-    "auto": false
-   },
-   {
-    "phrase": "kitchen assistant care home",
-    "jobs": 3,
-    "example": "Kitchen Assistant Care Home",
-    "company": "Advantage Angels",
-    "auto": false
-   },
-   {
-    "phrase": "administrator",
-    "jobs": 3,
-    "example": "Administrator",
-    "company": "Aramark",
-    "auto": false
    }
   ],
   "signals": {
    "ns": 411,
-   "pt": 1316,
-   "hr": 336,
-   "tmp": 110
+   "pt": 1340,
+   "hr": 363,
+   "tmp": 108
   }
  },
  "eligibility": {
-  "eligible": 3734,
-  "shortage_list": 400,
-  "unlikely": 4856,
+  "eligible": 3736,
+  "shortage_list": 398,
+  "unlikely": 4912,
   "removed_by_owner": 13,
-  "unlabelled": 11069
+  "unlabelled": 11103
  },
  "sources": {
-  "Ashby": 1951,
-  "BambooHR": 685,
-  "Breezy": 288,
+  "Ashby": 1952,
+  "BambooHR": 683,
+  "Breezy": 290,
   "Greenhouse": 4258,
   "Lever": 722,
-  "Oracle": 853,
+  "Oracle": 845,
   "Personio": 137,
-  "Pinpoint": 2209,
+  "Pinpoint": 2210,
   "Recruitee": 214,
-  "SmartRecruiters": 3759,
-  "Teamtailor": 1881,
-  "Workday": 3115
+  "SmartRecruiters": 3760,
+  "Teamtailor": 1916,
+  "Workable": 6,
+  "Workday": 3169
  },
  "suggestions_unmatched": [
   "SLB",
@@ -713,12 +714,12 @@
   "J Sainsbury Plc": {
    "sponsor": "J Sainsbury Plc",
    "boards": 1,
-   "jobs": 293
+   "jobs": 288
   },
   "JPMorgan Chase Bank": {
    "sponsor": "JPMorgan Chase Bank, National Association",
    "boards": 1,
-   "jobs": 560
+   "jobs": 557
   },
   "Kpler": {
    "sponsor": "Kpler Limited",
@@ -728,7 +729,7 @@
   "Monzo Bank": {
    "sponsor": "Monzo Bank Ltd",
    "boards": 1,
-   "jobs": 47
+   "jobs": 46
   },
   "Octopus Energy": {
    "sponsor": "Octopus Energy Limited",
