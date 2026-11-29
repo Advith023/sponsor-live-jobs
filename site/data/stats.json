@@ -1,13 +1,13 @@
 {
- "generated": "2026-11-28T21:18:55.880205+00:00",
+ "generated": "2026-11-29T14:18:39.618050+00:00",
  "sponsors": 119978,
- "sponsors_checked": 109788,
- "boards": 3405,
- "jobs": 20344,
- "companies": 2077,
+ "sponsors_checked": 112382,
+ "boards": 3413,
+ "jobs": 20325,
+ "companies": 2080,
  "quality": {
-  "hidden_by_pay": 74,
-  "hidden_by_employer_profile": 95,
+  "hidden_by_pay": 73,
+  "hidden_by_employer_profile": 97,
   "review": [
    {
     "phrase": "back of house nandoca",
@@ -184,7 +184,21 @@
     "phrase": "engineering supervisor",
     "jobs": 2,
     "example": "Engineering Supervisor",
-    "company": "Arriva",
+    "company": "Arriva UK Bus",
+    "auto": true
+   },
+   {
+    "phrase": "ap exception management assistant",
+    "jobs": 2,
+    "example": "AP Exception Management Assistant (6-month FTC)",
+    "company": "Arriva UK Bus",
+    "auto": true
+   },
+   {
+    "phrase": "care field supervisor",
+    "jobs": 2,
+    "example": "Care Field Supervisor",
+    "company": "GoodOaks Homecare",
     "auto": true
    },
    {
@@ -206,13 +220,6 @@
     "jobs": 2,
     "example": "Assistant Maintenance Supervisor (Offshore) - Floating Production Storage & Offloading Facility",
     "company": "vGroup International",
-    "auto": true
-   },
-   {
-    "phrase": "care field supervisor",
-    "jobs": 2,
-    "example": "Care Field Supervisor",
-    "company": "GoodOaks Homecare",
     "auto": true
    },
    {
@@ -262,6 +269,20 @@
     "jobs": 1,
     "example": "Early Years Education Advisor",
     "company": "Fennies Day Nurseries",
+    "auto": true
+   },
+   {
+    "phrase": "field care supervisor",
+    "jobs": 1,
+    "example": "Field Care Supervisor - Mid Sussex",
+    "company": "Guardian Angel Carers",
+    "auto": true
+   },
+   {
+    "phrase": "care supervisor",
+    "jobs": 1,
+    "example": "Care Supervisor",
+    "company": "Guardian Angel Carers",
     "auto": true
    },
    {
@@ -335,27 +356,6 @@
     "auto": true
    },
    {
-    "phrase": "health and safety advisor",
-    "jobs": 1,
-    "example": "Health & Safety Advisor",
-    "company": "Securitas",
-    "auto": true
-   },
-   {
-    "phrase": "fire resilience crew",
-    "jobs": 1,
-    "example": "Fire Resilience Crew",
-    "company": "Securitas",
-    "auto": true
-   },
-   {
-    "phrase": "operation supervisor",
-    "jobs": 1,
-    "example": "Operations Supervisor",
-    "company": "Space NK",
-    "auto": true
-   },
-   {
     "phrase": "visiting care professional",
     "jobs": 66,
     "example": "Visiting Care Professional (Domiciliary)",
@@ -385,7 +385,7 @@
    },
    {
     "phrase": "register your interest",
-    "jobs": 30,
+    "jobs": 29,
     "example": "Register Your Interest",
     "company": "Reiss",
     "auto": false
@@ -433,17 +433,24 @@
     "auto": false
    },
    {
+    "phrase": "sale manager",
+    "jobs": 10,
+    "example": "Sales Manager | Vigo Street Central London",
+    "company": "Reiss",
+    "auto": false
+   },
+   {
     "phrase": "customer experience manager",
-    "jobs": 11,
+    "jobs": 10,
     "example": "Customer Experience Manager",
     "company": "J Sainsbury",
     "auto": false
    },
    {
-    "phrase": "sale manager",
-    "jobs": 10,
-    "example": "Sales Manager | Vigo Street Central London",
-    "company": "Reiss",
+    "phrase": "care coordinator",
+    "jobs": 9,
+    "example": "Care Coordinator",
+    "company": "GoodOaks Homecare",
     "auto": false
    },
    {
@@ -472,13 +479,6 @@
     "jobs": 9,
     "example": "3rd Officer for Chemical Tanker (Hiring Office: Brazil)",
     "company": "vGroup International",
-    "auto": false
-   },
-   {
-    "phrase": "care coordinator",
-    "jobs": 9,
-    "example": "Care Coordinator",
-    "company": "GoodOaks Homecare",
     "auto": false
    },
    {
@@ -513,7 +513,7 @@
     "phrase": "shift fitter",
     "jobs": 6,
     "example": "Shift Fitter",
-    "company": "Arriva",
+    "company": "Arriva UK Bus",
     "auto": false
    },
    {
@@ -535,6 +535,13 @@
     "jobs": 5,
     "example": "Area Manager",
     "company": "Aramark",
+    "auto": false
+   },
+   {
+    "phrase": "hotel staff",
+    "jobs": 5,
+    "example": "Hotel Staff",
+    "company": "Greene King",
     "auto": false
    },
    {
@@ -576,14 +583,21 @@
     "phrase": "site operation manager",
     "jobs": 4,
     "example": "Site Operations Manager - London East",
-    "company": "Arriva",
+    "company": "Arriva UK Bus",
     "auto": false
    },
    {
-    "phrase": "hotel staff",
+    "phrase": "head of dei",
     "jobs": 4,
-    "example": "Hotel Staff",
-    "company": "Greene King",
+    "example": "Head of DEI - UK",
+    "company": "GoodOaks Homecare",
+    "auto": false
+   },
+   {
+    "phrase": "care professional",
+    "jobs": 4,
+    "example": "Care Professional (Domiciliary)",
+    "company": "GoodOaks Homecare",
     "auto": false
    },
    {
@@ -594,10 +608,10 @@
     "auto": false
    },
    {
-    "phrase": "head of dei",
+    "phrase": "human resource business partner",
     "jobs": 4,
-    "example": "Head of DEI - Belfast",
-    "company": "Stagecoach Holdings",
+    "example": "HR Business Partner - Aintree",
+    "company": "Pladis (UK)",
     "auto": false
    },
    {
@@ -615,55 +629,41 @@
     "auto": false
    },
    {
-    "phrase": "human resource business partner",
+    "phrase": "instrument technician",
     "jobs": 4,
-    "example": "HR Business Partner - Aintree",
-    "company": "Pladis (UK)",
-    "auto": false
-   },
-   {
-    "phrase": "lead online manager",
-    "jobs": 4,
-    "example": "Lead Online Manager",
-    "company": "J Sainsbury",
-    "auto": false
-   },
-   {
-    "phrase": "lead customer experience manager",
-    "jobs": 4,
-    "example": "Lead Customer Experience Manager",
-    "company": "J Sainsbury",
+    "example": "Instrument Technician for Floating Production Storage & Offloading Facility",
+    "company": "vGroup International",
     "auto": false
    }
   ],
   "signals": {
-   "ns": 475,
-   "pt": 1363,
-   "hr": 452,
-   "tmp": 112
+   "ns": 474,
+   "pt": 1377,
+   "hr": 450,
+   "tmp": 113
   }
  },
  "eligibility": {
-  "eligible": 3740,
-  "shortage_list": 400,
-  "unlikely": 5011,
+  "eligible": 3737,
+  "shortage_list": 398,
+  "unlikely": 5002,
   "removed_by_owner": 13,
-  "unlabelled": 11180
+  "unlabelled": 11175
  },
  "sources": {
-  "Ashby": 1952,
+  "Ashby": 1951,
   "BambooHR": 685,
-  "Breezy": 290,
-  "Greenhouse": 4258,
-  "Lever": 722,
-  "Oracle": 830,
+  "Breezy": 289,
+  "Greenhouse": 4259,
+  "Lever": 723,
+  "Oracle": 820,
   "Personio": 138,
-  "Pinpoint": 2213,
+  "Pinpoint": 2216,
   "Recruitee": 214,
-  "SmartRecruiters": 3760,
-  "Teamtailor": 2066,
+  "SmartRecruiters": 3759,
+  "Teamtailor": 2064,
   "Workable": 6,
-  "Workday": 3210
+  "Workday": 3201
  },
  "suggestions_unmatched": [
   "SLB",
@@ -714,7 +714,7 @@
   "J Sainsbury Plc": {
    "sponsor": "J Sainsbury Plc",
    "boards": 1,
-   "jobs": 274
+   "jobs": 264
   },
   "JPMorgan Chase Bank": {
    "sponsor": "JPMorgan Chase Bank, National Association",
