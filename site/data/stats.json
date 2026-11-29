@@ -1,13 +1,13 @@
 {
- "generated": "2026-11-29T14:18:39.618050+00:00",
+ "generated": "2026-11-29T21:26:59.052431+00:00",
  "sponsors": 119978,
- "sponsors_checked": 112382,
- "boards": 3413,
- "jobs": 20325,
- "companies": 2080,
+ "sponsors_checked": 114898,
+ "boards": 3427,
+ "jobs": 20342,
+ "companies": 2083,
  "quality": {
-  "hidden_by_pay": 73,
-  "hidden_by_employer_profile": 97,
+  "hidden_by_pay": 75,
+  "hidden_by_employer_profile": 98,
   "review": [
    {
     "phrase": "back of house nandoca",
@@ -321,17 +321,17 @@
     "auto": true
    },
    {
-    "phrase": "seasonal supervisor",
-    "jobs": 1,
-    "example": "Seasonal Supervisor",
-    "company": "Mulberry Co (Design)",
-    "auto": true
-   },
-   {
     "phrase": "account payable assistant",
     "jobs": 1,
     "example": "Accounts Payable Assistant - Property (FTC)",
     "company": "Mountain Warehouse",
+    "auto": true
+   },
+   {
+    "phrase": "seasonal supervisor",
+    "jobs": 1,
+    "example": "Seasonal Supervisor",
+    "company": "Mulberry Co (Design)",
     "auto": true
    },
    {
@@ -496,6 +496,13 @@
     "auto": false
    },
    {
+    "phrase": "floor manager",
+    "jobs": 8,
+    "example": "FLOOR MANAGER ( 40 hours, Belfast)",
+    "company": "Mango-t",
+    "auto": false
+   },
+   {
     "phrase": "fitter",
     "jobs": 8,
     "example": "Fitter for LNG Carrier \u2013 beg May (Hiring Office: India)",
@@ -514,13 +521,6 @@
     "jobs": 6,
     "example": "Shift Fitter",
     "company": "Arriva UK Bus",
-    "auto": false
-   },
-   {
-    "phrase": "floor manager",
-    "jobs": 6,
-    "example": "FLOOR MANAGER ( 40 hours, Belfast)",
-    "company": "Mango-t",
     "auto": false
    },
    {
@@ -608,13 +608,6 @@
     "auto": false
    },
    {
-    "phrase": "human resource business partner",
-    "jobs": 4,
-    "example": "HR Business Partner - Aintree",
-    "company": "Pladis (UK)",
-    "auto": false
-   },
-   {
     "phrase": "deputy nursery manager",
     "jobs": 4,
     "example": "Deputy Nursery Manager",
@@ -629,6 +622,13 @@
     "auto": false
    },
    {
+    "phrase": "lead customer experience manager",
+    "jobs": 4,
+    "example": "Lead Customer Experience Manager",
+    "company": "J Sainsbury",
+    "auto": false
+   },
+   {
     "phrase": "instrument technician",
     "jobs": 4,
     "example": "Instrument Technician for Floating Production Storage & Offloading Facility",
@@ -637,33 +637,32 @@
    }
   ],
   "signals": {
-   "ns": 474,
-   "pt": 1377,
-   "hr": 450,
-   "tmp": 113
+   "ns": 472,
+   "pt": 1383,
+   "hr": 453,
+   "tmp": 112
   }
  },
  "eligibility": {
-  "eligible": 3737,
-  "shortage_list": 398,
-  "unlikely": 5002,
+  "eligible": 3753,
+  "shortage_list": 399,
+  "unlikely": 5008,
   "removed_by_owner": 13,
-  "unlabelled": 11175
+  "unlabelled": 11169
  },
  "sources": {
-  "Ashby": 1951,
-  "BambooHR": 685,
-  "Breezy": 289,
-  "Greenhouse": 4259,
+  "Ashby": 1949,
+  "BambooHR": 684,
+  "Breezy": 294,
+  "Greenhouse": 4258,
   "Lever": 723,
-  "Oracle": 820,
-  "Personio": 138,
-  "Pinpoint": 2216,
-  "Recruitee": 214,
-  "SmartRecruiters": 3759,
-  "Teamtailor": 2064,
-  "Workable": 6,
-  "Workday": 3201
+  "Oracle": 807,
+  "Personio": 139,
+  "Pinpoint": 2221,
+  "Recruitee": 215,
+  "SmartRecruiters": 3804,
+  "Teamtailor": 2066,
+  "Workday": 3182
  },
  "suggestions_unmatched": [
   "SLB",
@@ -714,12 +713,12 @@
   "J Sainsbury Plc": {
    "sponsor": "J Sainsbury Plc",
    "boards": 1,
-   "jobs": 264
+   "jobs": 252
   },
   "JPMorgan Chase Bank": {
    "sponsor": "JPMorgan Chase Bank, National Association",
    "boards": 1,
-   "jobs": 556
+   "jobs": 555
   },
   "Kpler": {
    "sponsor": "Kpler Limited",
