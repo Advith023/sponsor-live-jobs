@@ -1,13 +1,13 @@
 {
- "generated": "2026-12-02T11:58:54.325584+00:00",
+ "generated": "2026-12-03T05:07:01.921408+00:00",
  "sponsors": 119949,
  "sponsors_checked": 119949,
- "boards": 3439,
- "jobs": 17403,
- "companies": 1898,
+ "boards": 3425,
+ "jobs": 17192,
+ "companies": 1872,
  "quality": {
-  "hidden_by_pay": 75,
-  "hidden_by_employer_profile": 97,
+  "hidden_by_pay": 77,
+  "hidden_by_employer_profile": 85,
   "review": [
    {
     "phrase": "back of house nandoca",
@@ -147,23 +147,16 @@
    },
    {
     "phrase": "supervisor",
-    "jobs": 26,
+    "jobs": 27,
     "example": "Supervisor",
     "company": "Aramark",
     "auto": true
    },
    {
     "phrase": "customer host supervisor",
-    "jobs": 14,
+    "jobs": 13,
     "example": "Customer Host Supervisor (12 HRS)",
     "company": "White stuff",
-    "auto": true
-   },
-   {
-    "phrase": "general operative",
-    "jobs": 4,
-    "example": "General Operative",
-    "company": "Holcim",
     "auto": true
    },
    {
@@ -192,13 +185,6 @@
     "jobs": 2,
     "example": "Care Field Supervisor",
     "company": "GoodOaks Homecare",
-    "auto": true
-   },
-   {
-    "phrase": "plant operative",
-    "jobs": 2,
-    "example": "Plant Operative",
-    "company": "Holcim",
     "auto": true
    },
    {
@@ -272,48 +258,6 @@
     "auto": true
    },
    {
-    "phrase": "leadership team assistant",
-    "jobs": 1,
-    "example": "Leadership Team Assistant",
-    "company": "Greene King",
-    "auto": true
-   },
-   {
-    "phrase": "drilling operative",
-    "jobs": 1,
-    "example": "Drilling Operative",
-    "company": "Holcim",
-    "auto": true
-   },
-   {
-    "phrase": "plant supervisor",
-    "jobs": 1,
-    "example": "Plant Supervisor",
-    "company": "Holcim",
-    "auto": true
-   },
-   {
-    "phrase": "trainee wash plant supervisor",
-    "jobs": 1,
-    "example": "Trainee Wash Plant Supervisor",
-    "company": "Holcim",
-    "auto": true
-   },
-   {
-    "phrase": "multi skilled operative",
-    "jobs": 1,
-    "example": "Multi-skilled Operative",
-    "company": "Holcim",
-    "auto": true
-   },
-   {
-    "phrase": "factory operative",
-    "jobs": 1,
-    "example": "Factory Operative",
-    "company": "Holcim",
-    "auto": true
-   },
-   {
     "phrase": "night transport supervisor",
     "jobs": 1,
     "example": "Nights Transport Supervisor",
@@ -356,6 +300,62 @@
     "auto": true
    },
    {
+    "phrase": "port security support assistant",
+    "jobs": 1,
+    "example": "Port Security Support Assistant",
+    "company": "Securitas",
+    "auto": true
+   },
+   {
+    "phrase": "procurement assistant",
+    "jobs": 1,
+    "example": "Procurement Assistant",
+    "company": "Securitas",
+    "auto": true
+   },
+   {
+    "phrase": "health and safety advisor",
+    "jobs": 1,
+    "example": "Health & Safety Advisor",
+    "company": "Securitas",
+    "auto": true
+   },
+   {
+    "phrase": "fire resilience crew",
+    "jobs": 1,
+    "example": "Fire Resilience Crew",
+    "company": "Securitas",
+    "auto": true
+   },
+   {
+    "phrase": "crm and loyalty assistant",
+    "jobs": 1,
+    "example": "CRM & Loyalty Assistant (FTC)",
+    "company": "Space NK",
+    "auto": true
+   },
+   {
+    "phrase": "operation supervisor",
+    "jobs": 1,
+    "example": "Operations Supervisor",
+    "company": "Space NK",
+    "auto": true
+   },
+   {
+    "phrase": "luxury skincare advisor",
+    "jobs": 1,
+    "example": "Luxury Skincare Advisor",
+    "company": "Space NK",
+    "auto": true
+   },
+   {
+    "phrase": "loss prevention agent",
+    "jobs": 1,
+    "example": "Loss Prevention Agent",
+    "company": "Splendid Hospitality Group",
+    "auto": true
+   },
+   {
     "phrase": "visiting care professional",
     "jobs": 66,
     "example": "Visiting Care Professional (Domiciliary)",
@@ -392,7 +392,7 @@
    },
    {
     "phrase": "general manager",
-    "jobs": 25,
+    "jobs": 26,
     "example": "General Manager | Birmingham",
     "company": "Blank Street",
     "auto": false
@@ -406,7 +406,7 @@
    },
    {
     "phrase": "chief engineer",
-    "jobs": 17,
+    "jobs": 18,
     "example": "Chief Engineer for HSC RoRoPassenger Ferry",
     "company": "vGroup International",
     "auto": false
@@ -447,20 +447,6 @@
     "auto": false
    },
    {
-    "phrase": "care coordinator",
-    "jobs": 9,
-    "example": "Care Coordinator",
-    "company": "GoodOaks Homecare",
-    "auto": false
-   },
-   {
-    "phrase": "oiler",
-    "jobs": 9,
-    "example": "Oiler for LPG Carrier - beg February (Hiring Office: India)",
-    "company": "vGroup International",
-    "auto": false
-   },
-   {
     "phrase": "bosun",
     "jobs": 9,
     "example": "Bosun for Bulk Carrier \u2013 end February (Hiring Office: India)",
@@ -468,16 +454,16 @@
     "auto": false
    },
    {
-    "phrase": "customer experience manager",
-    "jobs": 8,
-    "example": "Customer Experience Manager",
-    "company": "J Sainsbury",
-    "auto": false
-   },
-   {
     "phrase": "3rd engineer",
     "jobs": 8,
     "example": "3rd Engineer for Crude Oil Tanker with V.MS experience (Hiring Offices: Georgia / Europe / Manila / India)",
+    "company": "vGroup International",
+    "auto": false
+   },
+   {
+    "phrase": "oiler",
+    "jobs": 8,
+    "example": "Oiler for LPG Carrier - beg February (Hiring Office: India)",
     "company": "vGroup International",
     "auto": false
    },
@@ -489,6 +475,13 @@
     "auto": false
    },
    {
+    "phrase": "care coordinator",
+    "jobs": 7,
+    "example": "Care Coordinator",
+    "company": "GoodOaks Homecare",
+    "auto": false
+   },
+   {
     "phrase": "field service engineer",
     "jobs": 7,
     "example": "Field Service Engineer (Hemel Hempstead)",
@@ -496,16 +489,16 @@
     "auto": false
    },
    {
-    "phrase": "eto",
-    "jobs": 6,
-    "example": "ETO for LNG Carrier (Hiring Office: India / Manila)",
-    "company": "vGroup International",
+    "phrase": "customer experience manager",
+    "jobs": 7,
+    "example": "Customer Experience Manager",
+    "company": "J Sainsbury",
     "auto": false
    },
    {
-    "phrase": "ordinary seaman",
+    "phrase": "eto",
     "jobs": 6,
-    "example": "Ordinary Seaman for Chemical Tanker \u2013 beg March (Hiring Office: India)",
+    "example": "ETO for LNG Carrier (Hiring Office: India / Manila)",
     "company": "vGroup International",
     "auto": false
    },
@@ -517,6 +510,13 @@
     "auto": false
    },
    {
+    "phrase": "lead customer experience manager",
+    "jobs": 5,
+    "example": "Lead Customer Experience Manager",
+    "company": "J Sainsbury",
+    "auto": false
+   },
+   {
     "phrase": "mobile patrol officer",
     "jobs": 5,
     "example": "Mobile Patrol Officer",
@@ -524,16 +524,16 @@
     "auto": false
    },
    {
-    "phrase": "pcv bus driver 500 joining",
-    "jobs": 5,
-    "example": "PCV Bus Driver \"\u00a3500 Joining on Bonus\"",
-    "company": "Arriva",
-    "auto": false
-   },
-   {
     "phrase": "wiper",
     "jobs": 5,
     "example": "Wiper for Crude Oil Tanker \u2013 end February (Hiring Office: India)",
+    "company": "vGroup International",
+    "auto": false
+   },
+   {
+    "phrase": "ordinary seaman",
+    "jobs": 5,
+    "example": "Ordinary Seaman for Chemical Tanker \u2013 beg March (Hiring Office: India)",
     "company": "vGroup International",
     "auto": false
    },
@@ -559,13 +559,6 @@
     "auto": false
    },
    {
-    "phrase": "head of dei",
-    "jobs": 4,
-    "example": "Head of DEI - UK",
-    "company": "GoodOaks Homecare",
-    "auto": false
-   },
-   {
     "phrase": "care professional",
     "jobs": 4,
     "example": "Care Professional (Domiciliary)",
@@ -577,13 +570,6 @@
     "jobs": 4,
     "example": "Hotel Staff",
     "company": "Greene King",
-    "auto": false
-   },
-   {
-    "phrase": "lead customer experience manager",
-    "jobs": 4,
-    "example": "Lead Customer Experience Manager",
-    "company": "J Sainsbury",
     "auto": false
    },
    {
@@ -608,13 +594,6 @@
     "auto": false
    },
    {
-    "phrase": "4th engineer",
-    "jobs": 4,
-    "example": "4th Engineer for Tanker Crude (Hiring Office: Ukraine)",
-    "company": "vGroup International",
-    "auto": false
-   },
-   {
     "phrase": "kitchen assistant care home",
     "jobs": 3,
     "example": "Kitchen Assistant Care Home",
@@ -634,35 +613,56 @@
     "example": "Loneliness Companion \u2013 Personal Care",
     "company": "Guardian Angel Carers",
     "auto": false
+   },
+   {
+    "phrase": "care assistant and companion",
+    "jobs": 3,
+    "example": "Care Assistant & Companion - Farnham, Fleet & Farnborough - Weekend Only",
+    "company": "Guardian Angel Carers",
+    "auto": false
+   },
+   {
+    "phrase": "lead online manager",
+    "jobs": 3,
+    "example": "Lead Online Manager",
+    "company": "J Sainsbury",
+    "auto": false
+   },
+   {
+    "phrase": "commissioning engineer",
+    "jobs": 3,
+    "example": "Commissioning Engineer",
+    "company": "Securitas",
+    "auto": false
    }
   ],
   "signals": {
-   "ns": 334,
-   "pt": 1193,
-   "hr": 397,
-   "tmp": 86
+   "ns": 330,
+   "hr": 388,
+   "pt": 1183,
+   "tmp": 70
   }
  },
  "eligibility": {
-  "eligible": 3260,
-  "shortage_list": 324,
-  "unlikely": 4462,
+  "eligible": 3249,
+  "shortage_list": 316,
+  "unlikely": 4371,
   "removed_by_owner": 11,
-  "unlabelled": 9346
+  "unlabelled": 9245
  },
  "sources": {
-  "Ashby": 1955,
-  "BambooHR": 683,
-  "Breezy": 287,
-  "Greenhouse": 4114,
-  "Lever": 719,
-  "Oracle": 782,
-  "Personio": 142,
-  "Pinpoint": 2230,
-  "Recruitee": 207,
-  "SmartRecruiters": 3733,
-  "Teamtailor": 2068,
-  "Workday": 483
+  "Ashby": 1963,
+  "BambooHR": 681,
+  "Breezy": 275,
+  "Greenhouse": 4120,
+  "Lever": 718,
+  "Oracle": 743,
+  "Personio": 144,
+  "Pinpoint": 2254,
+  "Recruitee": 206,
+  "SmartRecruiters": 3735,
+  "Teamtailor": 2086,
+  "Workday": 267
  },
  "suggestions_unmatched": [
   "SLB",
@@ -698,12 +698,12 @@
   "Deliveroo": {
    "sponsor": "Roofoods Ltd t/a Deliveroo",
    "boards": 2,
-   "jobs": 144
+   "jobs": 148
   },
   "Funding Circle": {
    "sponsor": "FUNDING CIRCLE LTD",
    "boards": 2,
-   "jobs": 22
+   "jobs": 23
   },
   "GoCardless": {
    "sponsor": "GoCardless Limited",
@@ -718,12 +718,12 @@
   "J Sainsbury Plc": {
    "sponsor": "J Sainsbury Plc",
    "boards": 1,
-   "jobs": 243
+   "jobs": 212
   },
   "JPMorgan Chase Bank": {
    "sponsor": "JPMorgan Chase Bank, National Association",
    "boards": 1,
-   "jobs": 539
+   "jobs": 531
   },
   "Kpler": {
    "sponsor": "Kpler Limited",
@@ -768,7 +768,7 @@
   "Teya Services": {
    "sponsor": "Teya Europe Ltd",
    "boards": 2,
-   "jobs": 58
+   "jobs": 59
   },
   "Trainline": {
    "sponsor": "Trainline.com Ltd",
