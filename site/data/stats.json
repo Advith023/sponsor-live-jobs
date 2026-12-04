@@ -1,12 +1,12 @@
 {
- "generated": "2026-12-03T16:04:57.826560+00:00",
+ "generated": "2026-12-04T05:59:29.783903+00:00",
  "sponsors": 119969,
  "sponsors_checked": 119969,
- "boards": 3233,
- "jobs": 17049,
- "companies": 1854,
+ "boards": 3200,
+ "jobs": 16987,
+ "companies": 1855,
  "quality": {
-  "hidden_by_pay": 79,
+  "hidden_by_pay": 80,
   "hidden_by_employer_profile": 86,
   "review": [
    {
@@ -363,17 +363,17 @@
     "auto": false
    },
    {
+    "phrase": "assistant manager",
+    "jobs": 41,
+    "example": "Assistant Manager",
+    "company": "Aramark",
+    "auto": false
+   },
+   {
     "phrase": "live",
     "jobs": 41,
     "example": "Live-in Care Assistant",
     "company": "Cera Care",
-    "auto": false
-   },
-   {
-    "phrase": "assistant manager",
-    "jobs": 40,
-    "example": "Assistant Manager",
-    "company": "Aramark",
     "auto": false
    },
    {
@@ -385,7 +385,7 @@
    },
    {
     "phrase": "chief officer",
-    "jobs": 29,
+    "jobs": 28,
     "example": "Chief Officer for LNG Carrier \u2013 beg March (Hiring Office: India)",
     "company": "vGroup International",
     "auto": false
@@ -419,16 +419,16 @@
     "auto": false
    },
    {
-    "phrase": "2nd engineer",
-    "jobs": 12,
-    "example": "2nd Engineer for Self-Unloader \u2013 end March (Hiring Office: India)",
+    "phrase": "electro technical officer",
+    "jobs": 11,
+    "example": "Electro Technical Officer for Self Unloader (Hiring Office: India)",
     "company": "vGroup International",
     "auto": false
    },
    {
-    "phrase": "electro technical officer",
+    "phrase": "2nd engineer",
     "jobs": 11,
-    "example": "Electro Technical Officer for Self Unloader (Hiring Office: India)",
+    "example": "2nd Engineer for Self-Unloader \u2013 end March (Hiring Office: India)",
     "company": "vGroup International",
     "auto": false
    },
@@ -448,7 +448,7 @@
    },
    {
     "phrase": "3rd engineer",
-    "jobs": 9,
+    "jobs": 10,
     "example": "3rd Engineer for Crude Oil Tanker with V.MS experience (Hiring Offices: Georgia / Europe / Manila / India)",
     "company": "vGroup International",
     "auto": false
@@ -475,17 +475,17 @@
     "auto": false
    },
    {
+    "phrase": "customer experience manager",
+    "jobs": 8,
+    "example": "Customer Experience Manager",
+    "company": "J Sainsbury",
+    "auto": false
+   },
+   {
     "phrase": "care coordinator",
     "jobs": 7,
     "example": "Care Coordinator",
     "company": "GoodOaks Homecare",
-    "auto": false
-   },
-   {
-    "phrase": "customer experience manager",
-    "jobs": 7,
-    "example": "Customer Experience Manager",
-    "company": "J Sainsbury",
     "auto": false
    },
    {
@@ -524,13 +524,6 @@
     "auto": false
    },
    {
-    "phrase": "lead customer experience manager",
-    "jobs": 5,
-    "example": "Lead Customer Experience Manager",
-    "company": "J Sainsbury",
-    "auto": false
-   },
-   {
     "phrase": "wiper",
     "jobs": 5,
     "example": "Wiper for Crude Oil Tanker \u2013 end February (Hiring Office: India)",
@@ -542,6 +535,13 @@
     "jobs": 5,
     "example": "2nd Officer for Crude Oil Tanker (Hiring Office: India)",
     "company": "vGroup International",
+    "auto": false
+   },
+   {
+    "phrase": "lead customer experience manager",
+    "jobs": 5,
+    "example": "Lead Customer Experience Manager",
+    "company": "J Sainsbury",
     "auto": false
    },
    {
@@ -594,6 +594,13 @@
     "auto": false
    },
    {
+    "phrase": "lead online manager",
+    "jobs": 4,
+    "example": "Lead Online Manager",
+    "company": "J Sainsbury",
+    "auto": false
+   },
+   {
     "phrase": "kitchen assistant care home",
     "jobs": 3,
     "example": "Kitchen Assistant Care Home",
@@ -615,13 +622,6 @@
     "auto": false
    },
    {
-    "phrase": "care assistant and companion",
-    "jobs": 3,
-    "example": "Care Assistant & Companion - Farnham, Fleet & Farnborough - Weekend Only",
-    "company": "Guardian Angel Carers",
-    "auto": false
-   },
-   {
     "phrase": "commissioning engineer",
     "jobs": 3,
     "example": "Commissioning Engineer",
@@ -637,32 +637,32 @@
    }
   ],
   "signals": {
-   "ns": 329,
+   "ns": 330,
+   "hr": 384,
    "pt": 1195,
-   "hr": 389,
-   "tmp": 68
+   "tmp": 70
   }
  },
  "eligibility": {
-  "eligible": 3232,
-  "shortage_list": 316,
-  "unlikely": 4382,
-  "removed_by_owner": 11,
-  "unlabelled": 9108
+  "eligible": 3224,
+  "shortage_list": 304,
+  "unlikely": 4335,
+  "removed_by_owner": 10,
+  "unlabelled": 9114
  },
  "sources": {
   "Ashby": 1967,
-  "BambooHR": 683,
-  "Breezy": 272,
-  "Greenhouse": 4105,
+  "BambooHR": 682,
+  "Breezy": 271,
+  "Greenhouse": 4074,
   "Lever": 723,
-  "Oracle": 742,
+  "Oracle": 716,
   "Personio": 144,
-  "Pinpoint": 2260,
-  "Recruitee": 202,
-  "SmartRecruiters": 3713,
-  "Teamtailor": 2083,
-  "Workday": 155
+  "Pinpoint": 2253,
+  "Recruitee": 204,
+  "SmartRecruiters": 3712,
+  "Teamtailor": 2087,
+  "Workday": 154
  },
  "suggestions_unmatched": [
   "SLB",
@@ -698,7 +698,7 @@
   "Deliveroo": {
    "sponsor": "Roofoods Ltd t/a Deliveroo",
    "boards": 2,
-   "jobs": 142
+   "jobs": 139
   },
   "Funding Circle": {
    "sponsor": "FUNDING CIRCLE LTD",
@@ -718,12 +718,12 @@
   "J Sainsbury Plc": {
    "sponsor": "J Sainsbury Plc",
    "boards": 1,
-   "jobs": 207
+   "jobs": 183
   },
   "JPMorgan Chase Bank": {
    "sponsor": "JPMorgan Chase Bank, National Association",
    "boards": 1,
-   "jobs": 535
+   "jobs": 533
   },
   "Kpler": {
    "sponsor": "Kpler Limited",
@@ -733,7 +733,7 @@
   "Monzo Bank": {
    "sponsor": "Monzo Bank Ltd",
    "boards": 1,
-   "jobs": 51
+   "jobs": 52
   },
   "Octopus Energy": {
    "sponsor": "Octopus Energy Limited",
