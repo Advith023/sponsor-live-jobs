@@ -1,13 +1,13 @@
 {
- "generated": "2026-12-04T05:59:29.783903+00:00",
- "sponsors": 119969,
- "sponsors_checked": 119969,
- "boards": 3200,
- "jobs": 16987,
- "companies": 1855,
+ "generated": "2026-12-04T21:38:10.130240+00:00",
+ "sponsors": 119978,
+ "sponsors_checked": 119978,
+ "boards": 3159,
+ "jobs": 17019,
+ "companies": 1852,
  "quality": {
-  "hidden_by_pay": 80,
-  "hidden_by_employer_profile": 86,
+  "hidden_by_pay": 83,
+  "hidden_by_employer_profile": 84,
   "review": [
    {
     "phrase": "back of house nandoca",
@@ -147,7 +147,7 @@
    },
    {
     "phrase": "supervisor",
-    "jobs": 27,
+    "jobs": 26,
     "example": "Supervisor",
     "company": "Aramark",
     "auto": true
@@ -286,17 +286,17 @@
     "auto": true
    },
    {
-    "phrase": "seasonal supervisor",
-    "jobs": 1,
-    "example": "Seasonal Supervisor",
-    "company": "Mulberry Co (Design)",
-    "auto": true
-   },
-   {
     "phrase": "stockroom supervisor",
     "jobs": 1,
     "example": "Stockroom Supervisor",
     "company": "Reiss",
+    "auto": true
+   },
+   {
+    "phrase": "seasonal supervisor",
+    "jobs": 1,
+    "example": "Seasonal Supervisor",
+    "company": "Mulberry Co (Design)",
     "auto": true
    },
    {
@@ -335,13 +335,6 @@
     "auto": true
    },
    {
-    "phrase": "crm and loyalty assistant",
-    "jobs": 1,
-    "example": "CRM & Loyalty Assistant (FTC)",
-    "company": "Space NK",
-    "auto": true
-   },
-   {
     "phrase": "operation supervisor",
     "jobs": 1,
     "example": "Operations Supervisor",
@@ -356,6 +349,13 @@
     "auto": true
    },
    {
+    "phrase": "loss prevention agent",
+    "jobs": 1,
+    "example": "Loss Prevention Agent",
+    "company": "Splendid Hospitality Group",
+    "auto": true
+   },
+   {
     "phrase": "visiting care professional",
     "jobs": 66,
     "example": "Visiting Care Professional (Domiciliary)",
@@ -364,23 +364,16 @@
    },
    {
     "phrase": "assistant manager",
-    "jobs": 41,
+    "jobs": 42,
     "example": "Assistant Manager",
     "company": "Aramark",
     "auto": false
    },
    {
     "phrase": "live",
-    "jobs": 41,
+    "jobs": 42,
     "example": "Live-in Care Assistant",
     "company": "Cera Care",
-    "auto": false
-   },
-   {
-    "phrase": "register your interest",
-    "jobs": 29,
-    "example": "Register Your Interest",
-    "company": "Reiss",
     "auto": false
    },
    {
@@ -391,23 +384,30 @@
     "auto": false
    },
    {
+    "phrase": "register your interest",
+    "jobs": 26,
+    "example": "Register Your Interest",
+    "company": "Reiss",
+    "auto": false
+   },
+   {
     "phrase": "general manager",
-    "jobs": 24,
+    "jobs": 25,
     "example": "General Manager | Birmingham",
     "company": "Blank Street",
+    "auto": false
+   },
+   {
+    "phrase": "chief engineer",
+    "jobs": 20,
+    "example": "Chief Engineer for HSC RoRoPassenger Ferry",
+    "company": "vGroup International",
     "auto": false
    },
    {
     "phrase": "master",
     "jobs": 19,
     "example": "Master for LNG \u2013 beg March (Hiring Office: India)",
-    "company": "vGroup International",
-    "auto": false
-   },
-   {
-    "phrase": "chief engineer",
-    "jobs": 18,
-    "example": "Chief Engineer for HSC RoRoPassenger Ferry",
     "company": "vGroup International",
     "auto": false
    },
@@ -420,9 +420,16 @@
    },
    {
     "phrase": "electro technical officer",
-    "jobs": 11,
+    "jobs": 12,
     "example": "Electro Technical Officer for Self Unloader (Hiring Office: India)",
     "company": "vGroup International",
+    "auto": false
+   },
+   {
+    "phrase": "sale manager",
+    "jobs": 11,
+    "example": "Sales Manager | Vigo Street Central London",
+    "company": "Reiss",
     "auto": false
    },
    {
@@ -434,22 +441,8 @@
    },
    {
     "phrase": "3rd officer",
-    "jobs": 11,
+    "jobs": 10,
     "example": "3rd Officer for Chemical Tanker (Hiring Office: Brazil)",
-    "company": "vGroup International",
-    "auto": false
-   },
-   {
-    "phrase": "sale manager",
-    "jobs": 10,
-    "example": "Sales Manager | Vigo Street Central London",
-    "company": "Reiss",
-    "auto": false
-   },
-   {
-    "phrase": "3rd engineer",
-    "jobs": 10,
-    "example": "3rd Engineer for Crude Oil Tanker with V.MS experience (Hiring Offices: Georgia / Europe / Manila / India)",
     "company": "vGroup International",
     "auto": false
    },
@@ -461,9 +454,16 @@
     "auto": false
    },
    {
-    "phrase": "fitter",
+    "phrase": "customer experience manager",
     "jobs": 9,
-    "example": "Fitter for LNG Carrier \u2013 beg May (Hiring Office: India)",
+    "example": "Customer Experience Manager",
+    "company": "J Sainsbury",
+    "auto": false
+   },
+   {
+    "phrase": "3rd engineer",
+    "jobs": 8,
+    "example": "3rd Engineer for Crude Oil Tanker with V.MS experience (Hiring Offices: Georgia / Europe / Manila / India)",
     "company": "vGroup International",
     "auto": false
    },
@@ -475,10 +475,10 @@
     "auto": false
    },
    {
-    "phrase": "customer experience manager",
+    "phrase": "fitter",
     "jobs": 8,
-    "example": "Customer Experience Manager",
-    "company": "J Sainsbury",
+    "example": "Fitter for LNG Carrier \u2013 beg May (Hiring Office: India)",
+    "company": "vGroup International",
     "auto": false
    },
    {
@@ -503,9 +503,9 @@
     "auto": false
    },
    {
-    "phrase": "ordinary seaman",
+    "phrase": "2nd officer",
     "jobs": 6,
-    "example": "Ordinary Seaman for Chemical Tanker \u2013 beg March (Hiring Office: India)",
+    "example": "2nd Officer for Crude Oil Tanker (Hiring Office: India)",
     "company": "vGroup International",
     "auto": false
    },
@@ -517,23 +517,9 @@
     "auto": false
    },
    {
-    "phrase": "mobile patrol officer",
+    "phrase": "ordinary seaman",
     "jobs": 5,
-    "example": "Mobile Patrol Officer",
-    "company": "Securitas",
-    "auto": false
-   },
-   {
-    "phrase": "wiper",
-    "jobs": 5,
-    "example": "Wiper for Crude Oil Tanker \u2013 end February (Hiring Office: India)",
-    "company": "vGroup International",
-    "auto": false
-   },
-   {
-    "phrase": "2nd officer",
-    "jobs": 5,
-    "example": "2nd Officer for Crude Oil Tanker (Hiring Office: India)",
+    "example": "Ordinary Seaman for Chemical Tanker \u2013 beg March (Hiring Office: India)",
     "company": "vGroup International",
     "auto": false
    },
@@ -556,6 +542,13 @@
     "jobs": 4,
     "example": "Assistant General Manager | Durham",
     "company": "Blank Street",
+    "auto": false
+   },
+   {
+    "phrase": "female live",
+    "jobs": 4,
+    "example": "Female Live-in Care Assistant",
+    "company": "Cera Care",
     "auto": false
    },
    {
@@ -587,10 +580,24 @@
     "auto": false
    },
    {
+    "phrase": "mobile patrol officer",
+    "jobs": 4,
+    "example": "Mobile Patrol Officer",
+    "company": "Securitas",
+    "auto": false
+   },
+   {
     "phrase": "supply nursery educator",
     "jobs": 4,
     "example": "Supply Nursery Educator",
     "company": "Storal Learning",
+    "auto": false
+   },
+   {
+    "phrase": "wiper",
+    "jobs": 4,
+    "example": "Wiper for Crude Oil Tanker \u2013 end February (Hiring Office: India)",
+    "company": "vGroup International",
     "auto": false
    },
    {
@@ -627,42 +634,35 @@
     "example": "Commissioning Engineer",
     "company": "Securitas",
     "auto": false
-   },
-   {
-    "phrase": "nursery lunchtime practitioner",
-    "jobs": 3,
-    "example": "Nursery Lunchtime Practitioner",
-    "company": "Storal Learning",
-    "auto": false
    }
   ],
   "signals": {
-   "ns": 330,
-   "hr": 384,
-   "pt": 1195,
-   "tmp": 70
+   "ns": 327,
+   "pt": 1185,
+   "hr": 394,
+   "tmp": 64
   }
  },
  "eligibility": {
-  "eligible": 3224,
-  "shortage_list": 304,
-  "unlikely": 4335,
+  "eligible": 3245,
+  "shortage_list": 305,
+  "unlikely": 4324,
   "removed_by_owner": 10,
-  "unlabelled": 9114
+  "unlabelled": 9135
  },
  "sources": {
-  "Ashby": 1967,
+  "Ashby": 1968,
   "BambooHR": 682,
-  "Breezy": 271,
-  "Greenhouse": 4074,
-  "Lever": 723,
-  "Oracle": 716,
-  "Personio": 144,
-  "Pinpoint": 2253,
-  "Recruitee": 204,
+  "Breezy": 264,
+  "Greenhouse": 4077,
+  "Lever": 720,
+  "Oracle": 715,
+  "Personio": 147,
+  "Pinpoint": 2264,
+  "Recruitee": 207,
   "SmartRecruiters": 3712,
-  "Teamtailor": 2087,
-  "Workday": 154
+  "Teamtailor": 2085,
+  "Workday": 178
  },
  "suggestions_unmatched": [
   "SLB",
@@ -698,12 +698,12 @@
   "Deliveroo": {
    "sponsor": "Roofoods Ltd t/a Deliveroo",
    "boards": 2,
-   "jobs": 139
+   "jobs": 138
   },
   "Funding Circle": {
    "sponsor": "FUNDING CIRCLE LTD",
    "boards": 2,
-   "jobs": 21
+   "jobs": 23
   },
   "GoCardless": {
    "sponsor": "GoCardless Limited",
@@ -718,17 +718,17 @@
   "J Sainsbury Plc": {
    "sponsor": "J Sainsbury Plc",
    "boards": 1,
-   "jobs": 183
+   "jobs": 191
   },
   "JPMorgan Chase Bank": {
    "sponsor": "JPMorgan Chase Bank, National Association",
    "boards": 1,
-   "jobs": 533
+   "jobs": 524
   },
   "Kpler": {
    "sponsor": "Kpler Limited",
    "boards": 1,
-   "jobs": 37
+   "jobs": 34
   },
   "Monzo Bank": {
    "sponsor": "Monzo Bank Ltd",
@@ -753,7 +753,7 @@
   "Spotify": {
    "sponsor": "Spotify Limited",
    "boards": 1,
-   "jobs": 47
+   "jobs": 49
   },
   "Synthesia": {
    "sponsor": "Synthesia Limited",
@@ -768,7 +768,7 @@
   "Teya Services": {
    "sponsor": "Teya Europe Ltd",
    "boards": 2,
-   "jobs": 58
+   "jobs": 59
   },
   "Trainline": {
    "sponsor": "Trainline.com Ltd",
