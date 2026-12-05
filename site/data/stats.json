@@ -1,10 +1,10 @@
 {
- "generated": "2026-12-04T21:38:10.130240+00:00",
+ "generated": "2026-12-05T14:25:25.965496+00:00",
  "sponsors": 119978,
  "sponsors_checked": 119978,
- "boards": 3159,
- "jobs": 17019,
- "companies": 1852,
+ "boards": 3140,
+ "jobs": 16987,
+ "companies": 1858,
  "quality": {
   "hidden_by_pay": 83,
   "hidden_by_employer_profile": 84,
@@ -279,6 +279,13 @@
     "auto": true
    },
    {
+    "phrase": "seasonal supervisor",
+    "jobs": 1,
+    "example": "Seasonal Supervisor",
+    "company": "Mulberry Co (Design)",
+    "auto": true
+   },
+   {
     "phrase": "account payable assistant",
     "jobs": 1,
     "example": "Accounts Payable Assistant - Property (FTC)",
@@ -290,13 +297,6 @@
     "jobs": 1,
     "example": "Stockroom Supervisor",
     "company": "Reiss",
-    "auto": true
-   },
-   {
-    "phrase": "seasonal supervisor",
-    "jobs": 1,
-    "example": "Seasonal Supervisor",
-    "company": "Mulberry Co (Design)",
     "auto": true
    },
    {
@@ -406,7 +406,7 @@
    },
    {
     "phrase": "master",
-    "jobs": 19,
+    "jobs": 18,
     "example": "Master for LNG \u2013 beg March (Hiring Office: India)",
     "company": "vGroup International",
     "auto": false
@@ -454,13 +454,6 @@
     "auto": false
    },
    {
-    "phrase": "customer experience manager",
-    "jobs": 9,
-    "example": "Customer Experience Manager",
-    "company": "J Sainsbury",
-    "auto": false
-   },
-   {
     "phrase": "3rd engineer",
     "jobs": 8,
     "example": "3rd Engineer for Crude Oil Tanker with V.MS experience (Hiring Offices: Georgia / Europe / Manila / India)",
@@ -479,6 +472,13 @@
     "jobs": 8,
     "example": "Fitter for LNG Carrier \u2013 beg May (Hiring Office: India)",
     "company": "vGroup International",
+    "auto": false
+   },
+   {
+    "phrase": "customer experience manager",
+    "jobs": 8,
+    "example": "Customer Experience Manager",
+    "company": "J Sainsbury",
     "auto": false
    },
    {
@@ -566,13 +566,6 @@
     "auto": false
    },
    {
-    "phrase": "hotel staff",
-    "jobs": 4,
-    "example": "Hotel Staff",
-    "company": "Greene King",
-    "auto": false
-   },
-   {
     "phrase": "traffic management operative",
     "jobs": 4,
     "example": "Traffic Management Operative",
@@ -629,6 +622,13 @@
     "auto": false
    },
    {
+    "phrase": "hotel staff",
+    "jobs": 3,
+    "example": "Hotel Staff",
+    "company": "Greene King",
+    "auto": false
+   },
+   {
     "phrase": "commissioning engineer",
     "jobs": 3,
     "example": "Commissioning Engineer",
@@ -637,32 +637,32 @@
    }
   ],
   "signals": {
-   "ns": 327,
-   "pt": 1185,
+   "ns": 328,
+   "pt": 1197,
    "hr": 394,
-   "tmp": 64
+   "tmp": 68
   }
  },
  "eligibility": {
-  "eligible": 3245,
-  "shortage_list": 305,
-  "unlikely": 4324,
+  "eligible": 3223,
+  "shortage_list": 308,
+  "unlikely": 4322,
   "removed_by_owner": 10,
-  "unlabelled": 9135
+  "unlabelled": 9124
  },
  "sources": {
-  "Ashby": 1968,
-  "BambooHR": 682,
+  "Ashby": 1970,
+  "BambooHR": 675,
   "Breezy": 264,
-  "Greenhouse": 4077,
+  "Greenhouse": 4070,
   "Lever": 720,
-  "Oracle": 715,
+  "Oracle": 699,
   "Personio": 147,
-  "Pinpoint": 2264,
+  "Pinpoint": 2253,
   "Recruitee": 207,
-  "SmartRecruiters": 3712,
-  "Teamtailor": 2085,
-  "Workday": 178
+  "SmartRecruiters": 3711,
+  "Teamtailor": 2061,
+  "Workday": 210
  },
  "suggestions_unmatched": [
   "SLB",
@@ -718,7 +718,7 @@
   "J Sainsbury Plc": {
    "sponsor": "J Sainsbury Plc",
    "boards": 1,
-   "jobs": 191
+   "jobs": 175
   },
   "JPMorgan Chase Bank": {
    "sponsor": "JPMorgan Chase Bank, National Association",
