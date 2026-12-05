@@ -1,10 +1,10 @@
 {
- "generated": "2026-12-05T14:25:25.965496+00:00",
+ "generated": "2026-12-05T21:29:07.562278+00:00",
  "sponsors": 119978,
  "sponsors_checked": 119978,
- "boards": 3140,
- "jobs": 16987,
- "companies": 1858,
+ "boards": 3127,
+ "jobs": 17025,
+ "companies": 1856,
  "quality": {
   "hidden_by_pay": 83,
   "hidden_by_employer_profile": 84,
@@ -279,17 +279,17 @@
     "auto": true
    },
    {
-    "phrase": "seasonal supervisor",
-    "jobs": 1,
-    "example": "Seasonal Supervisor",
-    "company": "Mulberry Co (Design)",
-    "auto": true
-   },
-   {
     "phrase": "account payable assistant",
     "jobs": 1,
     "example": "Accounts Payable Assistant - Property (FTC)",
     "company": "Mountain Warehouse",
+    "auto": true
+   },
+   {
+    "phrase": "seasonal supervisor",
+    "jobs": 1,
+    "example": "Seasonal Supervisor",
+    "company": "Mulberry Co (Design)",
     "auto": true
    },
    {
@@ -378,7 +378,7 @@
    },
    {
     "phrase": "chief officer",
-    "jobs": 28,
+    "jobs": 27,
     "example": "Chief Officer for LNG Carrier \u2013 beg March (Hiring Office: India)",
     "company": "vGroup International",
     "auto": false
@@ -638,31 +638,31 @@
   ],
   "signals": {
    "ns": 328,
-   "pt": 1197,
+   "pt": 1184,
    "hr": 394,
-   "tmp": 68
+   "tmp": 64
   }
  },
  "eligibility": {
-  "eligible": 3223,
+  "eligible": 3237,
   "shortage_list": 308,
-  "unlikely": 4322,
+  "unlikely": 4299,
   "removed_by_owner": 10,
-  "unlabelled": 9124
+  "unlabelled": 9171
  },
  "sources": {
-  "Ashby": 1970,
+  "Ashby": 1971,
   "BambooHR": 675,
   "Breezy": 264,
   "Greenhouse": 4070,
   "Lever": 720,
-  "Oracle": 699,
+  "Oracle": 692,
   "Personio": 147,
-  "Pinpoint": 2253,
+  "Pinpoint": 2252,
   "Recruitee": 207,
   "SmartRecruiters": 3711,
-  "Teamtailor": 2061,
-  "Workday": 210
+  "Teamtailor": 2060,
+  "Workday": 256
  },
  "suggestions_unmatched": [
   "SLB",
@@ -718,7 +718,7 @@
   "J Sainsbury Plc": {
    "sponsor": "J Sainsbury Plc",
    "boards": 1,
-   "jobs": 175
+   "jobs": 168
   },
   "JPMorgan Chase Bank": {
    "sponsor": "JPMorgan Chase Bank, National Association",
