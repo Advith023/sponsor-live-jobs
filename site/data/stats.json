@@ -1,10 +1,10 @@
 {
- "generated": "2026-12-05T21:29:07.562278+00:00",
+ "generated": "2026-12-06T14:27:49.533646+00:00",
  "sponsors": 119978,
  "sponsors_checked": 119978,
- "boards": 3127,
- "jobs": 17025,
- "companies": 1856,
+ "boards": 3116,
+ "jobs": 16980,
+ "companies": 1852,
  "quality": {
   "hidden_by_pay": 83,
   "hidden_by_employer_profile": 84,
@@ -279,17 +279,17 @@
     "auto": true
    },
    {
-    "phrase": "account payable assistant",
-    "jobs": 1,
-    "example": "Accounts Payable Assistant - Property (FTC)",
-    "company": "Mountain Warehouse",
-    "auto": true
-   },
-   {
     "phrase": "seasonal supervisor",
     "jobs": 1,
     "example": "Seasonal Supervisor",
     "company": "Mulberry Co (Design)",
+    "auto": true
+   },
+   {
+    "phrase": "account payable assistant",
+    "jobs": 1,
+    "example": "Accounts Payable Assistant - Property (FTC)",
+    "company": "Mountain Warehouse",
     "auto": true
    },
    {
@@ -377,17 +377,17 @@
     "auto": false
    },
    {
-    "phrase": "chief officer",
-    "jobs": 27,
-    "example": "Chief Officer for LNG Carrier \u2013 beg March (Hiring Office: India)",
-    "company": "vGroup International",
-    "auto": false
-   },
-   {
     "phrase": "register your interest",
     "jobs": 26,
     "example": "Register Your Interest",
     "company": "Reiss",
+    "auto": false
+   },
+   {
+    "phrase": "chief officer",
+    "jobs": 26,
+    "example": "Chief Officer for LNG Carrier \u2013 beg March (Hiring Office: India)",
+    "company": "vGroup International",
     "auto": false
    },
    {
@@ -475,17 +475,17 @@
     "auto": false
    },
    {
-    "phrase": "customer experience manager",
-    "jobs": 8,
-    "example": "Customer Experience Manager",
-    "company": "J Sainsbury",
-    "auto": false
-   },
-   {
     "phrase": "care coordinator",
     "jobs": 7,
     "example": "Care Coordinator",
     "company": "GoodOaks Homecare",
+    "auto": false
+   },
+   {
+    "phrase": "customer experience manager",
+    "jobs": 7,
+    "example": "Customer Experience Manager",
+    "company": "J Sainsbury",
     "auto": false
    },
    {
@@ -594,13 +594,6 @@
     "auto": false
    },
    {
-    "phrase": "lead online manager",
-    "jobs": 4,
-    "example": "Lead Online Manager",
-    "company": "J Sainsbury",
-    "auto": false
-   },
-   {
     "phrase": "kitchen assistant care home",
     "jobs": 3,
     "example": "Kitchen Assistant Care Home",
@@ -634,35 +627,42 @@
     "example": "Commissioning Engineer",
     "company": "Securitas",
     "auto": false
+   },
+   {
+    "phrase": "nursery lunchtime practitioner",
+    "jobs": 3,
+    "example": "Nursery Lunchtime Practitioner",
+    "company": "Storal Learning",
+    "auto": false
    }
   ],
   "signals": {
-   "ns": 328,
-   "pt": 1184,
-   "hr": 394,
-   "tmp": 64
+   "ns": 329,
+   "hr": 395,
+   "pt": 1188,
+   "tmp": 68
   }
  },
  "eligibility": {
-  "eligible": 3237,
+  "eligible": 3243,
   "shortage_list": 308,
   "unlikely": 4299,
   "removed_by_owner": 10,
-  "unlabelled": 9171
+  "unlabelled": 9120
  },
  "sources": {
-  "Ashby": 1971,
+  "Ashby": 1972,
   "BambooHR": 675,
-  "Breezy": 264,
+  "Breezy": 263,
   "Greenhouse": 4070,
-  "Lever": 720,
-  "Oracle": 692,
+  "Lever": 719,
+  "Oracle": 685,
   "Personio": 147,
-  "Pinpoint": 2252,
-  "Recruitee": 207,
-  "SmartRecruiters": 3711,
-  "Teamtailor": 2060,
-  "Workday": 256
+  "Pinpoint": 2244,
+  "Recruitee": 208,
+  "SmartRecruiters": 3707,
+  "Teamtailor": 2061,
+  "Workday": 229
  },
  "suggestions_unmatched": [
   "SLB",
@@ -718,7 +718,7 @@
   "J Sainsbury Plc": {
    "sponsor": "J Sainsbury Plc",
    "boards": 1,
-   "jobs": 168
+   "jobs": 161
   },
   "JPMorgan Chase Bank": {
    "sponsor": "JPMorgan Chase Bank, National Association",
