@@ -1,12 +1,12 @@
 {
- "generated": "2026-12-06T14:27:49.533646+00:00",
+ "generated": "2026-12-06T21:29:23.293833+00:00",
  "sponsors": 119978,
  "sponsors_checked": 119978,
- "boards": 3116,
- "jobs": 16980,
- "companies": 1852,
+ "boards": 3109,
+ "jobs": 16973,
+ "companies": 1853,
  "quality": {
-  "hidden_by_pay": 83,
+  "hidden_by_pay": 84,
   "hidden_by_employer_profile": 84,
   "review": [
    {
@@ -149,7 +149,7 @@
     "phrase": "supervisor",
     "jobs": 26,
     "example": "Supervisor",
-    "company": "Aramark",
+    "company": "Belstaff International",
     "auto": true
    },
    {
@@ -167,13 +167,6 @@
     "auto": true
    },
    {
-    "phrase": "front of house assistant",
-    "jobs": 2,
-    "example": "Front of House Assistant",
-    "company": "Aramark",
-    "auto": true
-   },
-   {
     "phrase": "f and b assistant",
     "jobs": 2,
     "example": "F&B Assistant, The Bell",
@@ -181,10 +174,31 @@
     "auto": true
    },
    {
+    "phrase": "front of house assistant",
+    "jobs": 2,
+    "example": "Front of House Assistant",
+    "company": "Aramark",
+    "auto": true
+   },
+   {
     "phrase": "assistant maintenance supervisor",
     "jobs": 2,
     "example": "Assistant Maintenance Supervisor (Offshore) - Floating Production Storage & Offloading Facility",
     "company": "vGroup International",
+    "auto": true
+   },
+   {
+    "phrase": "f and b supervisor",
+    "jobs": 1,
+    "example": "F&B Supervisor, The Club",
+    "company": "Bamford Collection",
+    "auto": true
+   },
+   {
+    "phrase": "maintenance assistant",
+    "jobs": 1,
+    "example": "Maintenance Assistant (Painter & Decorator)",
+    "company": "Bamford Collection",
     "auto": true
    },
    {
@@ -220,20 +234,6 @@
     "jobs": 1,
     "example": "Coffee Shop Supervisor",
     "company": "Aramark",
-    "auto": true
-   },
-   {
-    "phrase": "f and b supervisor",
-    "jobs": 1,
-    "example": "F&B Supervisor, The Club",
-    "company": "Bamford Collection",
-    "auto": true
-   },
-   {
-    "phrase": "maintenance assistant",
-    "jobs": 1,
-    "example": "Maintenance Assistant (Painter & Decorator)",
-    "company": "Bamford Collection",
     "auto": true
    },
    {
@@ -279,17 +279,17 @@
     "auto": true
    },
    {
-    "phrase": "seasonal supervisor",
-    "jobs": 1,
-    "example": "Seasonal Supervisor",
-    "company": "Mulberry Co (Design)",
-    "auto": true
-   },
-   {
     "phrase": "account payable assistant",
     "jobs": 1,
     "example": "Accounts Payable Assistant - Property (FTC)",
     "company": "Mountain Warehouse",
+    "auto": true
+   },
+   {
+    "phrase": "seasonal supervisor",
+    "jobs": 1,
+    "example": "Seasonal Supervisor",
+    "company": "Mulberry Co (Design)",
     "auto": true
    },
    {
@@ -399,7 +399,7 @@
    },
    {
     "phrase": "chief engineer",
-    "jobs": 20,
+    "jobs": 19,
     "example": "Chief Engineer for HSC RoRoPassenger Ferry",
     "company": "vGroup International",
     "auto": false
@@ -475,17 +475,17 @@
     "auto": false
    },
    {
+    "phrase": "customer experience manager",
+    "jobs": 8,
+    "example": "Customer Experience Manager",
+    "company": "J Sainsbury",
+    "auto": false
+   },
+   {
     "phrase": "care coordinator",
     "jobs": 7,
     "example": "Care Coordinator",
     "company": "GoodOaks Homecare",
-    "auto": false
-   },
-   {
-    "phrase": "customer experience manager",
-    "jobs": 7,
-    "example": "Customer Experience Manager",
-    "company": "J Sainsbury",
     "auto": false
    },
    {
@@ -638,31 +638,31 @@
   ],
   "signals": {
    "ns": 329,
-   "hr": 395,
-   "pt": 1188,
+   "pt": 1191,
+   "hr": 396,
    "tmp": 68
   }
  },
  "eligibility": {
-  "eligible": 3243,
-  "shortage_list": 308,
+  "eligible": 3245,
+  "shortage_list": 305,
   "unlikely": 4299,
   "removed_by_owner": 10,
-  "unlabelled": 9120
+  "unlabelled": 9114
  },
  "sources": {
-  "Ashby": 1972,
+  "Ashby": 1973,
   "BambooHR": 675,
   "Breezy": 263,
-  "Greenhouse": 4070,
+  "Greenhouse": 4072,
   "Lever": 719,
-  "Oracle": 685,
+  "Oracle": 683,
   "Personio": 147,
-  "Pinpoint": 2244,
+  "Pinpoint": 2242,
   "Recruitee": 208,
-  "SmartRecruiters": 3707,
-  "Teamtailor": 2061,
-  "Workday": 229
+  "SmartRecruiters": 3703,
+  "Teamtailor": 2062,
+  "Workday": 226
  },
  "suggestions_unmatched": [
   "SLB",
@@ -703,7 +703,7 @@
   "Funding Circle": {
    "sponsor": "FUNDING CIRCLE LTD",
    "boards": 2,
-   "jobs": 23
+   "jobs": 24
   },
   "GoCardless": {
    "sponsor": "GoCardless Limited",
@@ -718,7 +718,7 @@
   "J Sainsbury Plc": {
    "sponsor": "J Sainsbury Plc",
    "boards": 1,
-   "jobs": 161
+   "jobs": 159
   },
   "JPMorgan Chase Bank": {
    "sponsor": "JPMorgan Chase Bank, National Association",
