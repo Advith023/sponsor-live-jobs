@@ -158,6 +158,14 @@
       match: (a, b) => ((b._m && b._m.pct) || 0) - ((a._m && a._m.pct) || 0) || (b._t || 0) - (a._t || 0),
     }[state.sort] || ((a, b) => (b._t || 0) - (a._t || 0));
     filtered.sort(by);
+    // The same role posted several times (same title, company and place) shows once, with a count
+    const seen = new Map();
+    filtered = filtered.filter((j) => {
+      const k = (j.t + "|" + j.c + "|" + j.l).toLowerCase();
+      const first = seen.get(k);
+      if (first) { first._dup++; return false; }
+      j._dup = 0; seen.set(k, j); return true;
+    });
     state.shown = PAGE;
     writeUrl();
     render();
@@ -185,7 +193,7 @@
     n.querySelector(".co").textContent = j.c;
     const shareBtn = n.querySelector(".share");
     if (shareBtn) shareBtn.onclick = async () => {
-      const text = `${j.t} at ${j.c} - visa sponsorship available`;
+      const text = `${j.t} at ${j.c}, a licensed UK visa sponsor`;
       const url = j.u;
       gc("share-click");
       try {
@@ -197,6 +205,7 @@
     const m = n.querySelector(".meta");
     const add = (txt, cls) => { if (!txt) return; const s = document.createElement("span"); s.textContent = txt; if (cls) s.className = cls; m.appendChild(s); };
     add("📍 " + j.l);
+    if (j._dup) add(`${j._dup + 1} openings like this`, "tag info");
     const when = ago(j.p);
     add(when, when === "Today" || when === "Yesterday" ? "new" : "");
     if (j.r) add("Remote-friendly", "tag");

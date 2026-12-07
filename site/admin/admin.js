@@ -152,6 +152,7 @@
     return null;
   };
 
+  let jobsCache = null;
   // ---------- needs a look: warning signs that a role can't be sponsored (codes from scripts/signals.py)
   const SIGNALS = [
     { code: "ns", label: "Says it can't sponsor", rec: true,
@@ -243,31 +244,55 @@
       const m = text.match(/^Report role:\s*(.+?)\s*\|\s*(.+?)\s*(?:\|\s*(\S+))?\s*$/i);
       if (m) reports.push({ key: (r.find(isDate) || "").trim() + "|" + text, date: (r.find(isDate) || "").trim(), title: m[1], company: m[2], url: m[3] || "" });
     }
-    const fresh = reports.filter((x) => !d.handled[x.key]).length;
-    $("qReportCount").textContent = reports.length ? `${fresh} new, ${reports.length - fresh} dealt with` : "None yet";
-    if (!reports.length) { body.append(row(["", "No reports yet. They appear here within a few minutes of being sent.", "", "", ""])); return; }
-    for (const x of reports.reverse()) {
-      const h = d.handled[x.key];
+    // One row per role: the same job reported more than once is grouped (by apply link, or title and company)
+    const cu = (u) => (u || "").replace(/[?#].*$/, "").replace(/\/$/, "").toLowerCase();
+    const groups = new Map();
+    for (const x of reports) {
+      const g = x.url ? cu(x.url) : (x.title + "|" + x.company).toLowerCase();
+      if (!groups.has(g)) groups.set(g, { ...x, keys: [], dates: [] });
+      const G = groups.get(g); G.keys.push(x.key); G.dates.push(x.date); G.date = x.date;
+    }
+    let live = null;
+    try { live = new Set((jobsCache || (jobsCache = (await (await fetch("../data/jobs.json", { cache: "no-store" })).json()).jobs || [])).map((j) => cu(j.u))); } catch {}
+    const list = [...groups.values()].map((G) => {
+      const hs = G.keys.map((k) => d.handled[k]).filter(Boolean);
+      return { ...G, h: hs.find((h) => h.action === "hide") || hs[0], gone: live && G.url && !live.has(cu(G.url)) };
+    });
+    const fresh = list.filter((x) => !x.h).length;
+    $("qReportCount").textContent = list.length ? `${fresh} new, ${list.length - fresh} dealt with` : "None yet";
+    if (!list.length) { body.append(row(["", "No reports yet. They appear here within a few minutes of being sent.", "", "", ""])); return; }
+    // New first; dealt-with reports for jobs that have since closed are folded away
+    const newest = (x) => Date.parse(x.date) || 0;
+    const show = list.filter((x) => !x.h || !x.gone).sort((a, b) => (!!a.h - !!b.h) || newest(b) - newest(a));
+    const old = list.filter((x) => x.h && x.gone);
+    const draw = (x) => {
       const title = x.url ? Object.assign(el("a", x.title), { href: x.url, target: "_blank", rel: "noopener" }) : x.title;
       const act = el("span");
-      if (!h) {
-        // A report hides only this exact job (by its apply link), never similar titles
-        act.append(btn("Hide", () => handle(x, "hide"), "small"), " ", btn("Ignore", () => handle(x, "ignore"), "small"));
-      } else {
-        act.append(btn("Undo", () => handle(x, "undo"), "small"));
-      }
-      const status = !h ? tag("New", "warn") : h.action === "hide" ? tag("Hidden", "bad") : tag("Ignored", "ok");
-      body.append(row([status, title, x.company, x.date, act]));
+      if (!x.h) act.append(btn("Hide", () => handle(x, "hide"), "small"), " ", btn("Ignore", () => handle(x, "ignore"), "small"));
+      else act.append(btn("Undo", () => handle(x, "undo"), "small"));
+      const status = el("span");
+      status.append(!x.h ? tag("New", "warn") : x.h.action === "hide" ? tag("Hidden", "bad") : tag("Ignored", "ok"));
+      if (x.keys.length > 1) status.append(" ", tag(`Reported ${x.keys.length} times`, "run"));
+      if (x.gone) status.append(" ", tag("No longer on the site", "ok"));
+      return row([status, title, x.company, x.date, act]);
+    };
+    show.forEach((x) => body.append(draw(x)));
+    if (old.length) {
+      const tr = row(["", null, "", "", ""]);
+      const more = btn(`Show ${old.length} older reports for jobs that have closed`, () => { tr.remove(); old.forEach((x) => body.append(draw(x))); }, "small");
+      tr.children[1].append(more); body.append(tr);
     }
   }
   async function handle(x, action) {
     const d = await readRules();
-    const key = x.key;
-    const job = { u: x.url, t: x.title, c: x.company, key };
-    d.hide_jobs = d.hide_jobs.filter((o) => o.key !== key);
-    if (action === "hide") { d.handled[key] = { action }; d.hide_jobs.push(job); }
-    else if (action === "ignore") d.handled[key] = { action };
-    else delete d.handled[key];
+    const keys = x.keys || [x.key];
+    d.hide_jobs = d.hide_jobs.filter((o) => !keys.includes(o.key));
+    for (const key of keys) {
+      if (action === "hide") d.handled[key] = { action };
+      else if (action === "ignore") d.handled[key] = { action };
+      else delete d.handled[key];
+    }
+    if (action === "hide") d.hide_jobs.push({ u: x.url, t: x.title, c: x.company, key: keys[0] });
     await writeRules(action === "undo" ? "Undo a role report decision" : `${action === "hide" ? "Hide" : "Ignore"} reported role "${x.title}" at ${x.company}`);
     toast(action === "hide" ? "Saved. This job leaves the site in about 2 minutes." : action === "undo" ? "Undone. The job comes back at the next refresh." : "Saved.");
     const sheet = await sheetRows().catch(() => null);
@@ -275,7 +300,6 @@
   }
 
   // Search: paste a job title or link and see what the site does with it
-  let jobsCache = null;
   async function searchJobs() {
     const q = $("qSearch").value.trim();
     const out = $("qSearchRows"); out.replaceChildren();
