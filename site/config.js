@@ -5,7 +5,7 @@ window.SPONSORLIVE_CONFIG = {
   "intro": "Every role comes straight from the company's own careers page, and every company is on the Home Office register of licensed Skilled Worker sponsors. No reposts, no ghost listings.",
   "notice": "What we can tell you: the role is live on the company's site and the company holds a Skilled Worker sponsor licence. Sponsorship for a specific role is the employer's decision, so ask the recruiter before you apply.",
   "ownerName": "Advith Ashok",
-  "brandColor": "#16a34a",
+  "brandColor": "#7A3500",
   "alertFormAction": "",
   "featureContactUrl": "",
   "suggestEndpoint": "",

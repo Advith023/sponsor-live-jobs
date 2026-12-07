@@ -1311,6 +1311,7 @@ def run():
     payload = {
         "owner": "Sponsor Scout by Advith Ashok, github.com/Advith023/sponsor-live-jobs",
         "generated": NOW.isoformat(),
+        "build": "ss6460bf0ecc",
         "register": register_url,
         "count": len(jobs),
         "companies": len({j["sp"] for j in jobs}),
@@ -1322,7 +1323,7 @@ def run():
         "generated": NOW.isoformat(), "sponsors": len(sponsors), "sponsors_checked": checked,
         "boards": len(boards), "jobs": len(jobs), "companies": payload["companies"],
         "quality": {"hidden_by_pay": pay_hidden[0], "hidden_by_employer_profile": auto_hidden,
-                    "review": review, "signals": signal_counts},
+                    "review": review, "signals": signal_counts, "build": "ss6460bf0ecc"},
         "eligibility": {k: sum(1 for j in jobs if j.get("el") == v)
                         for k, v in (("eligible", "e"), ("shortage_list", "s"), ("unlikely", "u"), ("removed_by_owner", "x"), ("unlabelled", None))},
         "sources": dict(sorted({src: sum(1 for j in jobs if j["src"] == src) for src in {j["src"] for j in jobs}}.items())),

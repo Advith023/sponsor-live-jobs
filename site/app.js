@@ -8,6 +8,8 @@
   let jobs = [], filtered = [];
 
   // ---------- setup
+  const BUILD = "ss6460bf0ecc";  // build id
+  document.documentElement.dataset.build = BUILD;
   $("#siteName").textContent = cfg.siteName || "Sponsor Scout";
   if (cfg.siteName) document.title = document.title.replace("Sponsor Scout", cfg.siteName);
   if (cfg.headline) $("#headline").textContent = cfg.headline;
