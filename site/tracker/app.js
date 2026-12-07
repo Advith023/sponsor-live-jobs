@@ -84,9 +84,9 @@ function render() {
  $('count').textContent = shown.length + ' of ' + rows.length + ' roles';
  if (!shown.length) {
   $('results').innerHTML = '<div class="empty"><h2>' + (rows.length ? 'No matching roles' : 'No applications yet') + '</h2><p>' +
-   (rows.length ? 'Clear the filters to see all your roles.' : 'Press "+ Track" on any job on Sponsor Scout, add a role here, or let an AI chat fill one in for you.') +
+   (rows.length ? 'Clear the filters to see all your roles.' : 'Paste a job advert and we\'ll fill in the details, or press "+ Track" on any job on Sponsor Scout.') +
    '</p><button id="empty-action">' + (rows.length ? 'Clear filters' : 'Add your first role') + '</button></div>';
-  $('empty-action').onclick = () => rows.length ? (filterSpec.forEach(([id]) => $('f-' + id).value = ''), render()) : openEditor();
+  $('empty-action').onclick = () => rows.length ? (filterSpec.forEach(([id]) => $('f-' + id).value = ''), render()) : $('paste-role').click();
   return;
  }
  $('results').innerHTML = '<div class="table"><table><thead><tr>' + ['Role', 'Sponsorship', 'Stage', 'Deadline', 'Next step'].map(v => '<th scope="col">' + v + '</th>').join('') + '</tr></thead><tbody>' +
@@ -115,22 +115,92 @@ function openEditor(id, draft) {
  $('heading').textContent = editing ? 'Edit role' : 'Add role';
  $('remove').hidden = !editing;
  $('notice').textContent = '';
+ $('applied-q').hidden = !!editing;
+ document.querySelector('[name=appliedq][value=Saved]').checked = true;
  $('fields').innerHTML = Object.entries(groups).map(([g, fs]) => '<fieldset><legend>' + g + '</legend>' + fs.map(field).join('') + '</fieldset>').join('') +
   '<details class="research"' + (research.some(([k]) => row[k]) ? ' open' : '') + '><summary>Research (optional)</summary>' +
   '<p class="fine">Check the company on the <a href="https://www.gov.uk/government/publications/register-of-licensed-sponsors-workers" target="_blank" rel="noopener">register of licensed sponsors</a> under its legal name. A licence means the company can sponsor; whether it will for this role is up to them, so ask.</p>' +
   research.map(field).join('') + '</details>';
  for (const [name] of schema) $('form').elements[name].value = row[name] ?? '';
+ $('form').elements.appliedq.forEach(r => r.onchange = () => { $('form').elements.stage.value = r.value; if (r.value === 'Applied' && !$('form').elements.applied.value) $('form').elements.applied.value = today(); });
  $('editor').showModal();
 }
 $('form').onsubmit = e => {
  e.preventDefault();
- const values = Object.fromEntries([...new FormData(e.target)].map(([n, v]) => [n, v.trim()]));
+ const values = Object.fromEntries([...new FormData(e.target)].filter(([n]) => n !== 'appliedq').map(([n, v]) => [n, v.trim()]));
  const row = {...(editing || draftExtra || {}), ...values, v: 2, id: editing?.id || crypto.randomUUID()};
  if (row.stage !== 'Saved' && !row.applied && (!editing || editing.stage === 'Saved')) row.applied = today();
  try { persist([...rows.filter(r => r.id !== row.id), row]); $('editor').close(); }
  catch { $('notice').textContent = 'Could not save in this browser. Export a backup before making more changes.'; }
 };
 $('remove').onclick = () => { if (editing && confirm('Delete this role?')) { persist(rows.filter(r => r.id !== editing.id)); $('editor').close(); } };
+
+// ---------- read a pasted job advert, on this device, no AI needed
+const PLACES = ['London','Manchester','Birmingham','Leeds','Glasgow','Edinburgh','Bristol','Liverpool','Newcastle','Sheffield','Nottingham','Leicester','Cardiff','Belfast','Cambridge','Oxford','Reading','Brighton','Southampton','Portsmouth','Milton Keynes','Coventry','Bath','Exeter','Plymouth','York','Aberdeen','Dundee','Swansea','Norwich','Ipswich','Derby','Stoke','Bournemouth','Guildford','Slough','Watford','Luton','Northampton','Peterborough','Cheltenham','Gloucester','Warrington','Chester','Bradford','Hull','Sunderland','Middlesbrough','Durham','Lincoln','Canterbury','Basingstoke','Crawley','Swindon','Stevenage','Farnborough','Wolverhampton','Huddersfield','Preston','Bolton','Inverness','Stirling','Remote','Hybrid'];
+let jobsIndex;  // Sponsor Scout's own live jobs, loaded once, used to fill from a link or spot the company
+async function loadJobs() {
+ if (jobsIndex !== undefined) return jobsIndex;
+ try { jobsIndex = (await (await fetch('../data/jobs.json')).json()).jobs || []; } catch { jobsIndex = []; }
+ return jobsIndex;
+}
+const ukDate = raw => {
+ if (!raw) return '';
+ const t = raw.replace(/(\d)(st|nd|rd|th)\b/i, '$1').replace(/,/g, ' ').trim();
+ const m = t.match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{2,4})$/);  // UK order: day/month/year
+ const hasYear = /\d{4}/.test(t);
+ let d = m ? new Date(Date.UTC(+(m[3].length === 2 ? '20' + m[3] : m[3]), +m[2] - 1, +m[1])) : new Date((hasYear ? t : t + ' ' + new Date().getFullYear()) + ' UTC');
+ if (isNaN(d)) return '';
+ if (!hasYear && !m && d < new Date(Date.now() - 86400000 * 31)) d.setUTCFullYear(d.getUTCFullYear() + 1);
+ return d.toISOString().slice(0, 10);
+};
+function readAdvert(text, jobs) {
+ const rawLines = text.split(/\r?\n/).filter(l => l.trim());
+ const bullet = rawLines.map(l => /^\s*([•*·\-–—]|\d+[.)])\s/.test(l));
+ const lines = rawLines.map(l => l.replace(/^\s*([•*·\-–—]|\d+[.)])\s+/, '').trim());
+ const JOBWORD = /\b(analyst|engineer|developer|scientist|manager|executive|officer|assistant|associate|lead|head|director|consultant|designer|specialist|coordinator|administrator|advisor|adviser|architect|accountant|solicitor|lawyer|counsel|paralegal|nurse|doctor|teacher|lecturer|researcher|technician|chef|planner|recruiter|partner|intern|graduate|apprentice|representative|agent|writer|editor|producer|programmer|tester|owner|operator|supervisor|controller|buyer|surveyor)\b/i;
+ const NAV = /cookie|sign in|log ?in|menu|skip to|^apply|share|save job|search|careers?$|^jobs?$|promoted|applicants|^home$/i;
+ const out = {};
+ const label = re => { for (const l of lines) { const m = l.match(new RegExp('^(?:' + re + ')\\s*[:\\-]\\s*(.{2,120})$', 'i')); if (m) return m[1].trim(); } return ''; };
+ out.title = label('job title|role|position|vacancy') ||
+  lines.slice(0, 15).find(l => l.length < 90 && JOBWORD.test(l) && !NAV.test(l) && !/\s{2,}/.test(l) && !/[.!?]$/.test(l)) ||
+  lines.find(l => l.length > 3 && l.length < 90 && !NAV.test(l) && !/\s{2,}/.test(l)) || '';
+ // LinkedIn and many boards put "Company · Location" on the line under the title
+ const ti = lines.indexOf(out.title), under = ti >= 0 ? lines[ti + 1] || '' : '';
+ if (/\s[·•|]\s/.test(under)) out._co2 = under.split(/\s[·•|]\s/)[0].trim();
+ out.title = out.title.replace(/\s+(at|@|-|\|)\s+.*$/, m => (out._co = m.replace(/^\s+(at|@|-|\|)\s+/, ''), ''));
+ // company: a label, a known sponsor named in the advert, "About X", or "Title at X"
+ out.employer = label('company|employer|organisation|organization|hiring company') || (out._co2 && !PLACES.some(p => out._co2.includes(p)) ? out._co2 : '');
+ delete out._co2;
+ if (!out.employer && jobs.length) {
+  const lower = ' ' + text.toLowerCase().replace(/[^a-z0-9&]+/g, ' ') + ' ';
+  let best = '';
+  for (const c of new Set(jobs.map(j => j.c))) { const k = ' ' + c.toLowerCase().replace(/[^a-z0-9&]+/g, ' ').trim() + ' '; if (k.length > 4 && k.length > best.length + 2 && lower.includes(k)) best = c; }
+  out.employer = best;
+ }
+ if (!out.employer) { const a = lines.map(l => l.match(/^about\s+(?!the role|the job|you|us|this)(.{2,50})$/i)).find(Boolean); out.employer = a ? a[1].replace(/[:.]$/, '') : out._co || ''; }
+ delete out._co;
+ out.location = label('location|based in|office|workplace');
+ if (!out.location) { for (const p of PLACES) if (new RegExp('\\b' + p + '\\b', 'i').test(text)) { out.location = p; break; } }
+ const sal = text.match(/£\s?\d[\d,.]*\s?k?(?:\s*(?:-|to|–)\s*£?\s?\d[\d,.]*\s?k?)?(?:\s*(?:per|a|an|\/|p\.?)\s*(?:annum|year|yr|hour|hr|day|a\.?|h))?/i);
+ out.salary = sal ? sal[0].trim() : (label('salary|pay|compensation') || '');
+ const dl = text.match(/(?:closing date|deadline|apply by|applications? close[sd]?(?: on)?|closes(?: on)?)\s*[:\-]?\s*(?:on\s+)?([0-9]{1,2}(?:st|nd|rd|th)?[\s\/.-]+[A-Za-z0-9]{1,9}(?:[\s\/.-]+\d{2,4})?|[A-Za-z]+\s+\d{1,2}(?:st|nd|rd|th)?(?:,?\s+\d{4})?)/i);
+ out.deadline = dl ? ukDate(dl[1]) : '';
+ const sentences = lines.flatMap(l => l.split(/(?<=[.!?])\s+/));
+ out.sponsorNotes = sentences.filter(x => /sponsor|visa|right to work|work permit|skilled worker/i.test(x) && x.length < 300).slice(0, 3).join(' ');
+ if (/(unable|not able|cannot|can't|do not|don't|will not|won't|not)\s+(?:currently\s+)?(?:to\s+)?(?:offer|provide|support|sponsor)\w*\s+(?:\w+\s+){0,3}sponsor|no\s+(?:visa\s+)?sponsorship|without\s+(?:the\s+need\s+for\s+)?(?:visa\s+)?sponsorship/i.test(out.sponsorNotes || '')) out.sponsor = 'Not offered';
+ const head = lines.findIndex(l => /^(requirements|essential|what you('|’)ll need|what we('|’)re looking for|you('|’)ll have|about you|skills|experience|qualifications|who you are|you have)\b.{0,40}$/i.test(l));
+ if (head >= 0) {
+  const stop = l => /:\s|sponsor|visa|right to work|salary|closing|apply|^about\b|benefits|what we offer/i.test(l);
+  const take = [];
+  for (let i = head + 1; i < lines.length && take.length < 6; i++) {
+   if (stop(lines[i]) || lines[i].length > 180 || (bullet[head + 1] && !bullet[i])) break;
+   take.push(lines[i]);
+  }
+  if (take.length) out.requirements = take.join('; ');
+ }
+ return Object.fromEntries(Object.entries(out).filter(([, v]) => v));
+}
+const looksLikeAiReply = t => (t.match(/^\s*[*-]*\s*\**\s*(role title|company|location|salary|job link|deadline|sponsorship notes|key requirements)\s*\**\s*:/gim) || []).length >= 3;
 
 // ---------- fill with AI: the person copies a prompt into any AI chat, then pastes the reply back
 const aiFields = [
@@ -164,24 +234,35 @@ function parseReply(input) {
  if (out.url && !/^https?:\/\//i.test(out.url)) out.url = '';
  return out;
 }
-$('paste-role').onclick = () => { $('record-text').value = ''; $('paste-error').textContent = ''; $('copy-msg').textContent = ''; $('paste-dialog').showModal(); };
+$('paste-role').onclick = () => { $('record-text').value = ''; $('paste-url').value = ''; $('paste-error').textContent = ''; $('copy-msg').textContent = ''; $('paste-dialog').showModal(); loadJobs(); };
+$('manual').onclick = () => { $('paste-dialog').close(); openEditor(); };
 $('copy-prompt').onclick = async () => {
  try { await navigator.clipboard.writeText(prompt); $('copy-msg').textContent = 'Copied. Paste it into your AI chat with the job advert.'; }
  catch { $('ai-prompt').select(); $('copy-msg').textContent = 'Select the text above and copy it.'; }
 };
-$('paste-form').onsubmit = e => {
+$('paste-form').onsubmit = async e => {
  e.preventDefault();
- let draft;
- try { draft = parseReply($('record-text').value); }
- catch { $('paste-error').textContent = "That doesn't look like the AI's reply. Paste just the filled-in lines."; return; }
- if (!draft.title && !draft.employer) { $('paste-error').textContent = 'No role title or company found. Paste the lines the AI sent back, starting with "Role title:".'; return; }
+ const text = $('record-text').value.trim(), link = $('paste-url').value.trim();
+ if (!text && !link) { $('paste-error').textContent = 'Paste the job advert, or a job link.'; return; }
+ const jobs = await loadJobs();
+ let draft = {};
+ try { draft = text ? (looksLikeAiReply(text) ? parseReply(text) : readAdvert(text, jobs)) : {}; }
+ catch { $('paste-error').textContent = "We couldn't read that. Try pasting the advert text again."; return; }
+ if (link) {
+  draft.url = /^https?:\/\//i.test(link) ? link : 'https://' + link;
+  const hit = jobs.find(j => cleanUrl(j.u) === cleanUrl(draft.url));
+  if (hit) Object.assign(draft, {title: hit.t, employer: hit.c, location: draft.location || hit.l});
+  else if (!text) { $('paste-error').textContent = "We don't list that job, so paste the advert text too and we'll fill in the rest."; return; }
+ }
  $('paste-dialog').close();
  openEditor(undefined, draft);
- $('notice').textContent = (duplicates({...defaults, ...draft, id: ''}).length ? 'You may already be tracking this role. ' : '') + 'Check the details, then save.';
+ const missing = ['title', 'employer'].filter(k => !draft[k]).map(k => k === 'title' ? 'role title' : 'company');
+ $('notice').textContent = (duplicates({...defaults, ...draft, id: ''}).length ? 'You may already be tracking this role. ' : '') +
+  (missing.length ? 'We couldn\'t find the ' + missing.join(' or ') + ', please add it. ' : '') + 'Check the details, then save.';
 };
 
 // ---------- buttons, backup
-$('add').onclick = () => openEditor();
+
 $('results').onclick = e => { if (e.target.dataset.edit) openEditor(e.target.dataset.edit); };
 document.querySelectorAll('[data-close]').forEach(b => b.onclick = () => $(b.dataset.close).close());
 $('export').onclick = () => {

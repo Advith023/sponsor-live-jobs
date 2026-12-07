@@ -11,3 +11,9 @@ header nav{display:flex;align-items:center;gap:18px}header nav a{color:#d6efe6;f
 .steps{padding-left:20px;line-height:1.5}.steps li{margin:4px 0}#ai-prompt{font:13px ui-monospace,Menlo,monospace;background:#f2f7f5}
 a.muted{display:inline-block;margin-right:8px}
 #copy-prompt{margin:6px 0 12px}
+.how{display:flex;flex-wrap:wrap;gap:10px;padding:0;margin:0 0 16px;list-style:none;counter-reset:h}.how li{flex:1 1 240px;background:#fff;border:1px solid #d6e1dd;border-radius:10px;padding:12px 14px;counter-increment:h}.how li::before{content:counter(h);display:inline-grid;place-items:center;width:22px;height:22px;margin-right:8px;border-radius:50%;background:#122c26;color:#fff;font-size:12px;font-weight:800}
+.workflow ul{margin:8px 0 2px;padding-left:20px;line-height:1.5}
+.linkish{background:none;border:0;padding:0;text-decoration:underline;cursor:pointer;color:#246753;font-weight:600}
+.aibox{margin-top:12px;border-top:1px solid #d6e1dd;padding-top:10px}.aibox summary{cursor:pointer;font-weight:700}
+.appliedq{display:flex;gap:16px;align-items:center;flex-wrap:wrap;background:#f2f7f5;border:1px solid #d6e1dd;border-radius:10px;padding:10px 14px;margin-bottom:10px}.appliedq span{font-weight:750}.appliedq label{display:flex;gap:6px;align-items:center;margin:0}
+.appliedq label{white-space:nowrap}
