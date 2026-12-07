@@ -7,3 +7,7 @@ header nav{display:flex;align-items:center;gap:18px}header nav a{color:#d6efe6;f
 .folderbox{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;background:#f2f7f5;border:1px solid #d6e1dd;border-radius:10px;padding:10px 12px}
 .folderbox p{margin:0;flex:1 1 260px}.fine{font-size:12.5px}#attach-list li{margin:6px 0}#attach-list button{margin-left:6px;padding:5px 9px}
 @media (max-width:640px){header{flex-direction:column;align-items:flex-start;gap:8px}header nav{flex-wrap:wrap}}
+.research{border:1px solid #d6e1dd;border-radius:10px;padding:10px 14px;margin:10px 0}.research summary{cursor:pointer;font-weight:700}
+.steps{padding-left:20px;line-height:1.5}.steps li{margin:4px 0}#ai-prompt{font:13px ui-monospace,Menlo,monospace;background:#f2f7f5}
+a.muted{display:inline-block;margin-right:8px}
+#copy-prompt{margin:6px 0 12px}
