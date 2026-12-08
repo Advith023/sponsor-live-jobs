@@ -1,12 +1,12 @@
 {
- "generated": "2026-12-07T17:05:45.107867+00:00",
+ "generated": "2026-12-08T03:10:09.476372+00:00",
  "sponsors": 119991,
  "sponsors_checked": 119991,
- "boards": 3105,
- "jobs": 16887,
- "companies": 1847,
+ "boards": 3101,
+ "jobs": 16864,
+ "companies": 1844,
  "quality": {
-  "hidden_by_pay": 87,
+  "hidden_by_pay": 83,
   "hidden_by_employer_profile": 81,
   "review": [
    {
@@ -167,13 +167,6 @@
     "auto": true
    },
    {
-    "phrase": "front of house assistant",
-    "jobs": 2,
-    "example": "Front of House Assistant",
-    "company": "Aramark",
-    "auto": true
-   },
-   {
     "phrase": "f and b assistant",
     "jobs": 2,
     "example": "F&B Assistant, The Bell",
@@ -181,10 +174,31 @@
     "auto": true
    },
    {
+    "phrase": "front of house assistant",
+    "jobs": 2,
+    "example": "Front of House Assistant",
+    "company": "Aramark",
+    "auto": true
+   },
+   {
     "phrase": "assistant maintenance supervisor",
     "jobs": 2,
     "example": "Assistant Maintenance Supervisor (Offshore) - Floating Production Storage & Offloading Facility",
     "company": "vGroup International",
+    "auto": true
+   },
+   {
+    "phrase": "f and b supervisor",
+    "jobs": 1,
+    "example": "F&B Supervisor, The Club",
+    "company": "Bamford Collection",
+    "auto": true
+   },
+   {
+    "phrase": "maintenance assistant",
+    "jobs": 1,
+    "example": "Maintenance Assistant (Painter & Decorator)",
+    "company": "Bamford Collection",
     "auto": true
    },
    {
@@ -227,20 +241,6 @@
     "jobs": 1,
     "example": "Coffee Shop Supervisor",
     "company": "Aramark",
-    "auto": true
-   },
-   {
-    "phrase": "f and b supervisor",
-    "jobs": 1,
-    "example": "F&B Supervisor, The Club",
-    "company": "Bamford Collection",
-    "auto": true
-   },
-   {
-    "phrase": "maintenance assistant",
-    "jobs": 1,
-    "example": "Maintenance Assistant (Painter & Decorator)",
-    "company": "Bamford Collection",
     "auto": true
    },
    {
@@ -371,7 +371,7 @@
    },
    {
     "phrase": "live",
-    "jobs": 42,
+    "jobs": 41,
     "example": "Live-in Care Assistant",
     "company": "Cera Care",
     "auto": false
@@ -427,7 +427,7 @@
    },
    {
     "phrase": "electro technical officer",
-    "jobs": 12,
+    "jobs": 11,
     "example": "Electro Technical Officer for Self Unloader (Hiring Office: India)",
     "company": "vGroup International",
     "auto": false
@@ -638,32 +638,32 @@
   ],
   "signals": {
    "ns": 330,
-   "hr": 403,
    "pt": 1186,
+   "hr": 404,
    "tmp": 66
   },
   "build": "ss6460bf0ecc"
  },
  "eligibility": {
-  "eligible": 3194,
-  "shortage_list": 316,
-  "unlikely": 4303,
+  "eligible": 3189,
+  "shortage_list": 315,
+  "unlikely": 4292,
   "removed_by_owner": 10,
-  "unlabelled": 9064
+  "unlabelled": 9058
  },
  "sources": {
-  "Ashby": 1958,
-  "BambooHR": 675,
+  "Ashby": 1954,
+  "BambooHR": 677,
   "Breezy": 264,
-  "Greenhouse": 4078,
-  "Lever": 719,
-  "Oracle": 671,
+  "Greenhouse": 4081,
+  "Lever": 718,
+  "Oracle": 653,
   "Personio": 143,
-  "Pinpoint": 2258,
-  "Recruitee": 211,
-  "SmartRecruiters": 3692,
-  "Teamtailor": 2048,
-  "Workday": 170
+  "Pinpoint": 2253,
+  "Recruitee": 210,
+  "SmartRecruiters": 3691,
+  "Teamtailor": 2049,
+  "Workday": 171
  },
  "suggestions_unmatched": [
   "SLB",
@@ -699,7 +699,7 @@
   "Deliveroo": {
    "sponsor": "Roofoods Ltd t/a Deliveroo",
    "boards": 2,
-   "jobs": 137
+   "jobs": 138
   },
   "Funding Circle": {
    "sponsor": "FUNDING CIRCLE LTD",
@@ -719,12 +719,12 @@
   "J Sainsbury Plc": {
    "sponsor": "J Sainsbury Plc",
    "boards": 1,
-   "jobs": 154
+   "jobs": 138
   },
   "JPMorgan Chase Bank": {
    "sponsor": "JPMorgan Chase Bank, National Association",
    "boards": 1,
-   "jobs": 517
+   "jobs": 515
   },
   "Kpler": {
    "sponsor": "Kpler Limited",
@@ -754,7 +754,7 @@
   "Spotify": {
    "sponsor": "Spotify Limited",
    "boards": 1,
-   "jobs": 49
+   "jobs": 48
   },
   "Synthesia": {
    "sponsor": "Synthesia Limited",
