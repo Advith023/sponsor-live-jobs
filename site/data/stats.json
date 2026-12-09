@@ -1,13 +1,13 @@
 {
- "generated": "2026-12-08T16:46:34.074687+00:00",
+ "generated": "2026-12-09T00:18:35.348671+00:00",
  "sponsors": 120011,
  "sponsors_checked": 120011,
- "boards": 3098,
- "jobs": 16878,
+ "boards": 3084,
+ "jobs": 16894,
  "companies": 1843,
  "quality": {
   "hidden_by_pay": 85,
-  "hidden_by_employer_profile": 85,
+  "hidden_by_employer_profile": 83,
   "review": [
    {
     "phrase": "back of house nandoca",
@@ -146,10 +146,26 @@
     "reported": 1
    },
    {
+    "phrase": "ai associate",
+    "jobs": 1,
+    "example": "AI Associate, Growth",
+    "company": "Private Equity Insights",
+    "auto": false,
+    "reported": 1
+   },
+   {
+    "phrase": "ai operation associate",
+    "jobs": 1,
+    "example": "AI Operations Associate",
+    "company": "Private Equity Insights",
+    "auto": false,
+    "reported": 1
+   },
+   {
     "phrase": "supervisor",
-    "jobs": 27,
+    "jobs": 26,
     "example": "Supervisor",
-    "company": "Aramark",
+    "company": "Belstaff International",
     "auto": true
    },
    {
@@ -167,17 +183,17 @@
     "auto": true
    },
    {
-    "phrase": "front of house assistant",
-    "jobs": 2,
-    "example": "Front of House Assistant",
-    "company": "Aramark",
-    "auto": true
-   },
-   {
     "phrase": "f and b assistant",
     "jobs": 2,
     "example": "F&B Assistant, The Bell",
     "company": "Bamford Collection",
+    "auto": true
+   },
+   {
+    "phrase": "front of house assistant",
+    "jobs": 2,
+    "example": "Front of House Assistant",
+    "company": "Aramark",
     "auto": true
    },
    {
@@ -192,6 +208,20 @@
     "jobs": 2,
     "example": "Assistant Maintenance Supervisor (Offshore) - Floating Production Storage & Offloading Facility",
     "company": "vGroup International",
+    "auto": true
+   },
+   {
+    "phrase": "f and b supervisor",
+    "jobs": 1,
+    "example": "F&B Supervisor, The Club",
+    "company": "Bamford Collection",
+    "auto": true
+   },
+   {
+    "phrase": "maintenance assistant",
+    "jobs": 1,
+    "example": "Maintenance Assistant (Painter & Decorator)",
+    "company": "Bamford Collection",
     "auto": true
    },
    {
@@ -244,31 +274,10 @@
     "auto": true
    },
    {
-    "phrase": "f and b supervisor",
-    "jobs": 1,
-    "example": "F&B Supervisor, The Club",
-    "company": "Bamford Collection",
-    "auto": true
-   },
-   {
-    "phrase": "maintenance assistant",
-    "jobs": 1,
-    "example": "Maintenance Assistant (Painter & Decorator)",
-    "company": "Bamford Collection",
-    "auto": true
-   },
-   {
     "phrase": "early year education advisor",
     "jobs": 1,
     "example": "Early Years Education Advisor",
     "company": "Fennies Day Nurseries",
-    "auto": true
-   },
-   {
-    "phrase": "field care supervisor",
-    "jobs": 1,
-    "example": "Field Care Supervisor - Mid Sussex",
-    "company": "Guardian Angel Carers",
     "auto": true
    },
    {
@@ -293,17 +302,17 @@
     "auto": true
    },
    {
-    "phrase": "seasonal supervisor",
-    "jobs": 1,
-    "example": "Seasonal Supervisor",
-    "company": "Mulberry Co (Design)",
-    "auto": true
-   },
-   {
     "phrase": "account payable assistant",
     "jobs": 1,
     "example": "Accounts Payable Assistant - Property (FTC)",
     "company": "Mountain Warehouse",
+    "auto": true
+   },
+   {
+    "phrase": "seasonal supervisor",
+    "jobs": 1,
+    "example": "Seasonal Supervisor",
+    "company": "Mulberry Co (Design)",
     "auto": true
    },
    {
@@ -352,6 +361,13 @@
     "phrase": "cluster group and reservation supervisor",
     "jobs": 1,
     "example": "Cluster Groups & Reservations Supervisor",
+    "company": "Splendid Hospitality Group",
+    "auto": true
+   },
+   {
+    "phrase": "guest service supervisor",
+    "jobs": 1,
+    "example": "Guest Service Supervisor",
     "company": "Splendid Hospitality Group",
     "auto": true
    },
@@ -517,17 +533,17 @@
     "auto": false
    },
    {
-    "phrase": "customer experience manager",
-    "jobs": 6,
-    "example": "Customer Experience Manager",
-    "company": "J Sainsbury",
-    "auto": false
-   },
-   {
     "phrase": "field service engineer",
     "jobs": 5,
     "example": "Field Service Engineer (West Sussex)",
     "company": "InPost",
+    "auto": false
+   },
+   {
+    "phrase": "customer experience manager",
+    "jobs": 5,
+    "example": "Customer Experience Manager",
+    "company": "J Sainsbury",
     "auto": false
    },
    {
@@ -638,32 +654,32 @@
   ],
   "signals": {
    "ns": 333,
-   "pt": 1187,
-   "hr": 411,
-   "tmp": 63
+   "pt": 1184,
+   "hr": 409,
+   "tmp": 61
   },
   "build": "ss6460bf0ecc"
  },
  "eligibility": {
-  "eligible": 3177,
-  "shortage_list": 319,
-  "unlikely": 4309,
+  "eligible": 3188,
+  "shortage_list": 318,
+  "unlikely": 4288,
   "removed_by_owner": 10,
-  "unlabelled": 9063
+  "unlabelled": 9090
  },
  "sources": {
-  "Ashby": 1947,
-  "BambooHR": 668,
+  "Ashby": 1952,
+  "BambooHR": 669,
   "Breezy": 268,
-  "Greenhouse": 4074,
-  "Lever": 714,
-  "Oracle": 657,
+  "Greenhouse": 4070,
+  "Lever": 713,
+  "Oracle": 636,
   "Personio": 144,
-  "Pinpoint": 2275,
-  "Recruitee": 213,
-  "SmartRecruiters": 3701,
-  "Teamtailor": 2064,
-  "Workday": 153
+  "Pinpoint": 2268,
+  "Recruitee": 212,
+  "SmartRecruiters": 3697,
+  "Teamtailor": 2051,
+  "Workday": 214
  },
  "suggestions_unmatched": [
   "SLB",
@@ -704,7 +720,7 @@
   "Funding Circle": {
    "sponsor": "FUNDING CIRCLE LTD",
    "boards": 2,
-   "jobs": 20
+   "jobs": 19
   },
   "GoCardless": {
    "sponsor": "GoCardless Limited",
@@ -719,12 +735,12 @@
   "J Sainsbury Plc": {
    "sponsor": "J Sainsbury Plc",
    "boards": 1,
-   "jobs": 139
+   "jobs": 119
   },
   "JPMorgan Chase Bank": {
    "sponsor": "JPMorgan Chase Bank, National Association",
    "boards": 1,
-   "jobs": 518
+   "jobs": 517
   },
   "Kpler": {
    "sponsor": "Kpler Limited",
@@ -734,7 +750,7 @@
   "Monzo Bank": {
    "sponsor": "Monzo Bank Ltd",
    "boards": 1,
-   "jobs": 52
+   "jobs": 51
   },
   "Octopus Energy": {
    "sponsor": "Octopus Energy Limited",
