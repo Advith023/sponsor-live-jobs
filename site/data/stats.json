@@ -1,12 +1,12 @@
 {
- "generated": "2026-12-09T19:00:12.400359+00:00",
+ "generated": "2026-12-10T04:34:31.689480+00:00",
  "sponsors": 120038,
  "sponsors_checked": 120038,
- "boards": 3077,
- "jobs": 16790,
- "companies": 1836,
+ "boards": 3071,
+ "jobs": 16826,
+ "companies": 1837,
  "quality": {
-  "hidden_by_pay": 87,
+  "hidden_by_pay": 84,
   "hidden_by_employer_profile": 87,
   "review": [
    {
@@ -165,7 +165,7 @@
     "phrase": "supervisor",
     "jobs": 26,
     "example": "Supervisor",
-    "company": "Belstaff International",
+    "company": "Aramark",
     "auto": true
    },
    {
@@ -316,17 +316,17 @@
     "auto": true
    },
    {
-    "phrase": "seasonal supervisor",
-    "jobs": 1,
-    "example": "Seasonal Supervisor",
-    "company": "Mulberry Co (Design)",
-    "auto": true
-   },
-   {
     "phrase": "account payable assistant",
     "jobs": 1,
     "example": "Accounts Payable Assistant - Property (FTC)",
     "company": "Mountain Warehouse",
+    "auto": true
+   },
+   {
+    "phrase": "seasonal supervisor",
+    "jobs": 1,
+    "example": "Seasonal Supervisor",
+    "company": "Mulberry Co (Design)",
     "auto": true
    },
    {
@@ -653,33 +653,33 @@
    }
   ],
   "signals": {
-   "ns": 331,
-   "pt": 1173,
+   "ns": 330,
+   "pt": 1170,
    "hr": 408,
-   "tmp": 57
+   "tmp": 60
   },
   "build": "ss6460bf0ecc"
  },
  "eligibility": {
-  "eligible": 3144,
-  "shortage_list": 305,
-  "unlikely": 4283,
+  "eligible": 3150,
+  "shortage_list": 309,
+  "unlikely": 4279,
   "removed_by_owner": 9,
-  "unlabelled": 9049
+  "unlabelled": 9079
  },
  "sources": {
-  "Ashby": 1959,
-  "BambooHR": 673,
+  "Ashby": 1962,
+  "BambooHR": 672,
   "Breezy": 270,
   "Greenhouse": 4073,
-  "Lever": 662,
-  "Oracle": 633,
+  "Lever": 661,
+  "Oracle": 624,
   "Personio": 142,
-  "Pinpoint": 2269,
+  "Pinpoint": 2257,
   "Recruitee": 212,
-  "SmartRecruiters": 3711,
-  "Teamtailor": 2040,
-  "Workday": 146
+  "SmartRecruiters": 3705,
+  "Teamtailor": 2033,
+  "Workday": 215
  },
  "suggestions_unmatched": [
   "SLB",
@@ -735,7 +735,7 @@
   "J Sainsbury Plc": {
    "sponsor": "J Sainsbury Plc",
    "boards": 1,
-   "jobs": 121
+   "jobs": 112
   },
   "JPMorgan Chase Bank": {
    "sponsor": "JPMorgan Chase Bank, National Association",
@@ -785,7 +785,7 @@
   "Teya Services": {
    "sponsor": "Teya Europe Ltd",
    "boards": 2,
-   "jobs": 59
+   "jobs": 60
   },
   "Trainline": {
    "sponsor": "Trainline.com Ltd",
