@@ -1,12 +1,12 @@
 {
- "generated": "2026-12-10T20:56:21.545781+00:00",
+ "generated": "2026-12-11T06:48:01.681815+00:00",
  "sponsors": 120018,
  "sponsors_checked": 120018,
- "boards": 3068,
- "jobs": 16646,
- "companies": 1825,
+ "boards": 3061,
+ "jobs": 16600,
+ "companies": 1824,
  "quality": {
-  "hidden_by_pay": 82,
+  "hidden_by_pay": 81,
   "hidden_by_employer_profile": 84,
   "review": [
    {
@@ -190,17 +190,17 @@
     "auto": true
    },
    {
-    "phrase": "front of house assistant",
-    "jobs": 2,
-    "example": "Front of House Assistant",
-    "company": "Aramark",
-    "auto": true
-   },
-   {
     "phrase": "f and b assistant",
     "jobs": 2,
     "example": "F&B Assistant, The Bell",
     "company": "Bamford Collection",
+    "auto": true
+   },
+   {
+    "phrase": "front of house assistant",
+    "jobs": 2,
+    "example": "Front of House Assistant",
+    "company": "Aramark",
     "auto": true
    },
    {
@@ -215,6 +215,13 @@
     "jobs": 2,
     "example": "Asst. Cargo Supervisor - Floating Production Storage & Offloading Facility",
     "company": "vGroup International",
+    "auto": true
+   },
+   {
+    "phrase": "maintenance assistant",
+    "jobs": 1,
+    "example": "Maintenance Assistant (Painter & Decorator)",
+    "company": "Bamford Collection",
     "auto": true
    },
    {
@@ -264,13 +271,6 @@
     "jobs": 1,
     "example": "Coffee Shop Supervisor",
     "company": "Aramark",
-    "auto": true
-   },
-   {
-    "phrase": "maintenance assistant",
-    "jobs": 1,
-    "example": "Maintenance Assistant (Painter & Decorator)",
-    "company": "Bamford Collection",
     "auto": true
    },
    {
@@ -408,7 +408,7 @@
    },
    {
     "phrase": "able seaman",
-    "jobs": 19,
+    "jobs": 20,
     "example": "Able Seaman for LNG Carrier (Hiring Office: India)",
     "company": "vGroup International",
     "auto": false
@@ -449,9 +449,9 @@
     "auto": false
    },
    {
-    "phrase": "3rd officer",
-    "jobs": 12,
-    "example": "3rd Officer for Chemical Tanker (Hiring Office: Brazil)",
+    "phrase": "fitter",
+    "jobs": 11,
+    "example": "Fitter for LNG Carrier \u2013 beg May (Hiring Office: India)",
     "company": "vGroup International",
     "auto": false
    },
@@ -470,6 +470,13 @@
     "auto": false
    },
    {
+    "phrase": "3rd officer",
+    "jobs": 11,
+    "example": "3rd Officer for Chemical Tanker (Hiring Office: Brazil)",
+    "company": "vGroup International",
+    "auto": false
+   },
+   {
     "phrase": "bosun",
     "jobs": 10,
     "example": "Bosun for Bulk Carrier \u2013 end February (Hiring Office: India)",
@@ -477,16 +484,16 @@
     "auto": false
    },
    {
-    "phrase": "fitter",
-    "jobs": 10,
-    "example": "Fitter for LNG Carrier \u2013 beg May (Hiring Office: India)",
+    "phrase": "oiler",
+    "jobs": 9,
+    "example": "Oiler for LPG Carrier - beg February (Hiring Office: India)",
     "company": "vGroup International",
     "auto": false
    },
    {
-    "phrase": "oiler",
+    "phrase": "2nd officer",
     "jobs": 8,
-    "example": "Oiler for LPG Carrier - beg February (Hiring Office: India)",
+    "example": "2nd Officer for Crude Oil Tanker (Hiring Office: India)",
     "company": "vGroup International",
     "auto": false
    },
@@ -501,13 +508,6 @@
     "phrase": "ordinary seaman",
     "jobs": 7,
     "example": "Ordinary Seaman for Chemical Tanker \u2013 beg March (Hiring Office: India)",
-    "company": "vGroup International",
-    "auto": false
-   },
-   {
-    "phrase": "2nd officer",
-    "jobs": 7,
-    "example": "2nd Officer for Crude Oil Tanker (Hiring Office: India)",
     "company": "vGroup International",
     "auto": false
    },
@@ -654,32 +654,32 @@
   ],
   "signals": {
    "ns": 324,
-   "pt": 1167,
-   "hr": 393,
-   "tmp": 57
+   "pt": 1158,
+   "hr": 392,
+   "tmp": 54
   },
   "build": "ss6460bf0ecc"
  },
  "eligibility": {
-  "eligible": 3109,
-  "shortage_list": 299,
-  "unlikely": 4254,
+  "eligible": 3108,
+  "shortage_list": 297,
+  "unlikely": 4221,
   "removed_by_owner": 8,
-  "unlabelled": 8976
+  "unlabelled": 8966
  },
  "sources": {
-  "Ashby": 1952,
+  "Ashby": 1954,
   "BambooHR": 675,
   "Breezy": 264,
-  "Greenhouse": 4020,
-  "Lever": 646,
-  "Oracle": 616,
-  "Personio": 141,
-  "Pinpoint": 2249,
-  "Recruitee": 212,
-  "SmartRecruiters": 3722,
-  "Teamtailor": 2007,
-  "Workday": 142
+  "Greenhouse": 4016,
+  "Lever": 650,
+  "Oracle": 595,
+  "Personio": 139,
+  "Pinpoint": 2251,
+  "Recruitee": 213,
+  "SmartRecruiters": 3713,
+  "Teamtailor": 2004,
+  "Workday": 126
  },
  "suggestions_unmatched": [
   "SLB",
@@ -735,12 +735,12 @@
   "J Sainsbury Plc": {
    "sponsor": "J Sainsbury Plc",
    "boards": 1,
-   "jobs": 120
+   "jobs": 102
   },
   "JPMorgan Chase Bank": {
    "sponsor": "JPMorgan Chase Bank, National Association",
    "boards": 1,
-   "jobs": 496
+   "jobs": 493
   },
   "Kpler": {
    "sponsor": "Kpler Limited",
