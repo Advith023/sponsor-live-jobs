@@ -1,10 +1,10 @@
 {
- "generated": "2026-12-11T22:00:25.283695+00:00",
+ "generated": "2026-12-12T06:45:37.647627+00:00",
  "sponsors": 120003,
  "sponsors_checked": 120003,
- "boards": 3060,
- "jobs": 16611,
- "companies": 1826,
+ "boards": 3049,
+ "jobs": 16586,
+ "companies": 1827,
  "quality": {
   "hidden_by_pay": 80,
   "hidden_by_employer_profile": 85,
@@ -393,17 +393,17 @@
     "auto": false
    },
    {
-    "phrase": "chief officer",
-    "jobs": 28,
-    "example": "Chief Officer for LNG Carrier \u2013 beg March (Hiring Office: India)",
-    "company": "vGroup International",
-    "auto": false
-   },
-   {
     "phrase": "register your interest",
     "jobs": 26,
     "example": "Register Your Interest",
     "company": "Reiss",
+    "auto": false
+   },
+   {
+    "phrase": "chief officer",
+    "jobs": 26,
+    "example": "Chief Officer for LNG Carrier \u2013 beg March (Hiring Office: India)",
+    "company": "vGroup International",
     "auto": false
    },
    {
@@ -477,16 +477,16 @@
     "auto": false
    },
    {
-    "phrase": "3rd officer",
-    "jobs": 10,
-    "example": "3rd Officer for Chemical Tanker (Hiring Office: Brazil)",
+    "phrase": "oiler",
+    "jobs": 9,
+    "example": "Oiler for LPG Carrier - beg February (Hiring Office: India)",
     "company": "vGroup International",
     "auto": false
    },
    {
-    "phrase": "oiler",
+    "phrase": "3rd officer",
     "jobs": 9,
-    "example": "Oiler for LPG Carrier - beg February (Hiring Office: India)",
+    "example": "3rd Officer for Chemical Tanker (Hiring Office: Brazil)",
     "company": "vGroup International",
     "auto": false
    },
@@ -654,32 +654,32 @@
   ],
   "signals": {
    "ns": 324,
-   "pt": 1160,
    "hr": 394,
+   "pt": 1159,
    "tmp": 57
   },
   "build": "ss6460bf0ecc"
  },
  "eligibility": {
-  "eligible": 3098,
-  "shortage_list": 298,
-  "unlikely": 4229,
+  "eligible": 3097,
+  "shortage_list": 296,
+  "unlikely": 4216,
   "removed_by_owner": 8,
-  "unlabelled": 8978
+  "unlabelled": 8969
  },
  "sources": {
-  "Ashby": 1959,
+  "Ashby": 1956,
   "BambooHR": 678,
   "Breezy": 264,
-  "Greenhouse": 4007,
-  "Lever": 646,
-  "Oracle": 577,
+  "Greenhouse": 4006,
+  "Lever": 647,
+  "Oracle": 568,
   "Personio": 139,
-  "Pinpoint": 2247,
-  "Recruitee": 226,
-  "SmartRecruiters": 3713,
-  "Teamtailor": 2015,
-  "Workday": 140
+  "Pinpoint": 2238,
+  "Recruitee": 225,
+  "SmartRecruiters": 3712,
+  "Teamtailor": 2012,
+  "Workday": 141
  },
  "suggestions_unmatched": [
   "SLB",
@@ -735,12 +735,12 @@
   "J Sainsbury Plc": {
    "sponsor": "J Sainsbury Plc",
    "boards": 1,
-   "jobs": 101
+   "jobs": 93
   },
   "JPMorgan Chase Bank": {
    "sponsor": "JPMorgan Chase Bank, National Association",
    "boards": 1,
-   "jobs": 476
+   "jobs": 475
   },
   "Kpler": {
    "sponsor": "Kpler Limited",
