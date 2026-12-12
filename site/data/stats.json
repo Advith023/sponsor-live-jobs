@@ -1,9 +1,9 @@
 {
- "generated": "2026-12-12T06:45:37.647627+00:00",
+ "generated": "2026-12-12T20:47:48.688014+00:00",
  "sponsors": 120003,
  "sponsors_checked": 120003,
- "boards": 3049,
- "jobs": 16586,
+ "boards": 3047,
+ "jobs": 16590,
  "companies": 1827,
  "quality": {
   "hidden_by_pay": 80,
@@ -654,31 +654,31 @@
   ],
   "signals": {
    "ns": 324,
+   "pt": 1161,
    "hr": 394,
-   "pt": 1159,
    "tmp": 57
   },
   "build": "ss6460bf0ecc"
  },
  "eligibility": {
-  "eligible": 3097,
+  "eligible": 3096,
   "shortage_list": 296,
-  "unlikely": 4216,
-  "removed_by_owner": 8,
-  "unlabelled": 8969
+  "unlikely": 4217,
+  "removed_by_owner": 9,
+  "unlabelled": 8972
  },
  "sources": {
-  "Ashby": 1956,
+  "Ashby": 1955,
   "BambooHR": 678,
-  "Breezy": 264,
-  "Greenhouse": 4006,
+  "Breezy": 266,
+  "Greenhouse": 4004,
   "Lever": 647,
-  "Oracle": 568,
+  "Oracle": 569,
   "Personio": 139,
-  "Pinpoint": 2238,
+  "Pinpoint": 2241,
   "Recruitee": 225,
   "SmartRecruiters": 3712,
-  "Teamtailor": 2012,
+  "Teamtailor": 2013,
   "Workday": 141
  },
  "suggestions_unmatched": [
@@ -735,7 +735,7 @@
   "J Sainsbury Plc": {
    "sponsor": "J Sainsbury Plc",
    "boards": 1,
-   "jobs": 93
+   "jobs": 94
   },
   "JPMorgan Chase Bank": {
    "sponsor": "JPMorgan Chase Bank, National Association",
@@ -750,7 +750,7 @@
   "Monzo Bank": {
    "sponsor": "Monzo Bank Ltd",
    "boards": 1,
-   "jobs": 54
+   "jobs": 53
   },
   "Octopus Energy": {
    "sponsor": "Octopus Energy Limited",
