@@ -1,10 +1,10 @@
 {
- "generated": "2026-12-13T05:22:42.701779+00:00",
+ "generated": "2026-12-13T19:58:45.242316+00:00",
  "sponsors": 120003,
  "sponsors_checked": 120003,
- "boards": 3038,
- "jobs": 16565,
- "companies": 1826,
+ "boards": 3036,
+ "jobs": 16558,
+ "companies": 1825,
  "quality": {
   "hidden_by_pay": 79,
   "hidden_by_employer_profile": 85,
@@ -190,17 +190,17 @@
     "auto": true
    },
    {
-    "phrase": "f and b assistant",
-    "jobs": 2,
-    "example": "F&B Assistant, The Bell",
-    "company": "Bamford Collection",
-    "auto": true
-   },
-   {
     "phrase": "front of house assistant",
     "jobs": 2,
     "example": "Front of House Assistant",
     "company": "Aramark",
+    "auto": true
+   },
+   {
+    "phrase": "f and b assistant",
+    "jobs": 2,
+    "example": "F&B Assistant, The Bell",
+    "company": "Bamford Collection",
     "auto": true
    },
    {
@@ -215,13 +215,6 @@
     "jobs": 2,
     "example": "Asst. Cargo Supervisor - Floating Production Storage & Offloading Facility",
     "company": "vGroup International",
-    "auto": true
-   },
-   {
-    "phrase": "maintenance assistant",
-    "jobs": 1,
-    "example": "Maintenance Assistant (Painter & Decorator)",
-    "company": "Bamford Collection",
     "auto": true
    },
    {
@@ -271,6 +264,13 @@
     "jobs": 1,
     "example": "Coffee Shop Supervisor",
     "company": "Aramark",
+    "auto": true
+   },
+   {
+    "phrase": "maintenance assistant",
+    "jobs": 1,
+    "example": "Maintenance Assistant (Painter & Decorator)",
+    "company": "Bamford Collection",
     "auto": true
    },
    {
@@ -654,30 +654,30 @@
   ],
   "signals": {
    "ns": 324,
-   "pt": 1156,
-   "hr": 394,
+   "pt": 1154,
+   "hr": 395,
    "tmp": 54
   },
   "build": "ss6460bf0ecc"
  },
  "eligibility": {
-  "eligible": 3096,
-  "shortage_list": 296,
-  "unlikely": 4199,
+  "eligible": 3092,
+  "shortage_list": 294,
+  "unlikely": 4197,
   "removed_by_owner": 9,
-  "unlabelled": 8965
+  "unlabelled": 8966
  },
  "sources": {
-  "Ashby": 1955,
-  "BambooHR": 678,
+  "Ashby": 1957,
+  "BambooHR": 676,
   "Breezy": 266,
-  "Greenhouse": 4002,
-  "Lever": 648,
-  "Oracle": 563,
+  "Greenhouse": 4000,
+  "Lever": 649,
+  "Oracle": 562,
   "Personio": 139,
-  "Pinpoint": 2240,
+  "Pinpoint": 2237,
   "Recruitee": 225,
-  "SmartRecruiters": 3711,
+  "SmartRecruiters": 3709,
   "Teamtailor": 2013,
   "Workday": 125
  },
@@ -735,7 +735,7 @@
   "J Sainsbury Plc": {
    "sponsor": "J Sainsbury Plc",
    "boards": 1,
-   "jobs": 88
+   "jobs": 87
   },
   "JPMorgan Chase Bank": {
    "sponsor": "JPMorgan Chase Bank, National Association",
@@ -785,7 +785,7 @@
   "Teya Services": {
    "sponsor": "Teya Europe Ltd",
    "boards": 2,
-   "jobs": 60
+   "jobs": 59
   },
   "Trainline": {
    "sponsor": "Trainline.com Ltd",
