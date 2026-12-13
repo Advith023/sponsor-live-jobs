@@ -1,12 +1,12 @@
 {
- "generated": "2026-12-12T20:47:48.688014+00:00",
+ "generated": "2026-12-13T05:22:42.701779+00:00",
  "sponsors": 120003,
  "sponsors_checked": 120003,
- "boards": 3047,
- "jobs": 16590,
- "companies": 1827,
+ "boards": 3038,
+ "jobs": 16565,
+ "companies": 1826,
  "quality": {
-  "hidden_by_pay": 80,
+  "hidden_by_pay": 79,
   "hidden_by_employer_profile": 85,
   "review": [
    {
@@ -190,17 +190,17 @@
     "auto": true
    },
    {
-    "phrase": "front of house assistant",
-    "jobs": 2,
-    "example": "Front of House Assistant",
-    "company": "Aramark",
-    "auto": true
-   },
-   {
     "phrase": "f and b assistant",
     "jobs": 2,
     "example": "F&B Assistant, The Bell",
     "company": "Bamford Collection",
+    "auto": true
+   },
+   {
+    "phrase": "front of house assistant",
+    "jobs": 2,
+    "example": "Front of House Assistant",
+    "company": "Aramark",
     "auto": true
    },
    {
@@ -215,6 +215,13 @@
     "jobs": 2,
     "example": "Asst. Cargo Supervisor - Floating Production Storage & Offloading Facility",
     "company": "vGroup International",
+    "auto": true
+   },
+   {
+    "phrase": "maintenance assistant",
+    "jobs": 1,
+    "example": "Maintenance Assistant (Painter & Decorator)",
+    "company": "Bamford Collection",
     "auto": true
    },
    {
@@ -264,13 +271,6 @@
     "jobs": 1,
     "example": "Coffee Shop Supervisor",
     "company": "Aramark",
-    "auto": true
-   },
-   {
-    "phrase": "maintenance assistant",
-    "jobs": 1,
-    "example": "Maintenance Assistant (Painter & Decorator)",
-    "company": "Bamford Collection",
     "auto": true
    },
    {
@@ -582,6 +582,13 @@
     "auto": false
    },
    {
+    "phrase": "hotel staff",
+    "jobs": 4,
+    "example": "Hotel Staff",
+    "company": "Greene King",
+    "auto": false
+   },
+   {
     "phrase": "supply nursery educator",
     "jobs": 4,
     "example": "Supply Nursery Educator",
@@ -638,13 +645,6 @@
     "auto": false
    },
    {
-    "phrase": "hotel staff",
-    "jobs": 3,
-    "example": "Hotel Staff",
-    "company": "Greene King",
-    "auto": false
-   },
-   {
     "phrase": "mobile patrol officer",
     "jobs": 3,
     "example": "Mobile Patrol Officer",
@@ -654,32 +654,32 @@
   ],
   "signals": {
    "ns": 324,
-   "pt": 1161,
+   "pt": 1156,
    "hr": 394,
-   "tmp": 57
+   "tmp": 54
   },
   "build": "ss6460bf0ecc"
  },
  "eligibility": {
   "eligible": 3096,
   "shortage_list": 296,
-  "unlikely": 4217,
+  "unlikely": 4199,
   "removed_by_owner": 9,
-  "unlabelled": 8972
+  "unlabelled": 8965
  },
  "sources": {
   "Ashby": 1955,
   "BambooHR": 678,
   "Breezy": 266,
-  "Greenhouse": 4004,
-  "Lever": 647,
-  "Oracle": 569,
+  "Greenhouse": 4002,
+  "Lever": 648,
+  "Oracle": 563,
   "Personio": 139,
-  "Pinpoint": 2241,
+  "Pinpoint": 2240,
   "Recruitee": 225,
-  "SmartRecruiters": 3712,
+  "SmartRecruiters": 3711,
   "Teamtailor": 2013,
-  "Workday": 141
+  "Workday": 125
  },
  "suggestions_unmatched": [
   "SLB",
@@ -735,7 +735,7 @@
   "J Sainsbury Plc": {
    "sponsor": "J Sainsbury Plc",
    "boards": 1,
-   "jobs": 94
+   "jobs": 88
   },
   "JPMorgan Chase Bank": {
    "sponsor": "JPMorgan Chase Bank, National Association",
