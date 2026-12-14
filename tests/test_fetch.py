@@ -242,3 +242,10 @@ def test_insights_match_exact_or_unambiguous_only():
     assert out["co"]["Monzo Bank Ltd"]["sw"] == [38, 42]          # FOI2025/12841: 2023, 2024
     assert "sw" not in out["co"]["Definitely Not A Real Sponsor Ltd"]  # no guess when not found
     assert out["meta"]["ref"] == "FOI2025/12841" and out["meta"]["url"].startswith("https://www.whatdotheyknow.com/")
+
+
+def test_employer_pages_helpers():
+    import build_pages as bp
+    assert bp.slugify("Marks & Spencer plc") == "marks-and-spencer-plc"
+    assert bp.fig("*") == "5 or fewer" and bp.fig(None) == "none recorded" and bp.fig(1515) == "1,515"
+    assert bp.reg_date("x/Register_-_2026-12-14.csv") == "14 December 2026"

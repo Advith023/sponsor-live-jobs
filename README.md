@@ -84,6 +84,7 @@ python3 -m http.server -d site 8000    # open http://localhost:8000
 
 | Date | Work |
 |---|---|
+| 2026-12-14 | **Get found on Google.** Employer pages: `scripts/build_pages.py` runs in the deploy job (not committed, `site/company/` is git-ignored) and writes a page for every employer with a live role (1,760 today) at `/company/<name>/`: "Does X sponsor UK visas?", licence and rating from the register, 2023 and 2024 certificate figures from FOI2025/12841 with sources linked, neutral disclaimer, and its live roles (newest 200, apply links go to the employer's site). Plus an A to Z index at `/company/` and a full `sitemap.xml` with last-updated dates (1,764 URLs). Quick wins: home title now "Visa sponsorship jobs in the UK \| Sponsor Scout"; social preview image `site/og.png` (1200x630) on every page; tracker meta description and canonical; a short FAQ on the home page with FAQ schema; Employers links in the header and footer. |
 | 2026-12-14 | **Sponsorship insights** button on every job. Shows, each with its source linked: the licence as listed on the GOV.UK register (name, town, rating; a B rating gets a neutral pointer to GOV.UK guidance), and Skilled Worker certificates of sponsorship assigned in 2023 and 2024 from the Home Office response to FOI2025/12841 (22 Dec 2025, published on WhatDoTheyKnow), with internal transfers shown separately. Counts of 5 or fewer appear as "5 or fewer" (Home Office withholds them). Names match exactly or by an unambiguous normalised name only; otherwise "No published figures found" (1,385 of 1,825 employers matched). Neutral one-line summary, disclaimer and a correction route. Data: `data/foi/` (source files), `scripts/build_foi.py` → `data/foi_cos.json`; `scripts/insights.py` writes `site/data/insights.json` on every refresh. The FOI2026/03173 "2025" file was not used: its totals (about 1.03m) look multi-year, not calendar 2025. |
 | 2026-12-07 | New look: cream `#F3EBD7` replaces the green header, rust `#7A3500` for text on it and for buttons and accents (site, tracker, control centre, `config.js` brandColor). Logo mark as `site/logo.svg` (also the favicon). New About page (`site/about/`) linked from the header, footer and sitemap. |
 | 2026-12-07 | Health check fixes. Site: the same role posted several times (same title, company and location; 504 cases, 708 extra cards) now shows once with "N openings like this". Share text changed from "visa sponsorship available" to "a licensed UK visa sponsor" so it doesn't over-promise. Control centre: repeat reports of the same job are grouped into one row ("Reported N times") and Hide/Ignore/Undo apply to all of them; dealt-with reports for jobs that have since closed are folded behind a "Show older reports" button. Removed 2 duplicate entries from `hide_jobs`. |
@@ -129,6 +130,10 @@ python3 -m http.server -d site 8000    # open http://localhost:8000
 - Sponsorship history under the hood (after the 17 Nov launch): certificates per year and route per employer from the Home Office migration transparency data. Show years separately, display small numbers as "<5", only on confident name matches, and label it a guide, not a promise.
 
 ---
+
+## Acknowledgements
+
+Sponsor Scout was designed and built by Advith Ashok. Claude, an AI assistant made by Anthropic, helped with parts of the code and with pushing changes to this repository, under Advith's direction.
 
 Sponsor data: [Register of licensed sponsors: workers](https://www.gov.uk/government/publications/register-of-licensed-sponsors-workers). Contains public sector information licensed under the Open Government Licence v3.0.
 

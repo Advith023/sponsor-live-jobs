@@ -12,7 +12,7 @@ on:
         default: "8000"
   push:
     branches: [main]
-    paths: ["site/**", ".github/workflows/**", "data/title_rules.json"]
+    paths: ["site/**", ".github/workflows/**", "data/title_rules.json", "scripts/build_pages.py"]
 
 permissions:
   contents: write
@@ -101,6 +101,8 @@ jobs:
         with:
           ref: main
       - uses: actions/configure-pages@v5
+      - name: Build employer pages and sitemap
+        run: python3 scripts/build_pages.py
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
