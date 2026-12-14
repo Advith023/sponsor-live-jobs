@@ -179,6 +179,9 @@
   },
   "11/18/2026 15:44:45|Report role: Data and Strategy Analyst | Plentific | https://jobs.ashbyhq.com/plentific/4076892f-627c-4899-b6ba-e0c9ae7cb9b1": {
    "action": "hide"
+  },
+  "12/8/2026 18:21:37|Report role: AI Associate, Growth | Private Equity Insights | https://job-boards.greenhouse.io/privateequityinsights/jobs/8227515003": {
+   "action": "hide"
   }
  },
  "hide_jobs": [
@@ -487,6 +490,12 @@
    "t": "Data and Strategy Analyst",
    "c": "Plentific",
    "key": "11/18/2026 15:44:45|Report role: Data and Strategy Analyst | Plentific | https://jobs.ashbyhq.com/plentific/4076892f-627c-4899-b6ba-e0c9ae7cb9b1"
+  },
+  {
+   "u": "https://job-boards.greenhouse.io/privateequityinsights/jobs/8227515003",
+   "t": "AI Associate, Growth",
+   "c": "Private Equity Insights",
+   "key": "12/8/2026 18:21:37|Report role: AI Associate, Growth | Private Equity Insights | https://job-boards.greenhouse.io/privateequityinsights/jobs/8227515003"
   }
  ],
  "auto_hide": [
