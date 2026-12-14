@@ -1,9 +1,9 @@
 {
- "generated": "2026-12-13T19:58:45.242316+00:00",
+ "generated": "2026-12-14T04:36:01.457177+00:00",
  "sponsors": 120003,
  "sponsors_checked": 120003,
- "boards": 3036,
- "jobs": 16558,
+ "boards": 3035,
+ "jobs": 16528,
  "companies": 1825,
  "quality": {
   "hidden_by_pay": 79,
@@ -165,7 +165,7 @@
     "phrase": "supervisor",
     "jobs": 24,
     "example": "Supervisor",
-    "company": "Aramark",
+    "company": "Belstaff International",
     "auto": true
    },
    {
@@ -190,13 +190,6 @@
     "auto": true
    },
    {
-    "phrase": "front of house assistant",
-    "jobs": 2,
-    "example": "Front of House Assistant",
-    "company": "Aramark",
-    "auto": true
-   },
-   {
     "phrase": "f and b assistant",
     "jobs": 2,
     "example": "F&B Assistant, The Bell",
@@ -211,10 +204,31 @@
     "auto": true
    },
    {
+    "phrase": "front of house assistant",
+    "jobs": 2,
+    "example": "Front of House Assistant",
+    "company": "Aramark",
+    "auto": true
+   },
+   {
     "phrase": "asst cargo supervisor",
     "jobs": 2,
     "example": "Asst. Cargo Supervisor - Floating Production Storage & Offloading Facility",
     "company": "vGroup International",
+    "auto": true
+   },
+   {
+    "phrase": "maintenance assistant",
+    "jobs": 1,
+    "example": "Maintenance Assistant (Painter & Decorator)",
+    "company": "Bamford Collection",
+    "auto": true
+   },
+   {
+    "phrase": "behaviour support assistant",
+    "jobs": 1,
+    "example": "Behaviour Support Assistant",
+    "company": "CareTech Holdings",
     "auto": true
    },
    {
@@ -264,20 +278,6 @@
     "jobs": 1,
     "example": "Coffee Shop Supervisor",
     "company": "Aramark",
-    "auto": true
-   },
-   {
-    "phrase": "maintenance assistant",
-    "jobs": 1,
-    "example": "Maintenance Assistant (Painter & Decorator)",
-    "company": "Bamford Collection",
-    "auto": true
-   },
-   {
-    "phrase": "behaviour support assistant",
-    "jobs": 1,
-    "example": "Behaviour Support Assistant",
-    "company": "CareTech Holdings",
     "auto": true
    },
    {
@@ -379,17 +379,17 @@
     "auto": false
    },
    {
-    "phrase": "assistant manager",
-    "jobs": 39,
-    "example": "Assistant Manager",
-    "company": "Aramark",
-    "auto": false
-   },
-   {
     "phrase": "live",
     "jobs": 39,
     "example": "Live-in Care Assistant",
     "company": "Cera Care",
+    "auto": false
+   },
+   {
+    "phrase": "assistant manager",
+    "jobs": 39,
+    "example": "Assistant Manager",
+    "company": "Aramark",
     "auto": false
    },
    {
@@ -449,16 +449,23 @@
     "auto": false
    },
    {
+    "phrase": "fitter",
+    "jobs": 11,
+    "example": "Fitter for LNG Carrier \u2013 beg May (Hiring Office: India)",
+    "company": "vGroup International",
+    "auto": false
+   },
+   {
     "phrase": "electro technical officer",
-    "jobs": 12,
+    "jobs": 11,
     "example": "Electro Technical Officer for Self Unloader (Hiring Office: India)",
     "company": "vGroup International",
     "auto": false
    },
    {
-    "phrase": "fitter",
-    "jobs": 11,
-    "example": "Fitter for LNG Carrier \u2013 beg May (Hiring Office: India)",
+    "phrase": "oiler",
+    "jobs": 10,
+    "example": "Oiler for LPG Carrier - beg February (Hiring Office: India)",
     "company": "vGroup International",
     "auto": false
    },
@@ -473,13 +480,6 @@
     "phrase": "2nd engineer",
     "jobs": 10,
     "example": "2nd Engineer for Self-Unloader \u2013 end March (Hiring Office: India)",
-    "company": "vGroup International",
-    "auto": false
-   },
-   {
-    "phrase": "oiler",
-    "jobs": 9,
-    "example": "Oiler for LPG Carrier - beg February (Hiring Office: India)",
     "company": "vGroup International",
     "auto": false
    },
@@ -547,13 +547,6 @@
     "auto": false
    },
    {
-    "phrase": "area manager",
-    "jobs": 4,
-    "example": "Area Manager",
-    "company": "Aramark",
-    "auto": false
-   },
-   {
     "phrase": "tutor",
     "jobs": 4,
     "example": "Tutor",
@@ -579,6 +572,13 @@
     "jobs": 4,
     "example": "Care Professional (Domiciliary)",
     "company": "GoodOaks Homecare",
+    "auto": false
+   },
+   {
+    "phrase": "area manager",
+    "jobs": 4,
+    "example": "Area Manager",
+    "company": "Aramark",
     "auto": false
    },
    {
@@ -654,31 +654,31 @@
   ],
   "signals": {
    "ns": 324,
-   "pt": 1154,
-   "hr": 395,
+   "pt": 1151,
+   "hr": 394,
    "tmp": 54
   },
   "build": "ss6460bf0ecc"
  },
  "eligibility": {
-  "eligible": 3092,
+  "eligible": 3087,
   "shortage_list": 294,
-  "unlikely": 4197,
+  "unlikely": 4187,
   "removed_by_owner": 9,
-  "unlabelled": 8966
+  "unlabelled": 8951
  },
  "sources": {
-  "Ashby": 1957,
-  "BambooHR": 676,
+  "Ashby": 1955,
+  "BambooHR": 677,
   "Breezy": 266,
-  "Greenhouse": 4000,
-  "Lever": 649,
-  "Oracle": 562,
-  "Personio": 139,
-  "Pinpoint": 2237,
+  "Greenhouse": 4002,
+  "Lever": 647,
+  "Oracle": 556,
+  "Personio": 140,
+  "Pinpoint": 2232,
   "Recruitee": 225,
-  "SmartRecruiters": 3709,
-  "Teamtailor": 2013,
+  "SmartRecruiters": 3701,
+  "Teamtailor": 2002,
   "Workday": 125
  },
  "suggestions_unmatched": [
@@ -735,7 +735,7 @@
   "J Sainsbury Plc": {
    "sponsor": "J Sainsbury Plc",
    "boards": 1,
-   "jobs": 87
+   "jobs": 81
   },
   "JPMorgan Chase Bank": {
    "sponsor": "JPMorgan Chase Bank, National Association",
