@@ -39,7 +39,7 @@ def test_regions():
     assert fj.regions("London / United Kingdom", False) == ["London"]
     assert fj.regions("Cardiff, London or Remote (UK)", False) == ["London", "Wales", "Remote"]
     assert fj.regions("Manchester, England", True) == ["North West", "Remote"]
-    assert fj.regions("London / Stockholm", False) == ["London"]
+    assert fj.regions("London / Stockholm", False) == ["London", "Also outside the UK"]
     assert fj.regions("United Kingdom", False) == ["UK (other / unspecified)"]
     assert "Scotland" in fj.regions("Edinburgh", False)
 
@@ -249,3 +249,13 @@ def test_employer_pages_helpers():
     assert bp.slugify("Marks & Spencer plc") == "marks-and-spencer-plc"
     assert bp.fig("*") == "5 or fewer" and bp.fig(None) == "none recorded" and bp.fig(1515) == "1,515"
     assert bp.reg_date("x/Register_-_2026-12-14.csv") == "14 December 2026"
+
+
+def test_non_uk_locations_dropped():
+    import fetch_jobs as fj
+    for loc in ["Sydney, New South Wales, Australia", "Lancaster, Pennsylvania", "Bristol, PA", "Durham, NC",
+                "London, Alabama", "North York, Ontario", "New York Office / Cambridge Office / United States"]:
+        assert not fj.is_uk(loc), loc
+    for loc in ["London", "Cardiff, Wales", "Lancaster, UK", "Johannesburg / UK / Nigeria", "London, Montreal, Singapore",
+                "Milton Park / United Kingdom", "Remote - UK"]:
+        assert fj.is_uk(loc), loc

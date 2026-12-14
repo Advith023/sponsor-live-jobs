@@ -220,19 +220,63 @@ UK_RE = re.compile(
     r"canterbury|woking|farnborough|bracknell|high wycombe|st albans|hemel hempstead|"
     r"egham|staines|uxbridge|heathrow|hammersmith|shoreditch|croydon|wimbledon|"
     r"remote\s*[-\u2013(,]?\s*uk)\b", re.I)
-UK_COUNTRY = re.compile(r"\b(united kingdom|uk|u\.k\.|gb|gbr|great britain|england|scotland|wales|northern ireland)\b", re.I)
+UK_COUNTRY = re.compile(r"\b(united kingdom|uk|u\.k\.|gb|gbr|great britain|england|scotland|(?<!south )wales|northern ireland)\b", re.I)
 # Places that share names with UK cities
 FALSE_FRIENDS = re.compile(r"\b(new york|new england|new south wales|new london|new hampshire|york,?\s*pa|"
                            r"london,?\s*(on|ontario|ky|oh|canada)|birmingham,?\s*(al|alabama)|"
                            r"cambridge,?\s*(ma|massachusetts)|manchester,?\s*(nh|ct)|reading,?\s*pa|"
-                           r"bristol,?\s*(ct|tn|va)|richmond,?\s*va|perth,?\s*(wa|australia))\b", re.I)
+                           r"bristol,?\s*(ct|tn|va|pa)|richmond,?\s*va|perth,?\s*(wa|australia))\b", re.I)
+# Signs a location part is outside the UK
+FOREIGN = (r"australia|new zealand|united states|usa|u\.s\.a?|america|canada|ireland(?<!northern ireland)|india|singapore|"
+           r"south africa|nigeria|kenya|ghana|uae|dubai|germany|france|spain|italy|netherlands|portugal|poland|sweden|"
+           r"switzerland|belgium|austria|denmark|norway|finland|czech|romania|bulgaria|greece|hungary|israel|japan|china|"
+           r"hong kong|brazil|mexico|argentina|philippines|malaysia|apac|"
+           r"dublin|paris|berlin|munich|amsterdam|madrid|barcelona|lisbon|zurich|zug|geneva|lausanne|copenhagen|stockholm|"
+           r"oslo|warsaw|prague|vienna|brussels|milan|rome|athens|budapest|bucharest|sofia|tel aviv|tokyo|toronto|montreal|"
+           r"vancouver|new york|san francisco|seattle|boston|chicago|austin|bangalore|bengaluru|mumbai|hyderabad|pune|"
+           r"chennai|sydney|melbourne|johannesburg|cape town|lagos|nairobi|riyadh|doha|abu dhabi")
+STATES = (r"new south wales|queensland|western australia|victoria|ontario|british columbia|quebec|alberta|"
+          r"alabama|alaska|arizona|arkansas|california|colorado|connecticut|delaware|florida|hawaii|idaho|illinois|indiana|"
+          r"iowa|kansas|kentucky|louisiana|maine|maryland|massachusetts|michigan|minnesota|mississippi|missouri|montana|"
+          r"nebraska|nevada|new hampshire|new jersey|new mexico|north carolina|north dakota|ohio|oklahoma|oregon|"
+          r"pennsylvania|rhode island|south carolina|south dakota|tennessee|texas|utah|vermont|virginia|washington,?\s*dc|"
+          r"west virginia|wisconsin|wyoming")
+STATE_RE = re.compile(r"\b(" + STATES + r")\b"
+                      r"|,\s*(?!uk\b|gb\b)(a[klrz]|c[aot]|d[ce]|fl|ga|hi|i[adln]|k[sy]|la|m[adeinost]|n[cdehjmvy]|o[hkr]|pa|ri|"
+                      r"s[cd]|t[nx]|ut|v[at]|w[aivy])\b(?!\s*\w)", re.I)
+NON_UK = re.compile(r"\b(" + FOREIGN + r")\b|" + STATE_RE.pattern, re.I)
+
+
+def uk_part(p: str) -> bool:
+    """One location part (between / ; |) is in the UK."""
+    if not p.strip():
+        return False
+    if UK_COUNTRY.search(p):
+        return not FALSE_FRIENDS.search(p) or bool(re.search(r"united kingdom|\buk\b|england|scotland", p, re.I))
+    items = [i for i in re.split(r"\s*,\s*", p) if i]
+    if len(items) >= 3 and not STATE_RE.search(p):  # a list of cities, e.g. "London, Montreal, Singapore"
+        return any(UK_RE.search(i) and not NON_UK.search(i) for i in items)
+    return bool(UK_RE.search(p)) and not FALSE_FRIENDS.search(p) and not NON_UK.search(p)
+
+
+# UK place names also common in the US, Canada and Australia
+TWIN_NAMES = re.compile(r"\b(cambridge|birmingham|manchester|bristol|reading|york|lancaster|durham|aberdeen|plymouth|"
+                        r"bedford|colchester|portsmouth|perth|newcastle|richmond|oxford|cheltenham|exeter|bolton|chester)\b", re.I)
 
 
 def is_uk(loc: str) -> bool:
     if not loc:
         return False
-    return any(UK_COUNTRY.search(p) or (UK_RE.search(p) and not FALSE_FRIENDS.search(p))
-               for p in re.split(r"\s*[/;|]\s*", loc))
+    parts = [p for p in re.split(r"\s*[/;|]\s*", loc) if p.strip()]
+    uk = [p for p in parts if uk_part(p)]
+    if not uk:
+        return False
+    # "New York Office / Cambridge Office / United States": a twin name next to a non-UK country, with no UK country anywhere
+    if (not UK_COUNTRY.search(loc) and re.search(r"united states|\busa?\b|canada|australia", loc, re.I)
+            and all(not UK_RE.search(TWIN_NAMES.sub("", p)) for p in uk)):
+        return False
+    return True
+
 
 # ---------------------------------------------------------------- UK regions
 
@@ -257,7 +301,10 @@ def regions(loc: str, remote: bool) -> list[str]:
     out = [r for r, rx in REGION_RE if rx.search(text) and not FALSE_FRIENDS.search(text)]
     if remote or re.search(r"remote", text, re.I):
         out.append("Remote")
-    return out or ["UK (other / unspecified)"]
+    out = out or ["UK (other / unspecified)"]
+    if any(NON_UK.search(p) or FALSE_FRIENDS.search(p) for p in re.split(r"\s*[/;|]\s*", loc or "")):
+        out.append("Also outside the UK")
+    return out
 
 # ---------------------------------------------------------------- Categories
 

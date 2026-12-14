@@ -178,7 +178,7 @@
     if (state.all) renderChips("#why", "why", reasons, state.why, WHY_ORDER);
   }
   const REGION_ORDER = ["London", "South East", "East of England", "South West", "Midlands", "North West",
-    "Yorkshire & North East", "Scotland", "Wales", "Northern Ireland", "Remote", "UK (other / unspecified)"];
+    "Yorkshire & North East", "Scotland", "Wales", "Northern Ireland", "Remote", "UK (other / unspecified)", "Also outside the UK"];
 
   // ---------- rendering
   const tpl = $("#tpl").content;
