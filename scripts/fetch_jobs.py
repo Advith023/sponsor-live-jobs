@@ -39,6 +39,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import apply_rules  # noqa: E402
 import signals  # noqa: E402
+import insights  # noqa: E402
 import skills  # noqa: E402
 import eligibility  # noqa: E402
 
@@ -1318,6 +1319,7 @@ def run():
         "jobs": jobs,
     }
     OUT_PATH.write_text(json.dumps(payload, separators=(",", ":"), ensure_ascii=False))
+    insights.write(jobs)  # sponsorship insights per employer, see scripts/insights.py
     checked = sum(1 for k in sponsors if k in cache)
     STATS_PATH.write_text(json.dumps({
         "generated": NOW.isoformat(), "sponsors": len(sponsors), "sponsors_checked": checked,

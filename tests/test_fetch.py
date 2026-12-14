@@ -232,3 +232,13 @@ def test_owner_decisions():
     decide(j, rep, {"pt"}); assert j["uw"] == ["pt", "skill"]
     j = {"u": "https://a/4", "t": "Analyst", "ty": "Full-time"}
     decide(j, rep, {"pt"}); assert "el" not in j
+
+
+def test_insights_match_exact_or_unambiguous_only():
+    import insights
+    assert insights.norm("Monzo Bank Limited") == insights.norm("Monzo Bank Ltd")
+    out = insights.build([{"sp": "Monzo Bank Ltd", "rt": "Worker (A rating)", "town": "London"},
+                          {"sp": "Definitely Not A Real Sponsor Ltd", "rt": "Worker (A rating)"}])
+    assert out["co"]["Monzo Bank Ltd"]["sw"] == [38, 42]          # FOI2025/12841: 2023, 2024
+    assert "sw" not in out["co"]["Definitely Not A Real Sponsor Ltd"]  # no guess when not found
+    assert out["meta"]["ref"] == "FOI2025/12841" and out["meta"]["url"].startswith("https://www.whatdotheyknow.com/")

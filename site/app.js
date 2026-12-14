@@ -186,6 +186,72 @@
   const reported = () => { try { return JSON.parse(localStorage.getItem(REP_KEY) || "[]"); } catch { return []; } };
   const TIP_S = "This type of role is on the Temporary Shortage List, which has its own conditions and runs until 31 December 2026. Check GOV.UK and ask the employer.";
   const TIP_U = "The job title matches an occupation that is below the Skilled Worker skill level, so this role is unlikely to be sponsored. This is a guide, not advice: the employer decides.";
+  // ---------- sponsorship insights: public records only, each with its source
+  const REG_URL = "https://www.gov.uk/government/publications/register-of-licensed-sponsors-workers";
+  const RATING_URL = "https://www.gov.uk/uk-visa-sponsorship-employers/your-licence-rating";
+  let insData = null;
+  const loadInsights = async () => insData || (insData = await (await fetch("data/insights.json")).json());
+  const el = (tag, text, cls) => { const e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; };
+  const link = (text, href) => Object.assign(el("a", text), { href, target: "_blank", rel: "noopener" });
+  const src = (...parts) => { const p = el("p", null, "src"); p.append("Source: "); parts.forEach((x, i) => { if (i) p.append(", "); p.append(x); }); return p; };
+  const fig = (v) => v === "*" ? "5 or fewer" : v == null ? "none recorded" : Number(v).toLocaleString("en-GB");
+  async function openInsights(j) {
+    const body = $("#insBody"); body.replaceChildren(el("p", "Loading…", "small"));
+    $("#insTitle").textContent = "Sponsorship insights: " + j.c;
+    $("#insDialog").showModal();
+    gc("insights-open");
+    let d;
+    try { d = await loadInsights(); } catch { body.replaceChildren(el("p", "Couldn't load the insights just now. Please try again later.", "small")); return; }
+    const rec = d.co[j.sp] || { rt: j.rt || "", town: j.town || "" };
+    const meta = d.meta || {};
+    const yrs = meta.years || ["2023", "2024"];
+    body.replaceChildren();
+
+    // 1. licence, as shown on the register
+    const s1 = el("section");
+    s1.append(el("h4", "Sponsor licence"));
+    s1.append(el("p", `Listed on the Home Office register of licensed sponsors as "${j.sp}"${rec.town ? ", " + rec.town : ""}. Route: Skilled Worker.${rec.rt ? " Rating shown on the register: " + rec.rt + "." : ""}`));
+    if (/B rating/i.test(rec.rt)) s1.append(el("p", "GOV.UK guidance explains what a B rating means for new sponsorship. Please check the register for the latest status.", "note"));
+    s1.append(src(link("Register of licensed sponsors: workers, GOV.UK", REG_URL), ...(/B rating/i.test(rec.rt) ? [link("Your licence rating, GOV.UK", RATING_URL)] : [])));
+    body.append(s1);
+
+    // 2. published figures
+    const s2 = el("section");
+    s2.append(el("h4", `Published sponsorship figures (${yrs.join(" and ")})`));
+    let summary;
+    if (rec.sw) {
+      const ul = el("ul");
+      ul.append(el("li", `Skilled Worker certificates of sponsorship assigned: ${yrs.map((y, i) => `${y}: ${fig(rec.sw[i])}`).join(" · ")}`));
+      if (rec.gbm && rec.gbm.some((v) => v != null)) ul.append(el("li", `Internal transfers (Global Business Mobility): ${yrs.map((y, i) => `${y}: ${fig(rec.gbm[i])}`).join(" · ")}. These move existing staff between offices and aren't open to outside applicants.`));
+      s2.append(ul);
+      if (rec.sw.includes("*")) s2.append(el("p", "The Home Office doesn't publish exact figures of 5 or fewer, to protect the people involved.", "small"));
+      const nums = rec.sw.filter((v) => typeof v === "number");
+      summary = nums.some((v) => v > 5) ? "Sponsorship recorded in recent years" : rec.sw.includes("*") ? "Some sponsorship recorded (5 or fewer in a year)" : `No Skilled Worker certificates recorded in ${yrs.join(" or ")}`;
+    } else {
+      s2.append(el("p", "No published figures found for this name. Companies are sometimes recorded under a different name, so this doesn't mean they don't sponsor."));
+      summary = "No published figures found";
+    }
+    s2.append(src(link(`Home Office response to FOI request ${meta.ref || "FOI2025/12841"} (${meta.date || "22 December 2025"}), published on WhatDoTheyKnow`, meta.url || "https://www.whatdotheyknow.com/request/request_for_certificate_of_spons_2")));
+    body.append(s2);
+
+    // 3. what it suggests, neutrally
+    const s3 = el("section", null, "suggests");
+    s3.append(el("h4", "What the latest public data suggests"));
+    s3.append(el("p", summary, "verdict"));
+    body.append(s3);
+
+    const foot = el("p", null, "disclaimer");
+    foot.append("This is a summary of public records, not advice and not a statement by the employer. Whether a role is sponsored is the employer's decision, so please confirm with the recruiter before applying. ");
+    if (gfb && gfb.feedback) {
+      const b = el("button", "Spotted a mistake, or are you this employer? Tell us", "link");
+      b.type = "button"; b.onclick = () => { $("#insDialog").close(); $("#fbMsg").textContent = ""; $("#fbText").value = `Insights correction for ${j.sp}: `; $("#fbDialog").showModal(); };
+      foot.append(b);
+    }
+    body.append(foot);
+  }
+  $("#insClose").onclick = () => $("#insDialog").close();
+  $("#insDialog").addEventListener("click", (e) => { if (e.target.id === "insDialog") $("#insDialog").close(); });
+
   function card(j) {
     const n = tpl.cloneNode(true);
     const li = n.querySelector(".job"); if (li) { li.dataset.co = j.c; li.dataset.title = j.t; }
@@ -193,6 +259,7 @@
     a.textContent = j.t; a.href = j.u;
     n.querySelector(".apply").href = j.u;
     n.querySelector(".co").textContent = j.c;
+    n.querySelector(".insights").onclick = () => openInsights(j);
     const shareBtn = n.querySelector(".share");
     if (shareBtn) shareBtn.onclick = async () => {
       const text = `${j.t} at ${j.c}, a licensed UK visa sponsor`;

@@ -137,3 +137,17 @@ select{width:100%;padding:8px;border-radius:10px;border:1px solid var(--line);ba
 .about .cta{text-align:center;margin-top:28px}
 .about .btn{font-size:17px;padding:13px 22px}
 :root{--build:"ss6460bf0ecc"}
+
+/* Sponsorship insights */
+.link.insights{font-size:13px;margin-top:6px;color:var(--brand-ink);text-decoration:underline}
+.insdlg{width:min(620px,94vw);max-height:86vh;overflow:auto}
+.inshead{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.insdlg h3{color:var(--brand)}
+.insdlg section{border-top:1px solid var(--line);padding:10px 0}
+.insdlg h4{margin:0 0 6px;font-size:15px}
+.insdlg p,.insdlg li{font-size:14px;line-height:1.5;margin:4px 0}
+.insdlg ul{margin:4px 0;padding-left:18px}
+.insdlg .src{font-size:12.5px;color:var(--muted)}
+.insdlg .note{background:var(--brand-soft);border-radius:8px;padding:8px 10px}
+.insdlg .verdict{font-weight:700;color:var(--brand)}
+.insdlg .disclaimer{font-size:12.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:10px}

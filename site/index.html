@@ -171,6 +171,11 @@
   </form>
 </dialog>
 
+<dialog id="insDialog" class="fbdlg insdlg" aria-labelledby="insTitle">
+  <div class="inshead"><h3 id="insTitle">Sponsorship insights</h3><button type="button" class="link" id="insClose" aria-label="Close">Close</button></div>
+  <div id="insBody"></div>
+</dialog>
+
 <template id="tpl">
   <li class="job">
     <div class="main">
@@ -181,6 +186,7 @@
     </div>
     <div class="side">
       <span class="badge ok" title="On the Home Office register of licensed sponsors (Skilled Worker route)">✓ Licensed sponsor</span>
+      <button type="button" class="link insights">Sponsorship insights</button>
       <div class="match" hidden></div>
       <div class="acts">
         <button type="button" class="btn ghost share" title="Share this job">Share</button>
