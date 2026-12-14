@@ -182,6 +182,9 @@
   },
   "12/8/2026 18:21:37|Report role: AI Associate, Growth | Private Equity Insights | https://job-boards.greenhouse.io/privateequityinsights/jobs/8227515003": {
    "action": "hide"
+  },
+  "12/8/2026 18:21:59|Report role: AI Operations Associate | Private Equity Insights | https://job-boards.greenhouse.io/privateequityinsights/jobs/8227572003": {
+   "action": "hide"
   }
  },
  "hide_jobs": [
@@ -496,6 +499,12 @@
    "t": "AI Associate, Growth",
    "c": "Private Equity Insights",
    "key": "12/8/2026 18:21:37|Report role: AI Associate, Growth | Private Equity Insights | https://job-boards.greenhouse.io/privateequityinsights/jobs/8227515003"
+  },
+  {
+   "u": "https://job-boards.greenhouse.io/privateequityinsights/jobs/8227572003",
+   "t": "AI Operations Associate",
+   "c": "Private Equity Insights",
+   "key": "12/8/2026 18:21:59|Report role: AI Operations Associate | Private Equity Insights | https://job-boards.greenhouse.io/privateequityinsights/jobs/8227572003"
   }
  ],
  "auto_hide": [
