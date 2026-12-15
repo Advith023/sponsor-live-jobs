@@ -278,3 +278,29 @@ def test_role_and_city_matching():
     assert re.search(sales, "Enterprise Account Executive", re.I) and not re.search(sales, "Salesforce Developer", re.I)
     lon = re.compile(dict((s, rx) for s, _, rx in bp.CITIES)["london"], re.I)
     assert bp.in_city("London / New York", lon) and not bp.in_city("London, Alabama", lon)
+
+
+import pytest
+
+
+@pytest.mark.parametrize("text, expected", [
+    ("Salary: £45k - £55k plus benefits", [45000, 55000]),
+    ("£25 an hour", [48800, 48800]),                       # 25 × 37.5 hours × 52 weeks
+    ("We pay £18.50 per hour, 37.5 hours a week", [36100, 36100]),
+    ("Competitive salary", None),                          # no figure, so no guess
+    ("£50,000 - £60,000 + 10% bonus", None),               # no salary wording, so it's skipped on purpose
+])
+def test_pay_from_advert_text(text, expected):
+    import pay
+    assert pay.parse("", text) == expected
+
+
+def test_pay_ignores_other_currencies():
+    import pay
+    assert pay.parse("$120,000 - $150,000") is None
+
+
+@pytest.mark.xfail(reason="'Up to £60,000' gives no lower limit, so it shouldn't count as meeting £41,700", strict=True)
+def test_up_to_salary_is_not_a_pass():
+    import pay
+    assert pay.verdict(pay.parse("", "Salary up to £60,000 DOE")) != "ok"
