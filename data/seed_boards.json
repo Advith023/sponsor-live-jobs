@@ -16,5 +16,5 @@
   "Octopus Energy": [{"ats":"ashby","token":"octopus-energy"}],
   "JPMorgan Chase Bank": [{"url":"https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001"}],
   "J Sainsbury Plc": [{"url":"https://hdhe.fa.em3.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX"}],
-  "_rejected": ["https://careers.slb.com/","https://www.sainsburys.jobs/teams/technology/","https://example.com/careers"]
+  "_rejected": ["https://careers.slb.com/","https://www.sainsburys.jobs/teams/technology/","https://example.com/careers","https:// drive.google.com"]
 }
