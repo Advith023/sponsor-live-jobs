@@ -4,3 +4,5 @@ __pycache__/
 
 # employer pages are built in the deploy job (scripts/build_pages.py)
 site/company/
+site/visa-sponsorship-jobs/
+site/hiring-now/

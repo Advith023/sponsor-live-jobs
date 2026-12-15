@@ -40,6 +40,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import apply_rules  # noqa: E402
 import signals  # noqa: E402
 import insights  # noqa: E402
+import pay  # noqa: E402
 import skills  # noqa: E402
 import eligibility  # noqa: E402
 
@@ -1306,6 +1307,9 @@ def run():
                     "y": skills.min_years(j.get("desc") or ""),
                     "lv": skills.level(j["title"]),
                 })
+                pp = pay.parse(j.get("salary"), j.get("desc"))
+                if pp:
+                    jobs[-1]["pay"] = pp  # advertised pay in £ a year, compared with pay.RULES on the site
                 f = signals.flags(j["title"], jobs[-1]["ty"] or "", j.get("desc") or "", j.get("salary") or "")
                 if f:
                     jobs[-1]["f"] = f  # warning signs for the control centre, see scripts/signals.py
@@ -1363,6 +1367,7 @@ def run():
         "register": register_url,
         "count": len(jobs),
         "companies": len({j["sp"] for j in jobs}),
+        "payrules": pay.RULES,
         "jobs": jobs,
     }
     OUT_PATH.write_text(json.dumps(payload, separators=(",", ":"), ensure_ascii=False))

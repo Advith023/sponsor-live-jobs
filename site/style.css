@@ -169,3 +169,5 @@ select{width:100%;padding:8px;border-radius:10px;border:1px solid var(--line);ba
 .cpage .az a{display:inline-block;margin:0 .35rem .35rem 0}
 .cpage ul.cos{columns:2;column-gap:2rem;padding-left:1.1rem}
 @media(max-width:640px){.cpage ul.cos{columns:1}}
+.meta .tag.ok{border-color:#9bd0a8;background:#eef8f0;color:#1d5e2e}
+@media (prefers-color-scheme:dark){.meta .tag.ok{background:#10301a;color:#9be0ae;border-color:#235e33}}

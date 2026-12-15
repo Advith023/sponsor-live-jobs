@@ -3,7 +3,7 @@
   const cfg = window.SPONSORLIVE_CONFIG || {};
   const $ = (s) => document.querySelector(s);
   const PAGE = 40;
-  const state = { q: "", loc: "", age: 0, remote: false, all: false, why: new Set(), lv: "", cats: new Set(), rg: new Set(), src: new Set(), sort: "new", shown: PAGE };
+  const state = { q: "", loc: "", age: 0, remote: false, pay: false, all: false, why: new Set(), lv: "", cats: new Set(), rg: new Set(), src: new Set(), sort: "new", shown: PAGE };
   let cv = null; // in-memory only, never stored
   let jobs = [], filtered = [];
 
@@ -89,7 +89,7 @@
   function readUrl() {
     const p = new URLSearchParams(location.search);
     state.q = p.get("q") || ""; state.loc = p.get("loc") || "";
-    state.age = +p.get("age") || 0; state.remote = p.get("remote") === "1"; state.all = p.get("all") === "1";
+    state.age = +p.get("age") || 0; state.remote = p.get("remote") === "1"; state.pay = p.get("pay") === "1"; state.all = p.get("all") === "1";
     state.sort = p.get("sort") || "new";
     state.lv = p.get("lv") || "";
     state.cats = new Set((p.get("cat") || "").split("|").filter(Boolean));
@@ -104,6 +104,7 @@
     if (state.loc) p.set("loc", state.loc);
     if (state.age) p.set("age", state.age);
     if (state.remote) p.set("remote", "1");
+    if (state.pay) p.set("pay", "1");
     if (state.all) p.set("all", "1");
     if (state.sort !== "new") p.set("sort", state.sort);
     if (state.lv) p.set("lv", state.lv);
@@ -131,6 +132,7 @@
     if (state.lv === "exp" && !j.lv) return false;  // "exp" = any role with a level (Senior/Lead/Director)
     if (state.lv === "exp" && j.lv === "Entry") return false;
     if ((state.remote || parsed.remote) && !j.r) return false;
+    if (state.pay && !(j.pay && j.pay[1] >= RULES.general)) return false;
     if (skip !== "cat" && state.cats.size && !state.cats.has(j.cat)) return false;
     if (skip !== "rg" && state.rg.size && !j._rg.some((r) => state.rg.has(r))) return false;
     if (skip !== "src" && state.src.size && !state.src.has(j.src)) return false;
@@ -195,6 +197,18 @@
   const link = (text, href) => Object.assign(el("a", text), { href, target: "_blank", rel: "noopener" });
   const src = (...parts) => { const p = el("p", null, "src"); p.append("Source: "); parts.forEach((x, i) => { if (i) p.append(", "); p.append(x); }); return p; };
   const fig = (v) => v === "*" ? "5 or fewer" : v == null ? "none recorded" : Number(v).toLocaleString("en-GB");
+  // ---------- pay check against the Skilled Worker minimums (see scripts/pay.py)
+  let RULES = { general: 41700, new_entrant: 33400, since: "22 July 2025", url: "https://www.gov.uk/skilled-worker-visa/your-job" };
+  const kf = (v) => "£" + (v >= 1000 ? (Math.round(v / 100) / 10).toString().replace(/\.0$/, "") + "k" : v);
+  function payCheck(j) {
+    if (!j.pay) return null;
+    const [lo, hi] = j.pay, g = RULES.general, ne = RULES.new_entrant;
+    const shown = lo === hi ? kf(lo) : `${kf(lo)} to ${kf(hi)}`;
+    if (lo >= g) return { v: "ok", short: `Pay ${shown}: meets the ${kf(g)} visa minimum`, shown };
+    if (hi >= g) return { v: "range", short: `Pay ${shown}: top of range meets the ${kf(g)} minimum`, shown };
+    if (hi >= ne) return { v: "ne", short: `Pay ${shown}: below ${kf(g)}, new entrant rate only`, shown };
+    return { v: "low", short: `Pay ${shown}: below the visa minimums`, shown };
+  }
   async function openInsights(j) {
     const body = $("#insBody"); body.replaceChildren(el("p", "Loading…", "small"));
     $("#insTitle").textContent = "Sponsorship insights: " + j.c;
@@ -233,6 +247,20 @@
     }
     s2.append(src(link(`Home Office response to FOI request ${meta.ref || "FOI2025/12841"} (${meta.date || "22 December 2025"}), published on WhatDoTheyKnow`, meta.url || "https://www.whatdotheyknow.com/request/request_for_certificate_of_spons_2")));
     body.append(s2);
+
+    // pay check for this job
+    const sp = el("section");
+    sp.append(el("h4", "Advertised pay and the Skilled Worker minimums"));
+    const pc2 = payCheck(j);
+    sp.append(el("p", pc2 ? {
+      ok: `This advert gives pay of ${pc2.shown} a year, which meets the general minimum of ${kf(RULES.general)}.`,
+      range: `This advert gives a range of ${pc2.shown} a year. The top of the range meets the general minimum of ${kf(RULES.general)}; the lower end does not.`,
+      ne: `This advert gives pay of ${pc2.shown} a year. That is below the general minimum of ${kf(RULES.general)}, but above ${kf(RULES.new_entrant)}, the lowest rate for new entrants (for example recent graduates) and Immigration Salary List roles.`,
+      low: `This advert gives pay of ${pc2.shown} a year, which is below the Skilled Worker minimums of ${kf(RULES.general)} and ${kf(RULES.new_entrant)} for new entrants.`,
+    }[pc2.v] : "This advert doesn't state its pay, so we can't compare it with the Skilled Worker minimums. Ask the recruiter for the salary."));
+    sp.append(el("p", `Each occupation also has its own "going rate", which can be higher; we don't know this job's occupation code, so we can't check that part. Hourly pay is counted at 37.5 hours a week.`, "small"));
+    sp.append(src(link(`Skilled Worker visa: your job, GOV.UK (rates since ${RULES.since})`, RULES.url)));
+    body.append(sp);
 
     // 3. what it suggests, neutrally
     const s3 = el("section", null, "suggests");
@@ -280,6 +308,8 @@
     if (j.r) add("Remote-friendly", "tag");
     if (j.ty) add(j.ty, "tag");
     if (j.s) add(j.s, "tag");
+    const pc = payCheck(j);
+    if (pc) add(pc.short, pc.v === "ok" || pc.v === "range" ? "tag ok" : "tag warn");
     add(j.cat, "tag");
     if (j.lv === "Entry") add("Entry level", "tag");
     else if (j.lv) add(j.lv + " level", "tag");
@@ -529,6 +559,7 @@
   $("#q").addEventListener("input", (e) => { state.q = e.target.value; debounce(apply); });
   $("#loc").addEventListener("input", (e) => { state.loc = e.target.value; debounce(apply); });
   $("#remote").addEventListener("change", (e) => { state.remote = e.target.checked; apply(); });
+  $("#payOk").addEventListener("change", (e) => { state.pay = e.target.checked; apply(); });
   $("#showAll").addEventListener("change", (e) => { state.all = e.target.checked; if (!state.all) state.why.clear(); apply(); });
   $("#sort").addEventListener("change", (e) => { state.sort = e.target.value; apply(); });
   $("#age").addEventListener("click", (e) => {
@@ -541,7 +572,7 @@
   });
   $("#moreBtn").addEventListener("click", () => { state.shown += PAGE; render(); });
   $("#reset").addEventListener("click", () => {
-    Object.assign(state, { q: "", loc: "", age: 0, remote: false, all: false, sort: cv ? "match" : "new", lv: "" }); state.cats.clear(); state.rg.clear(); state.src.clear();
+    Object.assign(state, { q: "", loc: "", age: 0, remote: false, pay: false, all: false, sort: cv ? "match" : "new", lv: "" }); state.cats.clear(); state.rg.clear(); state.src.clear();
     syncControls(); apply();
   });
   $("#share").addEventListener("click", async () => {
@@ -552,7 +583,7 @@
 
   function syncControls() {
     $("#q").value = state.q; $("#loc").value = state.loc;
-    $("#remote").checked = state.remote; $("#showAll").checked = state.all; $("#sort").value = state.sort;
+    $("#remote").checked = state.remote; $("#payOk").checked = state.pay; $("#showAll").checked = state.all; $("#sort").value = state.sort;
     document.querySelectorAll("#age button").forEach((b) => b.classList.toggle("on", +b.dataset.v === state.age));
     document.querySelectorAll("#lvl button").forEach((b) => b.classList.toggle("on", b.dataset.v === state.lv));
   }
@@ -564,6 +595,7 @@
     fetch("data/jobs.json", { cache: "no-cache" })
       .then((r) => r.json())
       .then((d) => {
+        if (d.payrules) RULES = d.payrules;
         jobs = (d.jobs || []).map((j) => ({
           ...j,
           _t: j.p ? Date.parse(j.p) : 0,

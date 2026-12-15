@@ -259,3 +259,22 @@ def test_non_uk_locations_dropped():
     for loc in ["London", "Cardiff, Wales", "Lancaster, UK", "Johannesburg / UK / Nigeria", "London, Montreal, Singapore",
                 "Milton Park / United Kingdom", "Remote - UK"]:
         assert fj.is_uk(loc), loc
+
+
+def test_pay_parse_and_verdict():
+    import pay
+    assert pay.parse("£40K – £50K") == [40000, 50000] and pay.verdict([40000, 50000]) == "range"
+    assert pay.parse("$344K – $405K") is None
+    assert pay.parse("", "We offer a salary of £45,000 - £55,000 per annum plus bonus.") == [45000, 55000]
+    assert pay.parse("", "The company raised £20m in funding.") is None
+    assert pay.parse("", "Annual bonus of £5,000 a year") is None
+    assert pay.verdict([35000, 38000]) == "ne" and pay.verdict([29000, 32000]) == "low" and pay.verdict([50000, 60000]) == "ok"
+
+
+def test_role_and_city_matching():
+    import re
+    import build_pages as bp
+    sales = dict((s, rx) for s, _, rx in bp.ROLES)["sales"]
+    assert re.search(sales, "Enterprise Account Executive", re.I) and not re.search(sales, "Salesforce Developer", re.I)
+    lon = re.compile(dict((s, rx) for s, _, rx in bp.CITIES)["london"], re.I)
+    assert bp.in_city("London / New York", lon) and not bp.in_city("London, Alabama", lon)
