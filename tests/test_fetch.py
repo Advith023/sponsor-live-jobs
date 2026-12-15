@@ -2,6 +2,7 @@
 """Offline tests for the scraper: parsing uses response shapes captured from the live platforms."""
 import json
 import sys
+import pytest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -280,7 +281,7 @@ def test_role_and_city_matching():
     assert bp.in_city("London / New York", lon) and not bp.in_city("London, Alabama", lon)
 
 
-import pytest
+
 
 
 @pytest.mark.parametrize("text, expected", [
