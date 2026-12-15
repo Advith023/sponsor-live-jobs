@@ -3,9 +3,10 @@
 Thanks for helping. Sponsor Scout lists live UK jobs at licensed visa sponsors.
 
 ## Run it locally
-1.⁠ ⁠Clone the repo and open the folder.
-2.⁠ ⁠Run the tests: ⁠ python3 -m pytest -q tests ⁠ (needs Python 3.10+ and pytest).
-3.⁠ ⁠Preview the site: ⁠ cd site && python3 -m http.server 8000 ⁠, then open http://localhost:8000
+1. Clone the repo and open the folder.
+2. Install pytest: `python3 -m pip install pytest`
+3. Run the tests: `python3 -m pytest -q tests` (needs Python 3.10+).
+4. Preview the site: `cd site && python3 -m http.server 8000`, then open http://localhost:8000
 
 ## Suggest a company we're missing
 Add it to ⁠ data/seed_boards.json ⁠: the sponsor's name as it appears on the
