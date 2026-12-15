@@ -132,10 +132,6 @@ python3 -m http.server -d site 8000    # open http://localhost:8000
 
 ---
 
-## Acknowledgements
-
-Sponsor Scout was designed and built by Advith Ashok. Claude, an AI assistant made by Anthropic, helped with parts of the code and with pushing changes to this repository, under Advith's direction.
-
 Sponsor data: [Register of licensed sponsors: workers](https://www.gov.uk/government/publications/register-of-licensed-sponsors-workers). Contains public sector information licensed under the Open Government Licence v3.0.
 
 © Advith Ashok. All rights reserved, see [LICENSE](LICENSE).
