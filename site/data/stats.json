@@ -1,13 +1,13 @@
 {
- "generated": "2026-12-16T16:00:26.763992+00:00",
+ "generated": "2026-12-16T21:55:34.790620+00:00",
  "sponsors": 119944,
  "sponsors_checked": 119944,
- "boards": 3018,
- "jobs": 16057,
+ "boards": 3008,
+ "jobs": 15566,
  "companies": 1794,
  "quality": {
-  "hidden_by_pay": 80,
-  "hidden_by_employer_profile": 95,
+  "hidden_by_pay": 79,
+  "hidden_by_employer_profile": 97,
   "review": [
    {
     "phrase": "back of house nandoca",
@@ -163,7 +163,7 @@
    },
    {
     "phrase": "supervisor",
-    "jobs": 26,
+    "jobs": 27,
     "example": "Supervisor",
     "company": "Aramark",
     "auto": true
@@ -232,16 +232,16 @@
     "auto": true
    },
    {
-    "phrase": "food service assistant supervisor",
+    "phrase": "mess supervisor",
     "jobs": 1,
-    "example": "Food Service Assistant Supervisor",
+    "example": "Mess Supervisor",
     "company": "Aramark",
     "auto": true
    },
    {
-    "phrase": "mess supervisor",
+    "phrase": "food service assistant supervisor",
     "jobs": 1,
-    "example": "Mess Supervisor",
+    "example": "Food Service Assistant Supervisor",
     "company": "Aramark",
     "auto": true
    },
@@ -442,23 +442,23 @@
     "auto": false
    },
    {
-    "phrase": "2nd engineer",
-    "jobs": 12,
-    "example": "2nd Engineer for Self-Unloader \u2013 end March (Hiring Office: India)",
-    "company": "vGroup International",
-    "auto": false
-   },
-   {
     "phrase": "3rd engineer",
-    "jobs": 11,
+    "jobs": 12,
     "example": "3rd Engineer for Crude Oil Tanker with V.MS experience (Hiring Offices: Georgia / Europe / Manila / India)",
     "company": "vGroup International",
     "auto": false
    },
    {
     "phrase": "electro technical officer",
-    "jobs": 11,
+    "jobs": 12,
     "example": "Electro Technical Officer for Self Unloader (Hiring Office: India)",
+    "company": "vGroup International",
+    "auto": false
+   },
+   {
+    "phrase": "2nd engineer",
+    "jobs": 12,
+    "example": "2nd Engineer for Self-Unloader \u2013 end March (Hiring Office: India)",
     "company": "vGroup International",
     "auto": false
    },
@@ -478,7 +478,7 @@
    },
    {
     "phrase": "3rd officer",
-    "jobs": 9,
+    "jobs": 10,
     "example": "3rd Officer for Chemical Tanker (Hiring Office: Brazil)",
     "company": "vGroup International",
     "auto": false
@@ -487,6 +487,13 @@
     "phrase": "oiler",
     "jobs": 8,
     "example": "Oiler for LPG Carrier - beg February (Hiring Office: India)",
+    "company": "vGroup International",
+    "auto": false
+   },
+   {
+    "phrase": "wiper",
+    "jobs": 8,
+    "example": "Wiper for Crude Oil Tanker \u2013 end February (Hiring Office: India)",
     "company": "vGroup International",
     "auto": false
    },
@@ -512,9 +519,9 @@
     "auto": false
    },
    {
-    "phrase": "wiper",
+    "phrase": "ordinary seaman",
     "jobs": 6,
-    "example": "Wiper for Crude Oil Tanker \u2013 end February (Hiring Office: India)",
+    "example": "Ordinary Seaman for Chemical Tanker \u2013 beg March (Hiring Office: India)",
     "company": "vGroup International",
     "auto": false
    },
@@ -544,13 +551,6 @@
     "jobs": 5,
     "example": "Field Service Engineer (West Sussex)",
     "company": "InPost",
-    "auto": false
-   },
-   {
-    "phrase": "ordinary seaman",
-    "jobs": 5,
-    "example": "Ordinary Seaman for Chemical Tanker \u2013 beg March (Hiring Office: India)",
-    "company": "vGroup International",
     "auto": false
    },
    {
@@ -653,33 +653,33 @@
    }
   ],
   "signals": {
-   "ns": 297,
-   "pt": 1155,
+   "ns": 294,
+   "pt": 1159,
    "hr": 371,
    "tmp": 51
   },
   "build": "ss6460bf0ecc"
  },
  "eligibility": {
-  "eligible": 2916,
-  "shortage_list": 284,
-  "unlikely": 4147,
-  "removed_by_owner": 10,
-  "unlabelled": 8700
+  "eligible": 2708,
+  "shortage_list": 278,
+  "unlikely": 4141,
+  "removed_by_owner": 9,
+  "unlabelled": 8430
  },
  "sources": {
-  "Ashby": 1950,
-  "BambooHR": 630,
+  "Ashby": 1942,
+  "BambooHR": 633,
   "Breezy": 252,
-  "Greenhouse": 3801,
-  "Lever": 554,
-  "Oracle": 555,
+  "Greenhouse": 3790,
+  "Lever": 550,
+  "Oracle": 77,
   "Personio": 134,
-  "Pinpoint": 2199,
-  "Recruitee": 226,
-  "SmartRecruiters": 3696,
-  "Teamtailor": 1941,
-  "Workday": 119
+  "Pinpoint": 2205,
+  "Recruitee": 225,
+  "SmartRecruiters": 3697,
+  "Teamtailor": 1944,
+  "Workday": 117
  },
  "suggestions_unmatched": [],
  "suggestions_closest": {},
@@ -697,12 +697,12 @@
   "Deliveroo": {
    "sponsor": "Roofoods Ltd t/a Deliveroo",
    "boards": 2,
-   "jobs": 124
+   "jobs": 122
   },
   "Funding Circle": {
    "sponsor": "FUNDING CIRCLE LTD",
    "boards": 2,
-   "jobs": 19
+   "jobs": 18
   },
   "GoCardless": {
    "sponsor": "GoCardless Limited",
@@ -717,12 +717,12 @@
   "JPMorgan Chase Bank": {
    "sponsor": "JPMorgan Chase Bank, National Association",
    "boards": 1,
-   "jobs": 478
+   "jobs": 0
   },
   "Kpler": {
    "sponsor": "Kpler Limited",
    "boards": 1,
-   "jobs": 37
+   "jobs": 36
   },
   "Monzo Bank": {
    "sponsor": "Monzo Bank Ltd",
@@ -742,12 +742,12 @@
   "Synthesia": {
    "sponsor": "Synthesia Limited",
    "boards": 2,
-   "jobs": 13
+   "jobs": 12
   },
   "Teya Services": {
    "sponsor": "Teya Europe Ltd",
    "boards": 2,
-   "jobs": 56
+   "jobs": 54
   },
   "Trainline": {
    "sponsor": "Trainline.com Ltd",
