@@ -1,9 +1,9 @@
 {
- "generated": "2026-12-16T01:16:12.129089+00:00",
+ "generated": "2026-12-16T06:47:24.747672+00:00",
  "sponsors": 119948,
  "sponsors_checked": 119948,
- "boards": 3027,
- "jobs": 16049,
+ "boards": 3019,
+ "jobs": 16048,
  "companies": 1800,
  "quality": {
   "hidden_by_pay": 80,
@@ -165,7 +165,7 @@
     "phrase": "supervisor",
     "jobs": 24,
     "example": "Supervisor",
-    "company": "Belstaff International",
+    "company": "Aramark",
     "auto": true
    },
    {
@@ -204,17 +204,17 @@
     "auto": true
    },
    {
-    "phrase": "f and b assistant",
-    "jobs": 2,
-    "example": "F&B Assistant, The Bell",
-    "company": "Bamford Collection",
-    "auto": true
-   },
-   {
     "phrase": "front of house assistant",
     "jobs": 2,
     "example": "Front of House Assistant",
     "company": "Aramark",
+    "auto": true
+   },
+   {
+    "phrase": "f and b assistant",
+    "jobs": 2,
+    "example": "F&B Assistant, The Bell",
+    "company": "Bamford Collection",
     "auto": true
    },
    {
@@ -229,13 +229,6 @@
     "jobs": 2,
     "example": "Asst. Cargo Supervisor - Floating Production Storage & Offloading Facility",
     "company": "vGroup International",
-    "auto": true
-   },
-   {
-    "phrase": "maintenance assistant",
-    "jobs": 1,
-    "example": "Maintenance Assistant (Painter & Decorator)",
-    "company": "Bamford Collection",
     "auto": true
    },
    {
@@ -285,6 +278,13 @@
     "jobs": 1,
     "example": "Coffee Shop Supervisor",
     "company": "Aramark",
+    "auto": true
+   },
+   {
+    "phrase": "maintenance assistant",
+    "jobs": 1,
+    "example": "Maintenance Assistant (Painter & Decorator)",
+    "company": "Bamford Collection",
     "auto": true
    },
    {
@@ -415,7 +415,7 @@
    },
    {
     "phrase": "chief engineer",
-    "jobs": 18,
+    "jobs": 19,
     "example": "Chief Engineer for HSC RoRoPassenger Ferry",
     "company": "vGroup International",
     "auto": false
@@ -661,21 +661,21 @@
   "build": "ss6460bf0ecc"
  },
  "eligibility": {
-  "eligible": 2928,
-  "shortage_list": 286,
-  "unlikely": 4128,
+  "eligible": 2930,
+  "shortage_list": 287,
+  "unlikely": 4127,
   "removed_by_owner": 10,
-  "unlabelled": 8697
+  "unlabelled": 8694
  },
  "sources": {
-  "Ashby": 1945,
+  "Ashby": 1947,
   "BambooHR": 632,
   "Breezy": 256,
-  "Greenhouse": 3801,
-  "Lever": 557,
-  "Oracle": 552,
+  "Greenhouse": 3803,
+  "Lever": 556,
+  "Oracle": 551,
   "Personio": 133,
-  "Pinpoint": 2202,
+  "Pinpoint": 2199,
   "Recruitee": 223,
   "SmartRecruiters": 3677,
   "Teamtailor": 1951,
@@ -712,7 +712,7 @@
   "J Sainsbury Plc": {
    "sponsor": "J Sainsbury Plc",
    "boards": 1,
-   "jobs": 80
+   "jobs": 79
   },
   "JPMorgan Chase Bank": {
    "sponsor": "JPMorgan Chase Bank, National Association",
@@ -742,7 +742,7 @@
   "Synthesia": {
    "sponsor": "Synthesia Limited",
    "boards": 2,
-   "jobs": 13
+   "jobs": 14
   },
   "Teya Services": {
    "sponsor": "Teya Europe Ltd",
