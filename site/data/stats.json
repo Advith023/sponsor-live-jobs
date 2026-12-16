@@ -1,13 +1,13 @@
 {
- "generated": "2026-12-16T06:47:24.747672+00:00",
- "sponsors": 119948,
- "sponsors_checked": 119948,
- "boards": 3019,
- "jobs": 16048,
- "companies": 1800,
+ "generated": "2026-12-16T16:00:26.763992+00:00",
+ "sponsors": 119944,
+ "sponsors_checked": 119944,
+ "boards": 3018,
+ "jobs": 16057,
+ "companies": 1794,
  "quality": {
   "hidden_by_pay": 80,
-  "hidden_by_employer_profile": 89,
+  "hidden_by_employer_profile": 95,
   "review": [
    {
     "phrase": "back of house nandoca",
@@ -163,7 +163,7 @@
    },
    {
     "phrase": "supervisor",
-    "jobs": 24,
+    "jobs": 26,
     "example": "Supervisor",
     "company": "Aramark",
     "auto": true
@@ -176,6 +176,13 @@
     "auto": true
    },
    {
+    "phrase": "residential childcare worker",
+    "jobs": 4,
+    "example": "Residential Childcare Worker",
+    "company": "CareTech Holdings",
+    "auto": true
+   },
+   {
     "phrase": "field care supervisor",
     "jobs": 4,
     "example": "Field Care Supervisor",
@@ -183,10 +190,10 @@
     "auto": true
    },
    {
-    "phrase": "residential childcare worker",
+    "phrase": "front of house assistant",
     "jobs": 3,
-    "example": "Residential Childcare Worker",
-    "company": "CareTech Holdings",
+    "example": "Front of House Assistant",
+    "company": "Aramark",
     "auto": true
    },
    {
@@ -201,13 +208,6 @@
     "jobs": 2,
     "example": "Domestic Assistant",
     "company": "Advantage Angels",
-    "auto": true
-   },
-   {
-    "phrase": "front of house assistant",
-    "jobs": 2,
-    "example": "Front of House Assistant",
-    "company": "Aramark",
     "auto": true
    },
    {
@@ -229,6 +229,20 @@
     "jobs": 2,
     "example": "Asst. Cargo Supervisor - Floating Production Storage & Offloading Facility",
     "company": "vGroup International",
+    "auto": true
+   },
+   {
+    "phrase": "food service assistant supervisor",
+    "jobs": 1,
+    "example": "Food Service Assistant Supervisor",
+    "company": "Aramark",
+    "auto": true
+   },
+   {
+    "phrase": "mess supervisor",
+    "jobs": 1,
+    "example": "Mess Supervisor",
+    "company": "Aramark",
     "auto": true
    },
    {
@@ -344,9 +358,9 @@
     "auto": true
    },
    {
-    "phrase": "account assistant",
+    "phrase": "kennel assistant",
     "jobs": 1,
-    "example": "Accounts Assistant",
+    "example": "Kennel Assistant",
     "company": "Securitas",
     "auto": true
    },
@@ -358,22 +372,8 @@
     "auto": true
    },
    {
-    "phrase": "port security support assistant",
-    "jobs": 1,
-    "example": "Port Security Support Assistant",
-    "company": "Securitas",
-    "auto": true
-   },
-   {
-    "phrase": "fire resilience crew",
-    "jobs": 1,
-    "example": "Fire Resilience Crew",
-    "company": "Securitas",
-    "auto": true
-   },
-   {
     "phrase": "visiting care professional",
-    "jobs": 62,
+    "jobs": 64,
     "example": "Visiting Care Professional (Domiciliary)",
     "company": "GoodOaks Homecare",
     "auto": false
@@ -387,7 +387,7 @@
    },
    {
     "phrase": "assistant manager",
-    "jobs": 37,
+    "jobs": 35,
     "example": "Assistant Manager",
     "company": "Aramark",
     "auto": false
@@ -401,14 +401,14 @@
    },
    {
     "phrase": "chief officer",
-    "jobs": 24,
+    "jobs": 23,
     "example": "Chief Officer for LNG Carrier \u2013 beg March (Hiring Office: India)",
     "company": "vGroup International",
     "auto": false
    },
    {
     "phrase": "able seaman",
-    "jobs": 20,
+    "jobs": 22,
     "example": "Able Seaman for LNG Carrier (Hiring Office: India)",
     "company": "vGroup International",
     "auto": false
@@ -421,17 +421,17 @@
     "auto": false
    },
    {
-    "phrase": "general manager",
-    "jobs": 16,
-    "example": "General Manager | Birmingham",
-    "company": "Blank Street",
-    "auto": false
-   },
-   {
     "phrase": "master",
     "jobs": 16,
     "example": "Master for LNG \u2013 beg March (Hiring Office: India)",
     "company": "vGroup International",
+    "auto": false
+   },
+   {
+    "phrase": "general manager",
+    "jobs": 15,
+    "example": "General Manager | Birmingham",
+    "company": "Blank Street",
     "auto": false
    },
    {
@@ -442,16 +442,16 @@
     "auto": false
    },
    {
-    "phrase": "3rd engineer",
-    "jobs": 13,
-    "example": "3rd Engineer for Crude Oil Tanker with V.MS experience (Hiring Offices: Georgia / Europe / Manila / India)",
+    "phrase": "2nd engineer",
+    "jobs": 12,
+    "example": "2nd Engineer for Self-Unloader \u2013 end March (Hiring Office: India)",
     "company": "vGroup International",
     "auto": false
    },
    {
-    "phrase": "fitter",
-    "jobs": 12,
-    "example": "Fitter for LNG Carrier \u2013 beg May (Hiring Office: India)",
+    "phrase": "3rd engineer",
+    "jobs": 11,
+    "example": "3rd Engineer for Crude Oil Tanker with V.MS experience (Hiring Offices: Georgia / Europe / Manila / India)",
     "company": "vGroup International",
     "auto": false
    },
@@ -463,16 +463,23 @@
     "auto": false
    },
    {
-    "phrase": "2nd engineer",
-    "jobs": 11,
-    "example": "2nd Engineer for Self-Unloader \u2013 end March (Hiring Office: India)",
+    "phrase": "bosun",
+    "jobs": 10,
+    "example": "Bosun for Bulk Carrier \u2013 end February (Hiring Office: India)",
     "company": "vGroup International",
     "auto": false
    },
    {
-    "phrase": "bosun",
+    "phrase": "fitter",
     "jobs": 10,
-    "example": "Bosun for Bulk Carrier \u2013 end February (Hiring Office: India)",
+    "example": "Fitter for LNG Carrier \u2013 beg May (Hiring Office: India)",
+    "company": "vGroup International",
+    "auto": false
+   },
+   {
+    "phrase": "3rd officer",
+    "jobs": 9,
+    "example": "3rd Officer for Chemical Tanker (Hiring Office: Brazil)",
     "company": "vGroup International",
     "auto": false
    },
@@ -484,17 +491,17 @@
     "auto": false
    },
    {
-    "phrase": "3rd officer",
-    "jobs": 8,
-    "example": "3rd Officer for Chemical Tanker (Hiring Office: Brazil)",
-    "company": "vGroup International",
+    "phrase": "tutor",
+    "jobs": 6,
+    "example": "Tutor",
+    "company": "CareTech Holdings",
     "auto": false
    },
    {
-    "phrase": "2nd officer",
-    "jobs": 7,
-    "example": "2nd Officer for Crude Oil Tanker (Hiring Office: India)",
-    "company": "vGroup International",
+    "phrase": "kitchen domestic",
+    "jobs": 6,
+    "example": "Kitchen Domestic",
+    "company": "Colten Care",
     "auto": false
    },
    {
@@ -526,13 +533,6 @@
     "auto": false
    },
    {
-    "phrase": "tutor",
-    "jobs": 5,
-    "example": "Tutor",
-    "company": "CareTech Holdings",
-    "auto": false
-   },
-   {
     "phrase": "nursery room leader",
     "jobs": 5,
     "example": "Nursery Room Leader",
@@ -547,6 +547,13 @@
     "auto": false
    },
    {
+    "phrase": "ordinary seaman",
+    "jobs": 5,
+    "example": "Ordinary Seaman for Chemical Tanker \u2013 beg March (Hiring Office: India)",
+    "company": "vGroup International",
+    "auto": false
+   },
+   {
     "phrase": "travelling hca",
     "jobs": 4,
     "example": "Travelling HCAs - Multiple Locations",
@@ -558,13 +565,6 @@
     "jobs": 4,
     "example": "Area Manager",
     "company": "Aramark",
-    "auto": false
-   },
-   {
-    "phrase": "kitchen domestic",
-    "jobs": 4,
-    "example": "Kitchen Domestic",
-    "company": "Colten Care",
     "auto": false
    },
    {
@@ -617,16 +617,9 @@
     "auto": false
    },
    {
-    "phrase": "ordinary seaman",
+    "phrase": "2nd officer",
     "jobs": 4,
-    "example": "Ordinary Seaman for Chemical Tanker \u2013 beg March (Hiring Office: India)",
-    "company": "vGroup International",
-    "auto": false
-   },
-   {
-    "phrase": "4th engineer",
-    "jobs": 4,
-    "example": "4th Engineer for Crude Oil Tanker (Hiring Office: Brazil)",
+    "example": "2nd Officer for Crude Oil Tanker (Hiring Office: India)",
     "company": "vGroup International",
     "auto": false
    },
@@ -650,36 +643,43 @@
     "example": "Care Manager / Care Co-Ordinator",
     "company": "GoodOaks Homecare",
     "auto": false
+   },
+   {
+    "phrase": "nursery deputy manager",
+    "jobs": 3,
+    "example": "Nursery Deputy Manager",
+    "company": "Fennies Day Nurseries",
+    "auto": false
    }
   ],
   "signals": {
-   "ns": 294,
-   "pt": 1152,
-   "hr": 380,
+   "ns": 297,
+   "pt": 1155,
+   "hr": 371,
    "tmp": 51
   },
   "build": "ss6460bf0ecc"
  },
  "eligibility": {
-  "eligible": 2930,
-  "shortage_list": 287,
-  "unlikely": 4127,
+  "eligible": 2916,
+  "shortage_list": 284,
+  "unlikely": 4147,
   "removed_by_owner": 10,
-  "unlabelled": 8694
+  "unlabelled": 8700
  },
  "sources": {
-  "Ashby": 1947,
-  "BambooHR": 632,
-  "Breezy": 256,
-  "Greenhouse": 3803,
-  "Lever": 556,
-  "Oracle": 551,
-  "Personio": 133,
+  "Ashby": 1950,
+  "BambooHR": 630,
+  "Breezy": 252,
+  "Greenhouse": 3801,
+  "Lever": 554,
+  "Oracle": 555,
+  "Personio": 134,
   "Pinpoint": 2199,
-  "Recruitee": 223,
-  "SmartRecruiters": 3677,
-  "Teamtailor": 1951,
-  "Workday": 120
+  "Recruitee": 226,
+  "SmartRecruiters": 3696,
+  "Teamtailor": 1941,
+  "Workday": 119
  },
  "suggestions_unmatched": [],
  "suggestions_closest": {},
@@ -697,7 +697,7 @@
   "Deliveroo": {
    "sponsor": "Roofoods Ltd t/a Deliveroo",
    "boards": 2,
-   "jobs": 123
+   "jobs": 124
   },
   "Funding Circle": {
    "sponsor": "FUNDING CIRCLE LTD",
@@ -712,22 +712,22 @@
   "J Sainsbury Plc": {
    "sponsor": "J Sainsbury Plc",
    "boards": 1,
-   "jobs": 79
+   "jobs": 77
   },
   "JPMorgan Chase Bank": {
    "sponsor": "JPMorgan Chase Bank, National Association",
    "boards": 1,
-   "jobs": 472
+   "jobs": 478
   },
   "Kpler": {
    "sponsor": "Kpler Limited",
    "boards": 1,
-   "jobs": 36
+   "jobs": 37
   },
   "Monzo Bank": {
    "sponsor": "Monzo Bank Ltd",
    "boards": 1,
-   "jobs": 47
+   "jobs": 49
   },
   "Octopus Energy": {
    "sponsor": "Octopus Energy Limited",
@@ -742,7 +742,7 @@
   "Synthesia": {
    "sponsor": "Synthesia Limited",
    "boards": 2,
-   "jobs": 14
+   "jobs": 13
   },
   "Teya Services": {
    "sponsor": "Teya Europe Ltd",
