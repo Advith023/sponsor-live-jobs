@@ -1,13 +1,13 @@
 {
- "generated": "2026-12-16T21:55:34.790620+00:00",
- "sponsors": 119944,
- "sponsors_checked": 119944,
- "boards": 3008,
- "jobs": 15566,
- "companies": 1794,
+ "generated": "2026-12-17T11:43:17.886792+00:00",
+ "sponsors": 119960,
+ "sponsors_checked": 119960,
+ "boards": 3007,
+ "jobs": 15541,
+ "companies": 1790,
  "quality": {
-  "hidden_by_pay": 79,
-  "hidden_by_employer_profile": 97,
+  "hidden_by_pay": 80,
+  "hidden_by_employer_profile": 99,
   "review": [
    {
     "phrase": "back of house nandoca",
@@ -197,6 +197,13 @@
     "auto": true
    },
    {
+    "phrase": "luxury skincare advisor",
+    "jobs": 3,
+    "example": "Luxury Skincare Advisor",
+    "company": "Space NK",
+    "auto": true
+   },
+   {
     "phrase": "assistant maintenance supervisor",
     "jobs": 3,
     "example": "Assistant Maintenance Supervisor (Offshore) - Floating Production Storage & Offloading Facility",
@@ -365,13 +372,6 @@
     "auto": true
    },
    {
-    "phrase": "airport site supervisor",
-    "jobs": 1,
-    "example": "Airport Site Supervisor",
-    "company": "Securitas",
-    "auto": true
-   },
-   {
     "phrase": "visiting care professional",
     "jobs": 64,
     "example": "Visiting Care Professional (Domiciliary)",
@@ -401,7 +401,7 @@
    },
    {
     "phrase": "chief officer",
-    "jobs": 23,
+    "jobs": 24,
     "example": "Chief Officer for LNG Carrier \u2013 beg March (Hiring Office: India)",
     "company": "vGroup International",
     "auto": false
@@ -443,14 +443,14 @@
    },
    {
     "phrase": "3rd engineer",
-    "jobs": 12,
+    "jobs": 13,
     "example": "3rd Engineer for Crude Oil Tanker with V.MS experience (Hiring Offices: Georgia / Europe / Manila / India)",
     "company": "vGroup International",
     "auto": false
    },
    {
     "phrase": "electro technical officer",
-    "jobs": 12,
+    "jobs": 13,
     "example": "Electro Technical Officer for Self Unloader (Hiring Office: India)",
     "company": "vGroup International",
     "auto": false
@@ -512,6 +512,13 @@
     "auto": false
    },
    {
+    "phrase": "nursery room leader",
+    "jobs": 6,
+    "example": "Nursery Room Leader",
+    "company": "Fennies Day Nurseries",
+    "auto": false
+   },
+   {
     "phrase": "eto",
     "jobs": 6,
     "example": "ETO for LNG Carrier (Hiring Office: India / Manila)",
@@ -537,13 +544,6 @@
     "jobs": 5,
     "example": "Assistant General Manager | Durham",
     "company": "Blank Street",
-    "auto": false
-   },
-   {
-    "phrase": "nursery room leader",
-    "jobs": 5,
-    "example": "Nursery Room Leader",
-    "company": "Fennies Day Nurseries",
     "auto": false
    },
    {
@@ -653,32 +653,32 @@
    }
   ],
   "signals": {
-   "ns": 294,
-   "pt": 1159,
-   "hr": 371,
-   "tmp": 51
+   "ns": 296,
+   "pt": 1164,
+   "hr": 364,
+   "tmp": 52
   },
   "build": "ss6460bf0ecc"
  },
  "eligibility": {
-  "eligible": 2708,
-  "shortage_list": 278,
-  "unlikely": 4141,
+  "eligible": 2693,
+  "shortage_list": 280,
+  "unlikely": 4143,
   "removed_by_owner": 9,
-  "unlabelled": 8430
+  "unlabelled": 8416
  },
  "sources": {
-  "Ashby": 1942,
-  "BambooHR": 633,
+  "Ashby": 1933,
+  "BambooHR": 637,
   "Breezy": 252,
-  "Greenhouse": 3790,
-  "Lever": 550,
-  "Oracle": 77,
-  "Personio": 134,
-  "Pinpoint": 2205,
+  "Greenhouse": 3793,
+  "Lever": 553,
+  "Oracle": 72,
+  "Personio": 132,
+  "Pinpoint": 2210,
   "Recruitee": 225,
-  "SmartRecruiters": 3697,
-  "Teamtailor": 1944,
+  "SmartRecruiters": 3685,
+  "Teamtailor": 1932,
   "Workday": 117
  },
  "suggestions_unmatched": [],
@@ -697,7 +697,7 @@
   "Deliveroo": {
    "sponsor": "Roofoods Ltd t/a Deliveroo",
    "boards": 2,
-   "jobs": 122
+   "jobs": 125
   },
   "Funding Circle": {
    "sponsor": "FUNDING CIRCLE LTD",
@@ -712,7 +712,7 @@
   "J Sainsbury Plc": {
    "sponsor": "J Sainsbury Plc",
    "boards": 1,
-   "jobs": 77
+   "jobs": 72
   },
   "JPMorgan Chase Bank": {
    "sponsor": "JPMorgan Chase Bank, National Association",
@@ -722,12 +722,12 @@
   "Kpler": {
    "sponsor": "Kpler Limited",
    "boards": 1,
-   "jobs": 36
+   "jobs": 35
   },
   "Monzo Bank": {
    "sponsor": "Monzo Bank Ltd",
    "boards": 1,
-   "jobs": 49
+   "jobs": 47
   },
   "Octopus Energy": {
    "sponsor": "Octopus Energy Limited",
