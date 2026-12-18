@@ -1,13 +1,13 @@
 {
- "generated": "2026-12-18T11:23:41.942821+00:00",
+ "generated": "2026-12-18T18:23:08.122879+00:00",
  "sponsors": 119970,
  "sponsors_checked": 119970,
- "boards": 3001,
- "jobs": 15559,
+ "boards": 2996,
+ "jobs": 15641,
  "companies": 1785,
  "quality": {
-  "hidden_by_pay": 82,
-  "hidden_by_employer_profile": 90,
+  "hidden_by_pay": 81,
+  "hidden_by_employer_profile": 110,
   "review": [
    {
     "phrase": "back of house nandoca",
@@ -169,17 +169,17 @@
     "auto": true
    },
    {
+    "phrase": "field care supervisor",
+    "jobs": 20,
+    "example": "Field Care Supervisor",
+    "company": "Cera Care",
+    "auto": true
+   },
+   {
     "phrase": "customer host supervisor",
     "jobs": 12,
     "example": "Customer Host Supervisor (16 HRS)",
     "company": "White stuff",
-    "auto": true
-   },
-   {
-    "phrase": "field care supervisor",
-    "jobs": 4,
-    "example": "Field Care Supervisor",
-    "company": "Cera Care",
     "auto": true
    },
    {
@@ -218,10 +218,24 @@
     "auto": true
    },
    {
+    "phrase": "duel field care supervisor",
+    "jobs": 2,
+    "example": "Duel Field Care Supervisor / Care Coordinator",
+    "company": "Cera Care",
+    "auto": true
+   },
+   {
     "phrase": "security supervisor",
     "jobs": 2,
     "example": "Security Supervisor",
     "company": "Securitas",
+    "auto": true
+   },
+   {
+    "phrase": "operation supervisor",
+    "jobs": 2,
+    "example": "Operations Supervisor",
+    "company": "Space NK",
     "auto": true
    },
    {
@@ -302,6 +316,13 @@
     "auto": true
    },
    {
+    "phrase": "speech and language therapy assistant",
+    "jobs": 1,
+    "example": "Speech and Language Therapy Assistant",
+    "company": "CareTech Holdings",
+    "auto": true
+   },
+   {
     "phrase": "housekeeping supervisor",
     "jobs": 1,
     "example": "Housekeeping Supervisor",
@@ -351,27 +372,6 @@
     "auto": true
    },
    {
-    "phrase": "kennel assistant",
-    "jobs": 1,
-    "example": "Kennel Assistant",
-    "company": "Securitas",
-    "auto": true
-   },
-   {
-    "phrase": "airport site supervisor",
-    "jobs": 1,
-    "example": "Airport Site Supervisor",
-    "company": "Securitas",
-    "auto": true
-   },
-   {
-    "phrase": "port security support assistant",
-    "jobs": 1,
-    "example": "Port Security Support Assistant",
-    "company": "Securitas",
-    "auto": true
-   },
-   {
     "phrase": "visiting care professional",
     "jobs": 64,
     "example": "Visiting Care Professional (Domiciliary)",
@@ -387,7 +387,7 @@
    },
    {
     "phrase": "assistant manager",
-    "jobs": 31,
+    "jobs": 32,
     "example": "Assistant Manager",
     "company": "Aramark",
     "auto": false
@@ -401,7 +401,7 @@
    },
    {
     "phrase": "chief officer",
-    "jobs": 23,
+    "jobs": 22,
     "example": "Chief Officer for LNG Carrier \u2013 beg March (Hiring Office: India)",
     "company": "vGroup International",
     "auto": false
@@ -411,6 +411,13 @@
     "jobs": 21,
     "example": "Able Seaman for LNG Carrier (Hiring Office: India)",
     "company": "vGroup International",
+    "auto": false
+   },
+   {
+    "phrase": "care coordinator",
+    "jobs": 19,
+    "example": "Care Coordinator",
+    "company": "Cera Care",
     "auto": false
    },
    {
@@ -435,6 +442,13 @@
     "auto": false
    },
    {
+    "phrase": "deputy manager",
+    "jobs": 14,
+    "example": "Deputy Manager",
+    "company": "CareTech Holdings",
+    "auto": false
+   },
+   {
     "phrase": "sale manager",
     "jobs": 13,
     "example": "Sales Manager | Vigo Street Central London",
@@ -450,7 +464,7 @@
    },
    {
     "phrase": "electro technical officer",
-    "jobs": 13,
+    "jobs": 12,
     "example": "Electro Technical Officer for Self Unloader (Hiring Office: India)",
     "company": "vGroup International",
     "auto": false
@@ -568,13 +582,6 @@
     "auto": false
    },
    {
-    "phrase": "care coordinator",
-    "jobs": 4,
-    "example": "Care Coordinator",
-    "company": "Cera Care",
-    "auto": false
-   },
-   {
     "phrase": "female live",
     "jobs": 4,
     "example": "Female Live-in Care Assistant",
@@ -610,6 +617,13 @@
     "auto": false
    },
    {
+    "phrase": "4th engineer",
+    "jobs": 4,
+    "example": "4th Engineer for Ro-Ro (Hiring Office: Ukraine)",
+    "company": "vGroup International",
+    "auto": false
+   },
+   {
     "phrase": "2nd officer",
     "jobs": 4,
     "example": "2nd Officer for Crude Oil Tanker (Hiring Office: India)",
@@ -621,13 +635,6 @@
     "jobs": 3,
     "example": "Kitchen Assistant Care Home",
     "company": "Advantage Angels",
-    "auto": false
-   },
-   {
-    "phrase": "deputy manager",
-    "jobs": 3,
-    "example": "Deputy Manager",
-    "company": "CareTech Holdings",
     "auto": false
    },
    {
@@ -643,42 +650,35 @@
     "example": "Care Manager / Care Co-Ordinator",
     "company": "GoodOaks Homecare",
     "auto": false
-   },
-   {
-    "phrase": "nursery deputy manager",
-    "jobs": 3,
-    "example": "Nursery Deputy Manager",
-    "company": "Fennies Day Nurseries",
-    "auto": false
    }
   ],
   "signals": {
    "ns": 298,
+   "hr": 355,
    "pt": 1170,
-   "hr": 362,
-   "tmp": 53
+   "tmp": 52
   },
   "build": "ss6460bf0ecc"
  },
  "eligibility": {
-  "eligible": 2695,
+  "eligible": 2703,
   "shortage_list": 277,
-  "unlikely": 4167,
-  "removed_by_owner": 9,
-  "unlabelled": 8411
+  "unlikely": 4221,
+  "removed_by_owner": 8,
+  "unlabelled": 8432
  },
  "sources": {
-  "Ashby": 1912,
-  "BambooHR": 636,
+  "Ashby": 1913,
+  "BambooHR": 634,
   "Breezy": 252,
-  "Greenhouse": 3797,
-  "Lever": 555,
-  "Oracle": 74,
-  "Personio": 132,
-  "Pinpoint": 2226,
-  "Recruitee": 224,
-  "SmartRecruiters": 3682,
-  "Teamtailor": 1952,
+  "Greenhouse": 3783,
+  "Lever": 554,
+  "Oracle": 83,
+  "Personio": 134,
+  "Pinpoint": 2224,
+  "Recruitee": 225,
+  "SmartRecruiters": 3719,
+  "Teamtailor": 2003,
   "Workday": 117
  },
  "suggestions_unmatched": [],
@@ -697,7 +697,7 @@
   "Deliveroo": {
    "sponsor": "Roofoods Ltd t/a Deliveroo",
    "boards": 2,
-   "jobs": 128
+   "jobs": 127
   },
   "Funding Circle": {
    "sponsor": "FUNDING CIRCLE LTD",
@@ -712,7 +712,7 @@
   "J Sainsbury Plc": {
    "sponsor": "J Sainsbury Plc",
    "boards": 1,
-   "jobs": 74
+   "jobs": 83
   },
   "JPMorgan Chase Bank": {
    "sponsor": "JPMorgan Chase Bank, National Association",
@@ -722,12 +722,12 @@
   "Kpler": {
    "sponsor": "Kpler Limited",
    "boards": 1,
-   "jobs": 34
+   "jobs": 32
   },
   "Monzo Bank": {
    "sponsor": "Monzo Bank Ltd",
    "boards": 1,
-   "jobs": 52
+   "jobs": 48
   },
   "Octopus Energy": {
    "sponsor": "Octopus Energy Limited",
@@ -742,7 +742,7 @@
   "Synthesia": {
    "sponsor": "Synthesia Limited",
    "boards": 2,
-   "jobs": 10
+   "jobs": 9
   },
   "Teya Services": {
    "sponsor": "Teya Europe Ltd",
