@@ -1,13 +1,13 @@
 {
- "generated": "2026-12-17T18:38:24.707779+00:00",
- "sponsors": 119960,
- "sponsors_checked": 119960,
+ "generated": "2026-12-18T11:23:41.942821+00:00",
+ "sponsors": 119970,
+ "sponsors_checked": 119970,
  "boards": 3001,
- "jobs": 15561,
- "companies": 1789,
+ "jobs": 15559,
+ "companies": 1785,
  "quality": {
-  "hidden_by_pay": 81,
-  "hidden_by_employer_profile": 91,
+  "hidden_by_pay": 82,
+  "hidden_by_employer_profile": 90,
   "review": [
    {
     "phrase": "back of house nandoca",
@@ -163,9 +163,9 @@
    },
    {
     "phrase": "supervisor",
-    "jobs": 27,
+    "jobs": 26,
     "example": "Supervisor",
-    "company": "Belstaff International",
+    "company": "Aramark",
     "auto": true
    },
    {
@@ -387,7 +387,7 @@
    },
    {
     "phrase": "assistant manager",
-    "jobs": 32,
+    "jobs": 31,
     "example": "Assistant Manager",
     "company": "Aramark",
     "auto": false
@@ -401,7 +401,7 @@
    },
    {
     "phrase": "chief officer",
-    "jobs": 24,
+    "jobs": 23,
     "example": "Chief Officer for LNG Carrier \u2013 beg March (Hiring Office: India)",
     "company": "vGroup International",
     "auto": false
@@ -415,23 +415,23 @@
    },
    {
     "phrase": "chief engineer",
-    "jobs": 20,
+    "jobs": 19,
     "example": "Chief Engineer for HSC RoRoPassenger Ferry",
     "company": "vGroup International",
     "auto": false
    },
    {
-    "phrase": "master",
-    "jobs": 16,
-    "example": "Master for LNG \u2013 beg March (Hiring Office: India)",
-    "company": "vGroup International",
+    "phrase": "general manager",
+    "jobs": 17,
+    "example": "General Manager - The Wild Rabbit & Daylesford Cottages",
+    "company": "Bamford Collection",
     "auto": false
    },
    {
-    "phrase": "general manager",
-    "jobs": 14,
-    "example": "General Manager | Birmingham",
-    "company": "Blank Street",
+    "phrase": "master",
+    "jobs": 15,
+    "example": "Master for LNG \u2013 beg March (Hiring Office: India)",
+    "company": "vGroup International",
     "auto": false
    },
    {
@@ -464,7 +464,7 @@
    },
    {
     "phrase": "bosun",
-    "jobs": 10,
+    "jobs": 11,
     "example": "Bosun for Bulk Carrier \u2013 end February (Hiring Office: India)",
     "company": "vGroup International",
     "auto": false
@@ -653,33 +653,33 @@
    }
   ],
   "signals": {
-   "ns": 292,
+   "ns": 298,
    "pt": 1170,
-   "hr": 364,
+   "hr": 362,
    "tmp": 53
   },
   "build": "ss6460bf0ecc"
  },
  "eligibility": {
-  "eligible": 2696,
-  "shortage_list": 279,
-  "unlikely": 4158,
+  "eligible": 2695,
+  "shortage_list": 277,
+  "unlikely": 4167,
   "removed_by_owner": 9,
-  "unlabelled": 8419
+  "unlabelled": 8411
  },
  "sources": {
-  "Ashby": 1926,
-  "BambooHR": 634,
-  "Breezy": 250,
-  "Greenhouse": 3796,
-  "Lever": 556,
-  "Oracle": 75,
-  "Personio": 131,
-  "Pinpoint": 2227,
-  "Recruitee": 223,
-  "SmartRecruiters": 3684,
-  "Teamtailor": 1943,
-  "Workday": 116
+  "Ashby": 1912,
+  "BambooHR": 636,
+  "Breezy": 252,
+  "Greenhouse": 3797,
+  "Lever": 555,
+  "Oracle": 74,
+  "Personio": 132,
+  "Pinpoint": 2226,
+  "Recruitee": 224,
+  "SmartRecruiters": 3682,
+  "Teamtailor": 1952,
+  "Workday": 117
  },
  "suggestions_unmatched": [],
  "suggestions_closest": {},
@@ -697,7 +697,7 @@
   "Deliveroo": {
    "sponsor": "Roofoods Ltd t/a Deliveroo",
    "boards": 2,
-   "jobs": 127
+   "jobs": 128
   },
   "Funding Circle": {
    "sponsor": "FUNDING CIRCLE LTD",
@@ -712,7 +712,7 @@
   "J Sainsbury Plc": {
    "sponsor": "J Sainsbury Plc",
    "boards": 1,
-   "jobs": 75
+   "jobs": 74
   },
   "JPMorgan Chase Bank": {
    "sponsor": "JPMorgan Chase Bank, National Association",
@@ -722,7 +722,7 @@
   "Kpler": {
    "sponsor": "Kpler Limited",
    "boards": 1,
-   "jobs": 35
+   "jobs": 34
   },
   "Monzo Bank": {
    "sponsor": "Monzo Bank Ltd",
@@ -747,7 +747,7 @@
   "Teya Services": {
    "sponsor": "Teya Europe Ltd",
    "boards": 2,
-   "jobs": 53
+   "jobs": 50
   },
   "Trainline": {
    "sponsor": "Trainline.com Ltd",
