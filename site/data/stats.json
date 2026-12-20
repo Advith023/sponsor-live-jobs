@@ -1,13 +1,13 @@
 {
- "generated": "2026-12-19T17:53:54.330676+00:00",
+ "generated": "2026-12-20T10:52:55.531385+00:00",
  "sponsors": 119970,
  "sponsors_checked": 119970,
- "boards": 2989,
- "jobs": 15990,
- "companies": 1769,
+ "boards": 2985,
+ "jobs": 16104,
+ "companies": 1785,
  "quality": {
   "hidden_by_pay": 81,
-  "hidden_by_employer_profile": 110,
+  "hidden_by_employer_profile": 109,
   "review": [
    {
     "phrase": "back of house nandoca",
@@ -163,7 +163,7 @@
    },
    {
     "phrase": "supervisor",
-    "jobs": 26,
+    "jobs": 25,
     "example": "Supervisor",
     "company": "Aramark",
     "auto": true
@@ -246,13 +246,6 @@
     "auto": true
    },
    {
-    "phrase": "maintenance assistant",
-    "jobs": 1,
-    "example": "Maintenance Assistant (Painter & Decorator)",
-    "company": "Bamford Collection",
-    "auto": true
-   },
-   {
     "phrase": "mess supervisor",
     "jobs": 1,
     "example": "Mess Supervisor",
@@ -313,6 +306,13 @@
     "jobs": 1,
     "example": "Coffee Shop Supervisor",
     "company": "Aramark",
+    "auto": true
+   },
+   {
+    "phrase": "maintenance assistant",
+    "jobs": 1,
+    "example": "Maintenance Assistant (Painter & Decorator)",
+    "company": "Bamford Collection",
     "auto": true
    },
    {
@@ -387,7 +387,7 @@
    },
    {
     "phrase": "assistant manager",
-    "jobs": 33,
+    "jobs": 32,
     "example": "Assistant Manager",
     "company": "Aramark",
     "auto": false
@@ -422,7 +422,7 @@
    },
    {
     "phrase": "chief engineer",
-    "jobs": 19,
+    "jobs": 18,
     "example": "Chief Engineer for HSC RoRoPassenger Ferry",
     "company": "vGroup International",
     "auto": false
@@ -477,6 +477,13 @@
     "auto": false
    },
    {
+    "phrase": "growth marketing specialist",
+    "jobs": 11,
+    "example": "Growth Marketing Specialist",
+    "company": "Private Equity Insights",
+    "auto": false
+   },
+   {
     "phrase": "bosun",
     "jobs": 11,
     "example": "Bosun for Bulk Carrier \u2013 end February (Hiring Office: India)",
@@ -484,201 +491,194 @@
     "auto": false
    },
    {
-    "phrase": "fitter",
+    "phrase": "digital marketing specialist",
+    "jobs": 10,
+    "example": "Digital Marketing Specialist",
+    "company": "Private Equity Insights",
+    "auto": false
+   },
+   {
+    "phrase": "go",
+    "jobs": 10,
+    "example": "Go-To-Market",
+    "company": "Private Equity Insights",
+    "auto": false
+   },
+   {
+    "phrase": "institutional investor engagement",
     "jobs": 9,
-    "example": "Fitter for LNG Carrier \u2013 beg May (Hiring Office: India)",
-    "company": "vGroup International",
+    "example": "Institutional Investor Engagement",
+    "company": "Private Equity Insights",
     "auto": false
    },
    {
-    "phrase": "3rd officer",
+    "phrase": "institutional investor engagement analyst",
     "jobs": 9,
-    "example": "3rd Officer for Chemical Tanker (Hiring Office: Brazil)",
-    "company": "vGroup International",
+    "example": "Institutional Investor Engagement Analyst",
+    "company": "Private Equity Insights",
     "auto": false
    },
    {
-    "phrase": "oiler",
-    "jobs": 8,
-    "example": "Oiler for LPG Carrier - beg February (Hiring Office: India)",
-    "company": "vGroup International",
+    "phrase": "institutional investor engagement associate",
+    "jobs": 9,
+    "example": "Institutional Investor Engagement Associate",
+    "company": "Private Equity Insights",
     "auto": false
    },
    {
-    "phrase": "wiper",
-    "jobs": 8,
-    "example": "Wiper for Crude Oil Tanker \u2013 end February (Hiring Office: India)",
-    "company": "vGroup International",
+    "phrase": "institutional investor engagement consultant",
+    "jobs": 9,
+    "example": "Institutional Investor Engagement Consultant",
+    "company": "Private Equity Insights",
     "auto": false
    },
    {
-    "phrase": "kitchen domestic",
-    "jobs": 6,
-    "example": "Kitchen Domestic",
-    "company": "Colten Care",
+    "phrase": "institutional investor engagement manager",
+    "jobs": 9,
+    "example": "Institutional Investor Engagement Manager",
+    "company": "Private Equity Insights",
     "auto": false
    },
    {
-    "phrase": "nursery room leader",
-    "jobs": 6,
-    "example": "Nursery Room Leader",
-    "company": "Fennies Day Nurseries",
+    "phrase": "institutional investor engagement specialist",
+    "jobs": 9,
+    "example": "Institutional Investor Engagement Specialist",
+    "company": "Private Equity Insights",
     "auto": false
    },
    {
-    "phrase": "eto",
-    "jobs": 6,
-    "example": "ETO for LNG Carrier (Hiring Office: India / Manila)",
-    "company": "vGroup International",
+    "phrase": "institutional investor relation",
+    "jobs": 9,
+    "example": "Institutional Investor Relations",
+    "company": "Private Equity Insights",
     "auto": false
    },
    {
-    "phrase": "ordinary seaman",
-    "jobs": 6,
-    "example": "Ordinary Seaman for Chemical Tanker \u2013 beg March (Hiring Office: India)",
-    "company": "vGroup International",
+    "phrase": "institutional investor relation analyst",
+    "jobs": 9,
+    "example": "Institutional Investor Relations Analyst",
+    "company": "Private Equity Insights",
     "auto": false
    },
    {
-    "phrase": "officer engine",
-    "jobs": 6,
-    "example": "Officer Engine 2 (OOW) - Construction vessel",
-    "company": "vGroup International",
+    "phrase": "institutional investor relation associate",
+    "jobs": 9,
+    "example": "Institutional Investor Relations Associate",
+    "company": "Private Equity Insights",
     "auto": false
    },
    {
-    "phrase": "assistant general manager",
-    "jobs": 5,
-    "example": "Assistant General Manager | Durham",
-    "company": "Blank Street",
+    "phrase": "institutional investor relation consultant",
+    "jobs": 9,
+    "example": "Institutional Investor Relations Consultant",
+    "company": "Private Equity Insights",
     "auto": false
    },
    {
-    "phrase": "field service engineer",
-    "jobs": 5,
-    "example": "Field Service Engineer (West Sussex)",
-    "company": "InPost",
+    "phrase": "institutional investor relation manager",
+    "jobs": 9,
+    "example": "Institutional Investor Relations Manager",
+    "company": "Private Equity Insights",
     "auto": false
    },
    {
-    "phrase": "nursery manager",
-    "jobs": 5,
-    "example": "Nursery Manager",
-    "company": "St Georges Nursery",
+    "phrase": "institutional investor relation specialist",
+    "jobs": 9,
+    "example": "Institutional Investor Relations Specialist",
+    "company": "Private Equity Insights",
     "auto": false
    },
    {
-    "phrase": "travelling hca",
-    "jobs": 4,
-    "example": "Travelling HCAs - Multiple Locations",
-    "company": "Advantage Angels",
+    "phrase": "investor development",
+    "jobs": 9,
+    "example": "Investor Development",
+    "company": "Private Equity Insights",
     "auto": false
    },
    {
-    "phrase": "area manager",
-    "jobs": 4,
-    "example": "Area Manager",
-    "company": "Aramark",
+    "phrase": "investor development analyst",
+    "jobs": 9,
+    "example": "Investor Development Analyst",
+    "company": "Private Equity Insights",
     "auto": false
    },
    {
-    "phrase": "female live",
-    "jobs": 4,
-    "example": "Female Live-in Care Assistant",
-    "company": "Cera Care",
+    "phrase": "investor development associate",
+    "jobs": 9,
+    "example": "Investor Development Associate",
+    "company": "Private Equity Insights",
     "auto": false
    },
    {
-    "phrase": "care assistant evening and",
-    "jobs": 4,
-    "example": "Care Assistant Evenings and Weekends",
-    "company": "Cera Care",
+    "phrase": "investor development consultant",
+    "jobs": 9,
+    "example": "Investor Development Consultant",
+    "company": "Private Equity Insights",
     "auto": false
    },
    {
-    "phrase": "care professional",
-    "jobs": 4,
-    "example": "Care Professional (Domiciliary)",
-    "company": "GoodOaks Homecare",
+    "phrase": "investor development manager",
+    "jobs": 9,
+    "example": "Investor Development Manager",
+    "company": "Private Equity Insights",
     "auto": false
    },
    {
-    "phrase": "hotel staff",
-    "jobs": 4,
-    "example": "Hotel Staff",
-    "company": "Greene King",
+    "phrase": "investor development specialist",
+    "jobs": 9,
+    "example": "Investor Development Specialist",
+    "company": "Private Equity Insights",
     "auto": false
    },
    {
-    "phrase": "supply nursery educator",
-    "jobs": 4,
-    "example": "Supply Nursery Educator",
-    "company": "Storal Learning",
+    "phrase": "investor engagement",
+    "jobs": 9,
+    "example": "Investor Engagement",
+    "company": "Private Equity Insights",
     "auto": false
    },
    {
-    "phrase": "4th engineer",
-    "jobs": 4,
-    "example": "4th Engineer for Ro-Ro (Hiring Office: Ukraine)",
-    "company": "vGroup International",
+    "phrase": "investor engagement analyst",
+    "jobs": 9,
+    "example": "Investor Engagement Analyst",
+    "company": "Private Equity Insights",
     "auto": false
    },
    {
-    "phrase": "2nd officer",
-    "jobs": 4,
-    "example": "2nd Officer for Crude Oil Tanker (Hiring Office: India)",
-    "company": "vGroup International",
-    "auto": false
-   },
-   {
-    "phrase": "kitchen assistant care home",
-    "jobs": 3,
-    "example": "Kitchen Assistant Care Home",
-    "company": "Advantage Angels",
-    "auto": false
-   },
-   {
-    "phrase": "senior administrator",
-    "jobs": 3,
-    "example": "Senior Administrator",
-    "company": "Colten Care",
-    "auto": false
-   },
-   {
-    "phrase": "care manager",
-    "jobs": 3,
-    "example": "Care Manager / Care Co-Ordinator",
-    "company": "GoodOaks Homecare",
+    "phrase": "investor engagement associate",
+    "jobs": 9,
+    "example": "Investor Engagement Associate",
+    "company": "Private Equity Insights",
     "auto": false
    }
   ],
   "signals": {
-   "ns": 296,
-   "pt": 1170,
+   "ns": 299,
+   "pt": 1167,
    "hr": 355,
    "tmp": 51
   },
   "build": "ss6460bf0ecc"
  },
  "eligibility": {
-  "eligible": 2842,
-  "shortage_list": 274,
-  "unlikely": 4222,
+  "eligible": 2903,
+  "shortage_list": 249,
+  "unlikely": 4267,
   "removed_by_owner": 8,
-  "unlabelled": 8644
+  "unlabelled": 8677
  },
  "sources": {
   "Ashby": 1906,
   "BambooHR": 634,
-  "Breezy": 252,
-  "Greenhouse": 3658,
+  "Breezy": 251,
+  "Greenhouse": 3785,
   "Lever": 555,
   "Oracle": 564,
   "Personio": 134,
-  "Pinpoint": 2222,
+  "Pinpoint": 2218,
   "Recruitee": 224,
-  "SmartRecruiters": 3717,
-  "Teamtailor": 2006,
+  "SmartRecruiters": 3712,
+  "Teamtailor": 2003,
   "Workday": 118
  },
  "suggestions_unmatched": [],
@@ -702,7 +702,7 @@
   "Funding Circle": {
    "sponsor": "FUNDING CIRCLE LTD",
    "boards": 2,
-   "jobs": 19
+   "jobs": 18
   },
   "GoCardless": {
    "sponsor": "GoCardless Limited",
@@ -712,12 +712,12 @@
   "J Sainsbury Plc": {
    "sponsor": "J Sainsbury Plc",
    "boards": 1,
-   "jobs": 77
+   "jobs": 76
   },
   "JPMorgan Chase Bank": {
    "sponsor": "JPMorgan Chase Bank, National Association",
    "boards": 1,
-   "jobs": 487
+   "jobs": 488
   },
   "Kpler": {
    "sponsor": "Kpler Limited",
