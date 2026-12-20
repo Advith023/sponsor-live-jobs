@@ -1,10 +1,10 @@
 {
- "generated": "2026-12-20T10:52:55.531385+00:00",
+ "generated": "2026-12-20T17:55:41.787148+00:00",
  "sponsors": 119970,
  "sponsors_checked": 119970,
- "boards": 2985,
- "jobs": 16104,
- "companies": 1785,
+ "boards": 2981,
+ "jobs": 16108,
+ "companies": 1783,
  "quality": {
   "hidden_by_pay": 81,
   "hidden_by_employer_profile": 109,
@@ -246,6 +246,13 @@
     "auto": true
    },
    {
+    "phrase": "maintenance assistant",
+    "jobs": 1,
+    "example": "Maintenance Assistant (Painter & Decorator)",
+    "company": "Bamford Collection",
+    "auto": true
+   },
+   {
     "phrase": "mess supervisor",
     "jobs": 1,
     "example": "Mess Supervisor",
@@ -306,13 +313,6 @@
     "jobs": 1,
     "example": "Coffee Shop Supervisor",
     "company": "Aramark",
-    "auto": true
-   },
-   {
-    "phrase": "maintenance assistant",
-    "jobs": 1,
-    "example": "Maintenance Assistant (Painter & Decorator)",
-    "company": "Bamford Collection",
     "auto": true
    },
    {
@@ -661,21 +661,21 @@
   "build": "ss6460bf0ecc"
  },
  "eligibility": {
-  "eligible": 2903,
+  "eligible": 2908,
   "shortage_list": 249,
-  "unlikely": 4267,
+  "unlikely": 4268,
   "removed_by_owner": 8,
-  "unlabelled": 8677
+  "unlabelled": 8675
  },
  "sources": {
-  "Ashby": 1906,
-  "BambooHR": 634,
+  "Ashby": 1907,
+  "BambooHR": 633,
   "Breezy": 251,
   "Greenhouse": 3785,
   "Lever": 555,
-  "Oracle": 564,
+  "Oracle": 565,
   "Personio": 134,
-  "Pinpoint": 2218,
+  "Pinpoint": 2221,
   "Recruitee": 224,
   "SmartRecruiters": 3712,
   "Teamtailor": 2003,
@@ -712,7 +712,7 @@
   "J Sainsbury Plc": {
    "sponsor": "J Sainsbury Plc",
    "boards": 1,
-   "jobs": 76
+   "jobs": 77
   },
   "JPMorgan Chase Bank": {
    "sponsor": "JPMorgan Chase Bank, National Association",
