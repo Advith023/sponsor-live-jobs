@@ -1,13 +1,13 @@
 {
- "generated": "2026-12-21T13:03:19.159069+00:00",
+ "generated": "2026-12-21T21:50:31.215769+00:00",
  "sponsors": 119914,
  "sponsors_checked": 119914,
  "boards": 2982,
- "jobs": 16114,
- "companies": 1779,
+ "jobs": 16128,
+ "companies": 1772,
  "quality": {
-  "hidden_by_pay": 82,
-  "hidden_by_employer_profile": 123,
+  "hidden_by_pay": 85,
+  "hidden_by_employer_profile": 122,
   "review": [
    {
     "phrase": "back of house nandoca",
@@ -163,9 +163,9 @@
    },
    {
     "phrase": "supervisor",
-    "jobs": 25,
+    "jobs": 26,
     "example": "Supervisor",
-    "company": "Aramark",
+    "company": "Belstaff International",
     "auto": true
    },
    {
@@ -183,17 +183,10 @@
     "auto": true
    },
    {
-    "phrase": "general operative",
+    "phrase": "residential childcare worker",
     "jobs": 4,
-    "example": "General Operative",
-    "company": "Holcim",
-    "auto": true
-   },
-   {
-    "phrase": "domestic assistant",
-    "jobs": 3,
-    "example": "Domestic Assistant",
-    "company": "Advantage Angels",
+    "example": "Residential Childcare Worker",
+    "company": "CareTech Holdings",
     "auto": true
    },
    {
@@ -218,6 +211,13 @@
     "auto": true
    },
    {
+    "phrase": "domestic assistant",
+    "jobs": 2,
+    "example": "Domestic Assistant",
+    "company": "Advantage Angels",
+    "auto": true
+   },
+   {
     "phrase": "f and b assistant",
     "jobs": 2,
     "example": "F&B Assistant, The Bell",
@@ -225,9 +225,23 @@
     "auto": true
    },
    {
-    "phrase": "behaviour support assistant",
+    "phrase": "sessional residential childcare worker",
     "jobs": 2,
-    "example": "Behaviour Support Assistant",
+    "example": "Sessional Residential Childcare Worker",
+    "company": "CareTech Holdings",
+    "auto": true
+   },
+   {
+    "phrase": "maintenance operative",
+    "jobs": 2,
+    "example": "Maintenance Operative",
+    "company": "CareTech Holdings",
+    "auto": true
+   },
+   {
+    "phrase": "senior residential childcare worker",
+    "jobs": 2,
+    "example": "Senior Residential Childcare Worker",
     "company": "CareTech Holdings",
     "auto": true
    },
@@ -330,9 +344,9 @@
     "auto": true
    },
    {
-    "phrase": "speech and language therapy assistant",
+    "phrase": "asn residential childcare worker",
     "jobs": 1,
-    "example": "Speech and Language Therapy Assistant",
+    "example": "ASN Residential Childcare Worker",
     "company": "CareTech Holdings",
     "auto": true
    },
@@ -358,20 +372,6 @@
     "auto": true
    },
    {
-    "phrase": "care supervisor",
-    "jobs": 1,
-    "example": "Care Supervisor",
-    "company": "Guardian Angel Carers",
-    "auto": true
-   },
-   {
-    "phrase": "surfacing supervisor",
-    "jobs": 1,
-    "example": "Surfacing Supervisor",
-    "company": "Holcim",
-    "auto": true
-   },
-   {
     "phrase": "visiting care professional",
     "jobs": 64,
     "example": "Visiting Care Professional (Domiciliary)",
@@ -387,7 +387,7 @@
    },
    {
     "phrase": "assistant manager",
-    "jobs": 31,
+    "jobs": 29,
     "example": "Assistant Manager",
     "company": "Aramark",
     "auto": false
@@ -408,7 +408,7 @@
    },
    {
     "phrase": "able seaman",
-    "jobs": 21,
+    "jobs": 23,
     "example": "Able Seaman for LNG Carrier (Hiring Office: India)",
     "company": "vGroup International",
     "auto": false
@@ -456,6 +456,13 @@
     "auto": false
    },
    {
+    "phrase": "bosun",
+    "jobs": 12,
+    "example": "Bosun for Bulk Carrier \u2013 end February (Hiring Office: India)",
+    "company": "vGroup International",
+    "auto": false
+   },
+   {
     "phrase": "electro technical officer",
     "jobs": 12,
     "example": "Electro Technical Officer for Self Unloader (Hiring Office: India)",
@@ -477,17 +484,10 @@
     "auto": false
    },
    {
-    "phrase": "bosun",
+    "phrase": "oiler",
     "jobs": 11,
-    "example": "Bosun for Bulk Carrier \u2013 end February (Hiring Office: India)",
+    "example": "Oiler for LPG Carrier - beg February (Hiring Office: India)",
     "company": "vGroup International",
-    "auto": false
-   },
-   {
-    "phrase": "deputy manager",
-    "jobs": 10,
-    "example": "Deputy Manager (Deaf Services)",
-    "company": "CareTech Holdings",
     "auto": false
    },
    {
@@ -502,6 +502,13 @@
     "jobs": 10,
     "example": "Go-To-Market",
     "company": "Private Equity Insights",
+    "auto": false
+   },
+   {
+    "phrase": "deputy manager",
+    "jobs": 9,
+    "example": "Deputy Manager",
+    "company": "CareTech Holdings",
     "auto": false
    },
    {
@@ -643,43 +650,36 @@
     "example": "Investor Engagement Analyst",
     "company": "Private Equity Insights",
     "auto": false
-   },
-   {
-    "phrase": "investor engagement associate",
-    "jobs": 9,
-    "example": "Investor Engagement Associate",
-    "company": "Private Equity Insights",
-    "auto": false
    }
   ],
   "signals": {
-   "ns": 305,
-   "pt": 1164,
-   "hr": 359,
-   "tmp": 52
+   "ns": 302,
+   "pt": 1152,
+   "hr": 361,
+   "tmp": 36
   },
   "build": "ss6460bf0ecc"
  },
  "eligibility": {
-  "eligible": 2910,
+  "eligible": 2906,
   "shortage_list": 249,
-  "unlikely": 4273,
+  "unlikely": 4257,
   "removed_by_owner": 8,
-  "unlabelled": 8674
+  "unlabelled": 8708
  },
  "sources": {
   "Ashby": 1916,
-  "BambooHR": 624,
-  "Breezy": 251,
-  "Greenhouse": 3805,
-  "Lever": 553,
-  "Oracle": 561,
-  "Personio": 134,
-  "Pinpoint": 2232,
-  "Recruitee": 224,
-  "SmartRecruiters": 3697,
-  "Teamtailor": 1998,
-  "Workday": 119
+  "BambooHR": 616,
+  "Breezy": 239,
+  "Greenhouse": 3801,
+  "Lever": 554,
+  "Oracle": 571,
+  "Personio": 135,
+  "Pinpoint": 2236,
+  "Recruitee": 222,
+  "SmartRecruiters": 3712,
+  "Teamtailor": 2002,
+  "Workday": 124
  },
  "suggestions_unmatched": [],
  "suggestions_closest": {},
@@ -697,12 +697,12 @@
   "Deliveroo": {
    "sponsor": "Roofoods Ltd t/a Deliveroo",
    "boards": 2,
-   "jobs": 129
+   "jobs": 128
   },
   "Funding Circle": {
    "sponsor": "FUNDING CIRCLE LTD",
    "boards": 2,
-   "jobs": 18
+   "jobs": 17
   },
   "GoCardless": {
    "sponsor": "GoCardless Limited",
@@ -712,17 +712,17 @@
   "J Sainsbury Plc": {
    "sponsor": "J Sainsbury Plc",
    "boards": 1,
-   "jobs": 75
+   "jobs": 83
   },
   "JPMorgan Chase Bank": {
    "sponsor": "JPMorgan Chase Bank, National Association",
    "boards": 1,
-   "jobs": 486
+   "jobs": 488
   },
   "Kpler": {
    "sponsor": "Kpler Limited",
    "boards": 1,
-   "jobs": 28
+   "jobs": 25
   },
   "Monzo Bank": {
    "sponsor": "Monzo Bank Ltd",
@@ -742,7 +742,7 @@
   "Synthesia": {
    "sponsor": "Synthesia Limited",
    "boards": 2,
-   "jobs": 9
+   "jobs": 12
   },
   "Teya Services": {
    "sponsor": "Teya Europe Ltd",
