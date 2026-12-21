@@ -1,13 +1,13 @@
 {
- "generated": "2026-12-20T17:55:41.787148+00:00",
- "sponsors": 119970,
- "sponsors_checked": 119970,
- "boards": 2981,
- "jobs": 16108,
- "companies": 1783,
+ "generated": "2026-12-21T13:03:19.159069+00:00",
+ "sponsors": 119914,
+ "sponsors_checked": 119914,
+ "boards": 2982,
+ "jobs": 16114,
+ "companies": 1779,
  "quality": {
-  "hidden_by_pay": 81,
-  "hidden_by_employer_profile": 109,
+  "hidden_by_pay": 82,
+  "hidden_by_employer_profile": 123,
   "review": [
    {
     "phrase": "back of house nandoca",
@@ -177,9 +177,23 @@
    },
    {
     "phrase": "customer host supervisor",
-    "jobs": 12,
-    "example": "Customer Host Supervisor (16 HRS)",
+    "jobs": 14,
+    "example": "Customer Host Supervisor (18 HRS)",
     "company": "White stuff",
+    "auto": true
+   },
+   {
+    "phrase": "general operative",
+    "jobs": 4,
+    "example": "General Operative",
+    "company": "Holcim",
+    "auto": true
+   },
+   {
+    "phrase": "domestic assistant",
+    "jobs": 3,
+    "example": "Domestic Assistant",
+    "company": "Advantage Angels",
     "auto": true
    },
    {
@@ -204,17 +218,17 @@
     "auto": true
    },
    {
-    "phrase": "domestic assistant",
-    "jobs": 2,
-    "example": "Domestic Assistant",
-    "company": "Advantage Angels",
-    "auto": true
-   },
-   {
     "phrase": "f and b assistant",
     "jobs": 2,
     "example": "F&B Assistant, The Bell",
     "company": "Bamford Collection",
+    "auto": true
+   },
+   {
+    "phrase": "behaviour support assistant",
+    "jobs": 2,
+    "example": "Behaviour Support Assistant",
+    "company": "CareTech Holdings",
     "auto": true
    },
    {
@@ -351,24 +365,10 @@
     "auto": true
    },
    {
-    "phrase": "service desk supervisor",
+    "phrase": "surfacing supervisor",
     "jobs": 1,
-    "example": "Service Desk Supervisor",
-    "company": "InPost",
-    "auto": true
-   },
-   {
-    "phrase": "health and safety advisor",
-    "jobs": 1,
-    "example": "Health & Safety Advisor",
-    "company": "Mountain Warehouse",
-    "auto": true
-   },
-   {
-    "phrase": "stockroom supervisor",
-    "jobs": 1,
-    "example": "Stockroom Supervisor",
-    "company": "Reiss",
+    "example": "Surfacing Supervisor",
+    "company": "Holcim",
     "auto": true
    },
    {
@@ -387,7 +387,7 @@
    },
    {
     "phrase": "assistant manager",
-    "jobs": 32,
+    "jobs": 31,
     "example": "Assistant Manager",
     "company": "Aramark",
     "auto": false
@@ -401,7 +401,7 @@
    },
    {
     "phrase": "chief officer",
-    "jobs": 22,
+    "jobs": 23,
     "example": "Chief Officer for LNG Carrier \u2013 beg March (Hiring Office: India)",
     "company": "vGroup International",
     "auto": false
@@ -414,22 +414,22 @@
     "auto": false
    },
    {
-    "phrase": "care coordinator",
-    "jobs": 19,
-    "example": "Care Coordinator",
-    "company": "Cera Care",
-    "auto": false
-   },
-   {
     "phrase": "chief engineer",
-    "jobs": 18,
+    "jobs": 19,
     "example": "Chief Engineer for HSC RoRoPassenger Ferry",
     "company": "vGroup International",
     "auto": false
    },
    {
+    "phrase": "care coordinator",
+    "jobs": 18,
+    "example": "Care Coordinator",
+    "company": "Cera Care",
+    "auto": false
+   },
+   {
     "phrase": "general manager",
-    "jobs": 17,
+    "jobs": 14,
     "example": "General Manager - The Wild Rabbit & Daylesford Cottages",
     "company": "Bamford Collection",
     "auto": false
@@ -442,10 +442,10 @@
     "auto": false
    },
    {
-    "phrase": "deputy manager",
-    "jobs": 13,
-    "example": "Deputy Manager",
-    "company": "CareTech Holdings",
+    "phrase": "3rd engineer",
+    "jobs": 14,
+    "example": "3rd Engineer for Crude Oil Tanker with V.MS experience (Hiring Offices: Georgia / Europe / Manila / India)",
+    "company": "vGroup International",
     "auto": false
    },
    {
@@ -453,13 +453,6 @@
     "jobs": 13,
     "example": "Sales Manager | Vigo Street Central London",
     "company": "Reiss",
-    "auto": false
-   },
-   {
-    "phrase": "3rd engineer",
-    "jobs": 13,
-    "example": "3rd Engineer for Crude Oil Tanker with V.MS experience (Hiring Offices: Georgia / Europe / Manila / India)",
-    "company": "vGroup International",
     "auto": false
    },
    {
@@ -488,6 +481,13 @@
     "jobs": 11,
     "example": "Bosun for Bulk Carrier \u2013 end February (Hiring Office: India)",
     "company": "vGroup International",
+    "auto": false
+   },
+   {
+    "phrase": "deputy manager",
+    "jobs": 10,
+    "example": "Deputy Manager (Deaf Services)",
+    "company": "CareTech Holdings",
     "auto": false
    },
    {
@@ -653,33 +653,33 @@
    }
   ],
   "signals": {
-   "ns": 299,
-   "pt": 1167,
-   "hr": 355,
-   "tmp": 51
+   "ns": 305,
+   "pt": 1164,
+   "hr": 359,
+   "tmp": 52
   },
   "build": "ss6460bf0ecc"
  },
  "eligibility": {
-  "eligible": 2908,
+  "eligible": 2910,
   "shortage_list": 249,
-  "unlikely": 4268,
+  "unlikely": 4273,
   "removed_by_owner": 8,
-  "unlabelled": 8675
+  "unlabelled": 8674
  },
  "sources": {
-  "Ashby": 1907,
-  "BambooHR": 633,
+  "Ashby": 1916,
+  "BambooHR": 624,
   "Breezy": 251,
-  "Greenhouse": 3785,
-  "Lever": 555,
-  "Oracle": 565,
+  "Greenhouse": 3805,
+  "Lever": 553,
+  "Oracle": 561,
   "Personio": 134,
-  "Pinpoint": 2221,
+  "Pinpoint": 2232,
   "Recruitee": 224,
-  "SmartRecruiters": 3712,
-  "Teamtailor": 2003,
-  "Workday": 118
+  "SmartRecruiters": 3697,
+  "Teamtailor": 1998,
+  "Workday": 119
  },
  "suggestions_unmatched": [],
  "suggestions_closest": {},
@@ -697,7 +697,7 @@
   "Deliveroo": {
    "sponsor": "Roofoods Ltd t/a Deliveroo",
    "boards": 2,
-   "jobs": 128
+   "jobs": 129
   },
   "Funding Circle": {
    "sponsor": "FUNDING CIRCLE LTD",
@@ -712,22 +712,22 @@
   "J Sainsbury Plc": {
    "sponsor": "J Sainsbury Plc",
    "boards": 1,
-   "jobs": 77
+   "jobs": 75
   },
   "JPMorgan Chase Bank": {
    "sponsor": "JPMorgan Chase Bank, National Association",
    "boards": 1,
-   "jobs": 488
+   "jobs": 486
   },
   "Kpler": {
    "sponsor": "Kpler Limited",
    "boards": 1,
-   "jobs": 30
+   "jobs": 28
   },
   "Monzo Bank": {
    "sponsor": "Monzo Bank Ltd",
    "boards": 1,
-   "jobs": 48
+   "jobs": 54
   },
   "Octopus Energy": {
    "sponsor": "Octopus Energy Limited",
