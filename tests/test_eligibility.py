@@ -90,6 +90,17 @@ def test_labels():
         "Food Service Worker": "u",
         "Beauty Expert": "u",
         "Chief Information Security Officer (CISO)": "e",
+        # Stray roles found in the 22 Dec 2026 health check
+        "Live-in Care Assistant": "u",          # "in" used to cut the title to "live"
+        "Female Live-in Carer - Reading": "u",
+        "Care Assistant Evenings and Weekends": "u",
+        "Care Assistant Mental Health": "u",
+        "Housing Support Worker x 2": "u",
+        "Relief Security Officer 36 hour Relief": "u",
+        "Waiting Staff With Experience": "u",
+        "General Operative": "u",
+        "Supply Nursery Educator": "u",
+        "Care Assistant Manager": None,         # a manager, even with the role named first
     }
     for title, want in cases.items():
         assert el.classify(title, idx)[0] == want, title

@@ -311,6 +311,10 @@ def regions(loc: str, remote: bool) -> list[str]:
 
 CATS = [
     ("Data & Analytics", r"data|analyt|insight|bi\b|business intelligence|machine learning|\bml\b|\bai\b|statistic|forecast|quant|scientist"),
+    # Trades and physical engineering first, so a gas engineer isn't Software Engineering.
+    ("Engineering (non-software)", r"mechanical|electrical|electronic|civil eng|structural|manufactur|hardware|chemical|"
+                                   r"aerospace|plumb|heating|gas engineer|heat pump|hvac|field service|"
+                                   r"maintenance engineer|production engineer|process engineer"),
     ("Software Engineering", r"engineer|developer|devops|sre\b|software|frontend|front-end|backend|back-end|full[- ]?stack|platform|infrastructure|security|cloud|architect|qa\b|test"),
     ("Product", r"product (manager|owner|lead|director)|\bpm\b|product ops"),
     ("Design", r"design|ux|ui\b|research(er)?\b|creative"),

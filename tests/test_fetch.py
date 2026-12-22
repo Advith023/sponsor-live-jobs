@@ -305,3 +305,19 @@ def test_pay_ignores_other_currencies():
 def test_up_to_salary_is_not_a_pass():
     import pay
     assert pay.verdict(pay.parse("", "Salary up to £60,000 DOE")) != "ok"
+
+
+def test_staff_is_only_a_grade_for_technical_roles():
+    from skills import level
+    assert level("Bar & Waiting Staff") is None
+    assert level("Staff Nurse") is None
+    assert level("Staff Software Engineer") == "Lead"
+    assert level("Staff+ Software Engineer, Privacy") == "Lead"
+
+
+def test_trade_engineers_are_not_software():
+    import fetch_jobs as F
+    assert F.categorise("Plumbing and Heating Engineer") == "Engineering (non-software)"
+    assert F.categorise("Lead Gas Engineer") == "Engineering (non-software)"
+    assert F.categorise("Senior Software Engineer") == "Software Engineering"
+    assert F.categorise("Data Engineer") == "Data & Analytics"
