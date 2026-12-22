@@ -1,13 +1,14 @@
 {
- "generated": "2026-12-22T12:44:38.275097+00:00",
+ "generated": "2026-12-22T15:27:50.640110+00:00",
  "sponsors": 119927,
  "sponsors_checked": 119927,
- "boards": 2975,
- "jobs": 13716,
- "companies": 1538,
+ "boards": 2972,
+ "jobs": 16093,
+ "companies": 1769,
+ "held": {},
  "quality": {
-  "hidden_by_pay": 30,
-  "hidden_by_employer_profile": 281,
+  "hidden_by_pay": 63,
+  "hidden_by_employer_profile": 368,
   "review": [
    {
     "phrase": "back of house nandoca",
@@ -52,8 +53,8 @@
    {
     "phrase": "team leader",
     "jobs": 2,
-    "example": "Team Leader",
-    "company": "Greene King",
+    "example": "Team Leader - Kitchen - Pret a Manger",
+    "company": "Carebrook",
     "auto": false,
     "reported": 2
    },
@@ -169,6 +170,13 @@
     "auto": true
    },
    {
+    "phrase": "supervisor",
+    "jobs": 26,
+    "example": "Supervisor",
+    "company": "Aramark",
+    "auto": true
+   },
+   {
     "phrase": "field care supervisor",
     "jobs": 25,
     "example": "Field Care Supervisor",
@@ -176,23 +184,44 @@
     "auto": true
    },
    {
+    "phrase": "customer host supervisor",
+    "jobs": 14,
+    "example": "Customer Host Supervisor (18 HRS)",
+    "company": "White stuff",
+    "auto": true
+   },
+   {
+    "phrase": "maintenance operative",
+    "jobs": 7,
+    "example": "Maintenance Operative",
+    "company": "CareTech Holdings",
+    "auto": true
+   },
+   {
     "phrase": "nursery room leader",
-    "jobs": 4,
+    "jobs": 6,
     "example": "Nursery Room Leader",
     "company": "Fennies Day Nurseries",
+    "auto": true
+   },
+   {
+    "phrase": "senior residential childcare worker",
+    "jobs": 4,
+    "example": "Senior Residential Childcare Worker",
+    "company": "CareTech Holdings",
+    "auto": true
+   },
+   {
+    "phrase": "residential childcare worker",
+    "jobs": 4,
+    "example": "Residential Childcare Worker",
+    "company": "CareTech Holdings",
     "auto": true
    },
    {
     "phrase": "front of house assistant",
     "jobs": 3,
     "example": "Front of House Assistant",
-    "company": "Aramark",
-    "auto": true
-   },
-   {
-    "phrase": "supervisor",
-    "jobs": 3,
-    "example": "Supervisor",
     "company": "Aramark",
     "auto": true
    },
@@ -204,10 +233,45 @@
     "auto": true
    },
    {
+    "phrase": "mobile team leader",
+    "jobs": 3,
+    "example": "Mobile Team Leader",
+    "company": "Securitas",
+    "auto": true
+   },
+   {
+    "phrase": "luxury skincare advisor",
+    "jobs": 3,
+    "example": "Luxury Skincare Advisor",
+    "company": "Space NK",
+    "auto": true
+   },
+   {
     "phrase": "assistant maintenance supervisor",
     "jobs": 3,
     "example": "Assistant Maintenance Supervisor (Offshore) - Floating Production Storage & Offloading Facility",
     "company": "vGroup International",
+    "auto": true
+   },
+   {
+    "phrase": "domestic assistant",
+    "jobs": 2,
+    "example": "Domestic Assistant",
+    "company": "Advantage Angels",
+    "auto": true
+   },
+   {
+    "phrase": "f and b assistant",
+    "jobs": 2,
+    "example": "F&B Assistant, The Bell",
+    "company": "Bamford Collection",
+    "auto": true
+   },
+   {
+    "phrase": "sessional residential childcare worker",
+    "jobs": 2,
+    "example": "Sessional Residential Childcare Worker",
+    "company": "CareTech Holdings",
     "auto": true
    },
    {
@@ -218,10 +282,10 @@
     "auto": true
    },
    {
-    "phrase": "mobile team leader",
+    "phrase": "multi skilled operative",
     "jobs": 2,
-    "example": "Mobile Team Leader",
-    "company": "Securitas",
+    "example": "Multi-Skilled Operative",
+    "company": "Holcim",
     "auto": true
    },
    {
@@ -232,10 +296,24 @@
     "auto": true
    },
    {
+    "phrase": "operation supervisor",
+    "jobs": 2,
+    "example": "Operations Supervisor",
+    "company": "Space NK",
+    "auto": true
+   },
+   {
     "phrase": "asst cargo supervisor",
     "jobs": 2,
     "example": "Asst. Cargo Supervisor - Floating Production Storage & Offloading Facility",
     "company": "vGroup International",
+    "auto": true
+   },
+   {
+    "phrase": "maintenance assistant",
+    "jobs": 1,
+    "example": "Maintenance Assistant (Painter & Decorator)",
+    "company": "Bamford Collection",
     "auto": true
    },
    {
@@ -288,81 +366,25 @@
     "auto": true
    },
    {
-    "phrase": "chef assistant",
-    "jobs": 1,
-    "example": "Chef Assistant",
+    "phrase": "assistant manager",
+    "jobs": 27,
+    "example": "Assistant Manager",
     "company": "Aramark",
-    "auto": true
+    "auto": false
    },
    {
-    "phrase": "cafe team leader",
-    "jobs": 1,
-    "example": "Cafe Team Leader",
-    "company": "Aramark",
-    "auto": true
+    "phrase": "register your interest",
+    "jobs": 26,
+    "example": "Register Your Interest",
+    "company": "Reiss",
+    "auto": false
    },
    {
-    "phrase": "front of house service assistant",
-    "jobs": 1,
-    "example": "Front of House Service Assistant",
-    "company": "Aramark",
-    "auto": true
-   },
-   {
-    "phrase": "franchise assistant",
-    "jobs": 1,
-    "example": "Franchise Assistant",
-    "company": "Aramark",
-    "auto": true
-   },
-   {
-    "phrase": "coffee shop supervisor",
-    "jobs": 1,
-    "example": "Coffee Shop Supervisor",
-    "company": "Aramark",
-    "auto": true
-   },
-   {
-    "phrase": "event team leader",
-    "jobs": 1,
-    "example": "Events Team Leader",
-    "company": "Aramark",
-    "auto": true
-   },
-   {
-    "phrase": "ecs team leader",
-    "jobs": 1,
-    "example": "ECS Team Leader",
-    "company": "Cera Care",
-    "auto": true
-   },
-   {
-    "phrase": "early year education advisor",
-    "jobs": 1,
-    "example": "Early Years Education Advisor",
-    "company": "Fennies Day Nurseries",
-    "auto": true
-   },
-   {
-    "phrase": "front of house team leader",
-    "jobs": 1,
-    "example": "Front of House Team Leader",
-    "company": "Greene King",
-    "auto": true
-   },
-   {
-    "phrase": "foh team leader",
-    "jobs": 1,
-    "example": "FOH Team Leader",
-    "company": "Greene King",
-    "auto": true
-   },
-   {
-    "phrase": "part time team leader",
-    "jobs": 1,
-    "example": "Part-Time Team Leader - Please read job description",
-    "company": "Greene King",
-    "auto": true
+    "phrase": "care coordinator",
+    "jobs": 23,
+    "example": "Care Coordinator",
+    "company": "Home Instead",
+    "auto": false
    },
    {
     "phrase": "chief officer",
@@ -373,36 +395,15 @@
    },
    {
     "phrase": "able seaman",
-    "jobs": 21,
+    "jobs": 20,
     "example": "Able Seaman for LNG Carrier (Hiring Office: India)",
     "company": "vGroup International",
-    "auto": false
-   },
-   {
-    "phrase": "care coordinator",
-    "jobs": 20,
-    "example": "Care Coordinator",
-    "company": "Home Instead",
     "auto": false
    },
    {
     "phrase": "chief engineer",
     "jobs": 19,
     "example": "Chief Engineer for HSC RoRoPassenger Ferry",
-    "company": "vGroup International",
-    "auto": false
-   },
-   {
-    "phrase": "assistant manager",
-    "jobs": 18,
-    "example": "Assistant Manager",
-    "company": "Aramark",
-    "auto": false
-   },
-   {
-    "phrase": "3rd engineer",
-    "jobs": 15,
-    "example": "3rd Engineer for Crude Oil Tanker with V.MS experience (Hiring Offices: Georgia / Europe / Manila / India)",
     "company": "vGroup International",
     "auto": false
    },
@@ -414,6 +415,34 @@
     "auto": false
    },
    {
+    "phrase": "3rd engineer",
+    "jobs": 14,
+    "example": "3rd Engineer for Crude Oil Tanker with V.MS experience (Hiring Offices: Georgia / Europe / Manila / India)",
+    "company": "vGroup International",
+    "auto": false
+   },
+   {
+    "phrase": "general manager",
+    "jobs": 13,
+    "example": "General Manager - The Wild Rabbit & Daylesford Cottages",
+    "company": "Bamford Collection",
+    "auto": false
+   },
+   {
+    "phrase": "electro technical officer",
+    "jobs": 13,
+    "example": "Electro Technical Officer for Self Unloader (Hiring Office: India)",
+    "company": "vGroup International",
+    "auto": false
+   },
+   {
+    "phrase": "sale manager",
+    "jobs": 12,
+    "example": "Sales Manager | Vigo Street Central London",
+    "company": "Reiss",
+    "auto": false
+   },
+   {
     "phrase": "bosun",
     "jobs": 12,
     "example": "Bosun for Bulk Carrier \u2013 end February (Hiring Office: India)",
@@ -421,30 +450,16 @@
     "auto": false
    },
    {
-    "phrase": "electro technical officer",
-    "jobs": 12,
-    "example": "Electro Technical Officer for Self Unloader (Hiring Office: India)",
-    "company": "vGroup International",
-    "auto": false
-   },
-   {
-    "phrase": "general manager",
+    "phrase": "2nd engineer",
     "jobs": 11,
-    "example": "General Manager | Birmingham",
-    "company": "Blank Street",
+    "example": "2nd Engineer for Self-Unloader \u2013 end March (Hiring Office: India)",
+    "company": "vGroup International",
     "auto": false
    },
    {
     "phrase": "oiler",
-    "jobs": 11,
+    "jobs": 9,
     "example": "Oiler for LPG Carrier - beg February (Hiring Office: India)",
-    "company": "vGroup International",
-    "auto": false
-   },
-   {
-    "phrase": "2nd engineer",
-    "jobs": 11,
-    "example": "2nd Engineer for Self-Unloader \u2013 end March (Hiring Office: India)",
     "company": "vGroup International",
     "auto": false
    },
@@ -458,8 +473,22 @@
    {
     "phrase": "3rd officer",
     "jobs": 9,
-    "example": "3rd Officer for Transshipment Unit (Hiring Offices: Ukraine / Europe / Georgia / Manila)",
+    "example": "3rd Officer for Transshipment Unit \u2014 End of Dec (Hiring Offices: Ukraine / Europe / Georgia / Manila)",
     "company": "vGroup International",
+    "auto": false
+   },
+   {
+    "phrase": "care manager",
+    "jobs": 8,
+    "example": "Care Manager",
+    "company": "Home Instead",
+    "auto": false
+   },
+   {
+    "phrase": "deputy manager",
+    "jobs": 8,
+    "example": "Deputy Manager",
+    "company": "CareTech Holdings",
     "auto": false
    },
    {
@@ -505,17 +534,24 @@
     "auto": false
    },
    {
-    "phrase": "care manager",
-    "jobs": 5,
-    "example": "Care Manager",
-    "company": "Home Instead",
-    "auto": false
-   },
-   {
     "phrase": "marketing associate",
     "jobs": 5,
     "example": "Marketing Associate",
     "company": "Home Instead",
+    "auto": false
+   },
+   {
+    "phrase": "kitchen domestic",
+    "jobs": 5,
+    "example": "Kitchen Domestic",
+    "company": "Colten Care",
+    "auto": false
+   },
+   {
+    "phrase": "field service engineer",
+    "jobs": 5,
+    "example": "Field Service Engineer (West Sussex)",
+    "company": "InPost",
     "auto": false
    },
    {
@@ -526,10 +562,38 @@
     "auto": false
    },
    {
+    "phrase": "nursery manager",
+    "jobs": 5,
+    "example": "Nursery Manager",
+    "company": "St Georges Nursery",
+    "auto": false
+   },
+   {
     "phrase": "4th engineer",
     "jobs": 5,
-    "example": "4th Engineer for Ro-Ro (Hiring Office: Ukraine)",
+    "example": "4th Engineer for Ro-Ro  \u2014 End of Dec (Hiring Office: Ukraine)",
     "company": "vGroup International",
+    "auto": false
+   },
+   {
+    "phrase": "travelling hca",
+    "jobs": 4,
+    "example": "Travelling HCAs - Multiple Locations",
+    "company": "Advantage Angels",
+    "auto": false
+   },
+   {
+    "phrase": "english teacher",
+    "jobs": 4,
+    "example": "English Teacher",
+    "company": "CareTech Holdings",
+    "auto": false
+   },
+   {
+    "phrase": "head of dei",
+    "jobs": 4,
+    "example": "Head of DEI - UK",
+    "company": "GoodOaks Homecare",
     "auto": false
    },
    {
@@ -547,129 +611,69 @@
     "auto": false
    },
    {
+    "phrase": "teacher",
+    "jobs": 3,
+    "example": "Teacher",
+    "company": "CareTech Holdings",
+    "auto": false
+   },
+   {
+    "phrase": "senior administrator",
+    "jobs": 3,
+    "example": "Senior Administrator",
+    "company": "Colten Care",
+    "auto": false
+   },
+   {
+    "phrase": "nursery deputy manager",
+    "jobs": 3,
+    "example": "Nursery Deputy Manager",
+    "company": "Fennies Day Nurseries",
+    "auto": false
+   },
+   {
+    "phrase": "loneliness companion",
+    "jobs": 3,
+    "example": "Loneliness Companion \u2013 Personal Care",
+    "company": "Guardian Angel Carers",
+    "auto": false
+   },
+   {
     "phrase": "mobile patrol officer",
     "jobs": 3,
     "example": "Mobile Patrol Officer",
     "company": "Securitas",
     "auto": false
-   },
-   {
-    "phrase": "pumpman",
-    "jobs": 3,
-    "example": "Pumpman for Product Tanker \u2013 mid February (Hiring Office: India)",
-    "company": "vGroup International",
-    "auto": false
-   },
-   {
-    "phrase": "cargo operator",
-    "jobs": 3,
-    "example": "Cargo Operator (Offshore) - Floating Production Storage & Offloading Facility",
-    "company": "vGroup International",
-    "auto": false
-   },
-   {
-    "phrase": "plumber",
-    "jobs": 3,
-    "example": "Plumber for Orient Express Sailing Yachts",
-    "company": "vGroup International",
-    "auto": false
-   },
-   {
-    "phrase": "messman",
-    "jobs": 3,
-    "example": "Messman for Containership \u2014 End of Dec '26 (Hiring Office: Ukraine)",
-    "company": "vGroup International",
-    "auto": false
-   },
-   {
-    "phrase": "customer experience manager",
-    "jobs": 3,
-    "example": "Customer Experience Manager",
-    "company": "J Sainsbury",
-    "auto": false
-   },
-   {
-    "phrase": "training manager",
-    "jobs": 2,
-    "example": "Training Manager",
-    "company": "Aramark",
-    "auto": false
-   },
-   {
-    "phrase": "service support officer",
-    "jobs": 2,
-    "example": "Service Support Officer",
-    "company": "Cera Care",
-    "auto": false
-   },
-   {
-    "phrase": "regional operation manager",
-    "jobs": 2,
-    "example": "Regional Operations Manager",
-    "company": "Cera Care",
-    "auto": false
-   },
-   {
-    "phrase": "deputy manager",
-    "jobs": 2,
-    "example": "Deputy Manager",
-    "company": "Cera Care",
-    "auto": false
-   },
-   {
-    "phrase": "rota coordinator",
-    "jobs": 2,
-    "example": "Rota Coordinator",
-    "company": "Cera Care",
-    "auto": false
-   },
-   {
-    "phrase": "female care assisstant",
-    "jobs": 2,
-    "example": "Female Care Assisstant",
-    "company": "Cera Care",
-    "auto": false
-   },
-   {
-    "phrase": "product developer",
-    "jobs": 2,
-    "example": "Product Developer - Outdoor Hardgoods & Camping Equipment",
-    "company": "Mountain Warehouse",
-    "auto": false
-   },
-   {
-    "phrase": "security operation centre officer",
-    "jobs": 2,
-    "example": "Security Operations Centre Officer",
-    "company": "Securitas",
-    "auto": false
    }
   ],
   "signals": {
-   "ns": 150,
-   "pt": 1055,
-   "hr": 42,
-   "tmp": 26
+   "ns": 298,
+   "hr": 357,
+   "pt": 1154,
+   "tmp": 38
   },
   "build": "ss6460bf0ecc"
  },
  "eligibility": {
-  "eligible": 2604,
-  "shortage_list": 234,
-  "unlikely": 3340,
-  "removed_by_owner": 7,
-  "unlabelled": 7531
+  "eligible": 2927,
+  "shortage_list": 271,
+  "unlikely": 4262,
+  "removed_by_owner": 8,
+  "unlabelled": 8625
  },
  "sources": {
-  "Ashby": 1913,
-  "BambooHR": 612,
-  "Greenhouse": 3795,
-  "Lever": 556,
-  "Oracle": 565,
-  "Personio": 135,
-  "Pinpoint": 2225,
-  "Recruitee": 224,
-  "SmartRecruiters": 3691
+  "Ashby": 1912,
+  "BambooHR": 614,
+  "Breezy": 236,
+  "Greenhouse": 3803,
+  "Lever": 550,
+  "Oracle": 567,
+  "Personio": 134,
+  "Pinpoint": 2230,
+  "Recruitee": 222,
+  "SmartRecruiters": 3698,
+  "Teamtailor": 2005,
+  "Workday": 122
  },
  "suggestions_unmatched": [],
  "suggestions_closest": {},
@@ -687,7 +691,7 @@
   "Deliveroo": {
    "sponsor": "Roofoods Ltd t/a Deliveroo",
    "boards": 2,
-   "jobs": 128
+   "jobs": 127
   },
   "Funding Circle": {
    "sponsor": "FUNDING CIRCLE LTD",
@@ -702,12 +706,12 @@
   "J Sainsbury Plc": {
    "sponsor": "J Sainsbury Plc",
    "boards": 1,
-   "jobs": 83
+   "jobs": 82
   },
   "JPMorgan Chase Bank": {
    "sponsor": "JPMorgan Chase Bank, National Association",
    "boards": 1,
-   "jobs": 482
+   "jobs": 485
   },
   "Kpler": {
    "sponsor": "Kpler Limited",
@@ -737,7 +741,7 @@
   "Teya Services": {
    "sponsor": "Teya Europe Ltd",
    "boards": 2,
-   "jobs": 50
+   "jobs": 49
   },
   "Trainline": {
    "sponsor": "Trainline.com Ltd",
