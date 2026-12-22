@@ -524,6 +524,7 @@ FRONTLINE = {
     "server", "cashier", "cleaner", "host", "guide", "agent", "steward", "keyholder",
     "advisor", "adviser", "supervisor", "member", "helper",
     "barista", "baker", "picker", "packer", "driver",
+    "leader",   # "Team Leader" at a pub or care chain, not at a tech firm
 }
 
 

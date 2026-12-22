@@ -147,3 +147,13 @@ def test_reported_roles_top_the_queue():
     jobs = [{"t": "Analyst", "sp": "X", "c": "X"}]
     _, review = el.quality_pass(jobs, reports=[("Beauty Expert - Stroud", "J Sainsbury"), ("Beauty Expert", "J Sainsbury")])
     assert review[0]["phrase"] == "beauty expert" and review[0]["reported"] == 2
+
+
+def test_team_leader_follows_the_employer():
+    pub = [{"t": "Bar Staff", "sp": "Pub Ltd", "c": "Pub", "el": "u"} for _ in range(10)]
+    pub.append({"t": "Team Leader", "sp": "Pub Ltd", "c": "Pub"})
+    tech = [{"t": "Software Engineer", "sp": "Tech Ltd", "c": "Tech", "el": "e"} for _ in range(10)]
+    tech.append({"t": "Design Team Leader", "sp": "Tech Ltd", "c": "Tech"})
+    el.quality_pass(pub + tech)
+    assert pub[-1].get("el") == "u"
+    assert tech[-1].get("el") is None
