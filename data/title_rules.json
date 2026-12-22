@@ -1,7 +1,6 @@
 {
  "hide": [
   "interim social media writer",
-  "product owner",
   "back of house nandoca",
   "front of house nandoca",
   "seasonal sale associate",
@@ -15,12 +14,7 @@
   "purchasing assistant",
   "assistant store leader",
   "retail operator",
-  "general capability",
-  "data and strategy analyst",
-  "strategy analyst",
-  "data analyst",
-  "ai associate",
-  "ai operation associate"
+  "general capability"
  ],
  "show": [
   "head of procurement"
