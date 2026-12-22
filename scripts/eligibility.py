@@ -259,6 +259,13 @@ EXTRA = {
         "teaching assistant", "learning support assistant", "nursery nurse",
         "nursery practitioner", "early years practitioner", "early years educator",
         "nursery assistant", "home manager", "registered manager",
+        "nursery educator", "nursery lunchtime practitioner", "early years teacher assistant",
+        "live in carer", "live in care assistant", "care professional",
+        # general labour and production
+        "general operative", "production operative", "factory operative", "logistics operative",
+        "yard operative", "base operative", "factory support operative", "labourer",
+        "production labourer", "waiting staff", "bar and waiting staff", "cargo bike rider",
+        "support representative",
         # contact centre and admin
         "customer service advisor", "customer service adviser", "customer service representative",
         "customer service agent", "customer service executive", "customer service associate",
@@ -309,7 +316,11 @@ NOISE = {
     "days", "weekend", "weekends", "evening", "evenings", "part", "time", "full",
     "temporary", "temp", "seasonal", "fixed", "term", "contract", "permanent", "ftc",
     "maternity", "cover", "uk", "london", "remote", "hybrid",
+    "x", "waking", "relief", "hour", "hours", "experience", "agency",
 }
+# Words that, after a matched role, mean a more senior or different job
+# ("Care Assistant Manager"), so a role named first does not count.
+ROLE_WORDS = GENERIC | {"head", "deputy", "nurse", "teacher", "trainer", "assessor"}
 ANYWHERE_U = re.compile(
     r"\b(apprentice(ship)?s?|intern(ship)?s?|work experience|industrial placement|"
     r"placement student|summer placement|summer analyst|summer associate|off-cycle|volunteer)\b", re.I)
@@ -326,6 +337,7 @@ def _sing(w: str) -> str:
 
 def tokens(text: str) -> list:
     text = text.lower().replace("’", "'").replace("&", " and ").replace("healthcare", "health care")
+    text = re.sub(r"\blive[- ]in\b", "livein", text)    # so "in" isn't read as a connector
     text = re.sub(r"\bhr\b", "human resources", text)
     text = re.sub(r"\bq\.?a\b", "quality assurance", text)
     return [_sing(w) for w in re.findall(r"[a-z0-9]+", text.replace("'", ""))]
@@ -464,6 +476,16 @@ def classify(title: str, index: dict):
                 break
         if found:
             break
+    if not found:
+        # Role named first, detail after: "Care Assistant Evenings and Weekends".
+        # Only for below-skill phrases of two or more words, and only when the
+        # rest of the title doesn't name another role ("Care Assistant Manager").
+        for seg in _segments(title):
+            toks = _core(seg)
+            for j in range(len(toks) - 1, 1, -1):
+                key = tuple(toks[:j])
+                if index.get(key) == "u" and not set(toks[j:]) & ROLE_WORDS:
+                    return "u", " ".join(key)
     return found[0] if found else (None, None)
 
 

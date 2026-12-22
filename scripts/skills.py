@@ -157,7 +157,9 @@ def min_years(text: str) -> int | None:
 _LEVELS = [
     # Most senior first, so "Senior Associate" or "Associate Director" is not tagged Entry.
     ("Director", r"\b(director|vp|vice president|head of|chief|cto|cfo|ceo|coo)\b"),
-    ("Lead", r"\b(staff|principal|lead)\b"),
+    # "Staff" only as a grade ("Staff Engineer"), never "Bar & Waiting Staff".
+    ("Lead", r"\b(principal|lead)\b|\bstaff\+?\s+(?:[\w/+-]+\s+){0,3}?(?:engineer|scientist|developer|designer|"
+             r"researcher|analyst|architect|product|data|software|machine|ml|ux|security|technical|program|programme)"),
     ("Senior", r"\b(senior|snr|sr\.?)\b"),
     ("Entry", r"\b(intern(ship)?|graduate|grad|junior|jnr|entry[- ]level|apprentice|trainee|placement|associate)\b"),
 ]
