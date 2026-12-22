@@ -65,6 +65,7 @@ SUGGESTIONS_CSV_URL = os.environ.get("SUGGESTIONS_CSV_URL", "")
 GITHUB_REPOSITORY = os.environ.get("GITHUB_REPOSITORY", "")
 GITHUB_TOKEN = os.environ.get("GITHUB_TOKEN", "")
 RECHECK_NEGATIVE_DAYS = int(os.environ.get("RECHECK_NEGATIVE_DAYS", "90"))
+HOLD_DAYS = float(os.environ.get("HOLD_DAYS", "3"))  # keep a silent job system's last jobs for this long
 NOW = datetime.now(timezone.utc)
 
 # ---------------------------------------------------------------- HTTP
@@ -1142,8 +1143,46 @@ def match_sponsor(name: str, sponsors: dict) -> str | None:
     return hits[0] if hits else None
 
 
+def systems_down(boards, answered) -> set[str]:
+    """Job systems (ATS keys) that look unreachable this run: at least 2 boards tried and
+    fewer than 1 in 10 returned any jobs. One quiet employer is normal; all of them at once is not."""
+    tried, ok = {}, {}
+    for k, b in boards:
+        tried[b["ats"]] = tried.get(b["ats"], 0) + 1
+        ok[b["ats"]] = ok.get(b["ats"], 0) + ((k, b["ats"], b["token"]) in answered)
+    return {a for a, n in tried.items() if n >= 2 and ok[a] * 10 < n}
+
+
+def hold_jobs(prev, down, boards, answered, sponsors, index, reported):
+    """(jobs, held): last refresh's jobs for boards on a system that is down, and when each
+    such system last worked. Jobs are held for HOLD_DAYS at most, so old listings never linger."""
+    last_ok = prev.get("held") or {}
+    held = {a: last_ok.get(a) or prev.get("generated") or NOW.isoformat() for a in sorted(down)}
+    fresh = {a for a, since in held.items() if NOW - datetime.fromisoformat(since) <= timedelta(days=HOLD_DAYS)}
+    want = {(sponsors[k]["name"], ATS[b["ats"]][2]) for k, b in boards
+            if b["ats"] in fresh and (k, b["ats"], b["token"]) not in answered}
+    out = []
+    for old in prev.get("jobs", []):
+        if (old.get("sp"), old.get("src")) not in want:
+            continue
+        j = dict(old)
+        # Undo last run's owner decisions; run() applies the current ones again
+        if (j.get("el") == "x" and not apply_rules.is_reported(j, reported)) or (j.get("uw") and "skill" not in j["uw"]):
+            j.pop("el", None)
+        j.pop("uw", None)
+        el, why = eligibility.classify(j["t"], index)
+        if why == "kept by owner":
+            j.pop("el", None)
+            j["_kept"] = True
+        elif el:
+            j["el"] = el
+        out.append(j)
+    return out, held
+
+
 def run():
     t0 = time.time()
+    previous = load_json(OUT_PATH, {})  # last published jobs, in case a job system is unreachable
     sponsors, register_url = load_sponsors()
     cache: dict = load_json(CACHE_PATH, {})
     seeds: dict = load_json(SEED_PATH, {})  # {"Sponsor name as on register": [{"ats":..,"token":..}]}
@@ -1269,7 +1308,7 @@ def run():
     # Fetch jobs from every known board
     boards = [(k, b) for k, c in cache.items() for b in c.get("boards", [])]
     print(f"Boards to fetch: {len(boards):,}")
-    jobs, dead = [], set()
+    jobs, dead, answered = [], set(), set()
     pay_hidden = [0]
 
     def fetch(k, b):
@@ -1285,6 +1324,7 @@ def run():
             if not js:
                 dead.add((k, b["ats"], b["token"]))
                 continue
+            answered.add((k, b["ats"], b["token"]))
             s = sponsors[k]
             for j in js:
                 if not j.get("url") or not j.get("title") or not is_uk(j.get("loc", "")):
@@ -1326,7 +1366,20 @@ def run():
                 if el:
                     jobs[-1]["el"] = el  # label only, the occupation code is never published
 
-    # Boards that returned nothing twice in a row get rechecked later
+    # A whole job system returning nothing is a fault, not hundreds of closed boards: keep its
+    # last jobs for now and don't count it against the boards
+    reported = apply_rules.load_reported()
+    down = systems_down(boards, answered)
+    kept, held = hold_jobs(previous, down, boards, answered, sponsors, elig_index, reported)
+    have = {j["u"] for j in jobs}
+    kept = [j for j in kept if j["u"] not in have]
+    jobs += kept
+    for a in sorted(down):
+        n = sum(1 for j in kept if j["src"] == ATS[a][2])
+        print(f"::warning::{ATS[a][2]} ({a}) returned almost nothing. Kept {n:,} jobs from the last refresh; last worked {held[a]}")
+    dead = {d for d in dead if d[1] not in down}
+
+    # Boards that returned nothing three times in a row are dropped and rechecked later
     for k, ats, tok in dead:
         c = cache.get(k)
         if not c:
@@ -1338,7 +1391,7 @@ def run():
     dead_keys = {(ats, tok) for _, ats, tok in dead}
     for c in cache.values():
         for b in c.get("boards", []):
-            if (b["ats"], b["token"]) not in dead_keys:
+            if (b["ats"], b["token"]) not in dead_keys and b["ats"] not in down:
                 b.pop("empty", None)
 
     # Quality checks: employer profile rule and the review queue for the control centre
@@ -1347,7 +1400,6 @@ def run():
     # Owner decisions, after the quality pass so they don't skew its employer shares:
     # reported or individually hidden roles are removed ("x", never shown); warning signs set to
     # Always hide go under "Include roles unlikely to qualify" ("u") with the reason in "uw".
-    reported = apply_rules.load_reported()
     auto = apply_rules.load_auto_hide()
     signal_counts = {}
     for j in jobs:
@@ -1372,6 +1424,7 @@ def run():
         "count": len(jobs),
         "companies": len({j["sp"] for j in jobs}),
         "payrules": pay.RULES,
+        "held": held,  # job systems unreachable this run -> when they last worked
         "jobs": jobs,
     }
     OUT_PATH.write_text(json.dumps(payload, separators=(",", ":"), ensure_ascii=False))
@@ -1380,6 +1433,7 @@ def run():
     STATS_PATH.write_text(json.dumps({
         "generated": NOW.isoformat(), "sponsors": len(sponsors), "sponsors_checked": checked,
         "boards": len(boards), "jobs": len(jobs), "companies": payload["companies"],
+        "held": {a: {"last_worked": held[a], "jobs_kept": sum(1 for j in kept if j["src"] == ATS[a][2])} for a in held},
         "quality": {"hidden_by_pay": pay_hidden[0], "hidden_by_employer_profile": auto_hidden,
                     "review": review, "signals": signal_counts, "build": "ss6460bf0ecc"},
         "eligibility": {k: sum(1 for j in jobs if j.get("el") == v)
