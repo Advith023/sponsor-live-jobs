@@ -1,14 +1,14 @@
 {
- "generated": "2026-12-22T15:27:50.640110+00:00",
+ "generated": "2026-12-22T20:01:00.545102+00:00",
  "sponsors": 119927,
  "sponsors_checked": 119927,
- "boards": 2972,
- "jobs": 16093,
- "companies": 1769,
+ "boards": 2970,
+ "jobs": 16050,
+ "companies": 1771,
  "held": {},
  "quality": {
-  "hidden_by_pay": 63,
-  "hidden_by_employer_profile": 368,
+  "hidden_by_pay": 62,
+  "hidden_by_employer_profile": 367,
   "review": [
    {
     "phrase": "back of house nandoca",
@@ -171,7 +171,7 @@
    },
    {
     "phrase": "supervisor",
-    "jobs": 26,
+    "jobs": 25,
     "example": "Supervisor",
     "company": "Aramark",
     "auto": true
@@ -310,13 +310,6 @@
     "auto": true
    },
    {
-    "phrase": "maintenance assistant",
-    "jobs": 1,
-    "example": "Maintenance Assistant (Painter & Decorator)",
-    "company": "Bamford Collection",
-    "auto": true
-   },
-   {
     "phrase": "mess supervisor",
     "jobs": 1,
     "example": "Mess Supervisor",
@@ -366,8 +359,15 @@
     "auto": true
    },
    {
+    "phrase": "chef assistant",
+    "jobs": 1,
+    "example": "Chef Assistant",
+    "company": "Aramark",
+    "auto": true
+   },
+   {
     "phrase": "assistant manager",
-    "jobs": 27,
+    "jobs": 26,
     "example": "Assistant Manager",
     "company": "Aramark",
     "auto": false
@@ -408,6 +408,13 @@
     "auto": false
    },
    {
+    "phrase": "general manager",
+    "jobs": 14,
+    "example": "General Manager - The Wild Rabbit & Daylesford Cottages",
+    "company": "Bamford Collection",
+    "auto": false
+   },
+   {
     "phrase": "master",
     "jobs": 14,
     "example": "Master for LNG \u2013 beg March (Hiring Office: India)",
@@ -419,13 +426,6 @@
     "jobs": 14,
     "example": "3rd Engineer for Crude Oil Tanker with V.MS experience (Hiring Offices: Georgia / Europe / Manila / India)",
     "company": "vGroup International",
-    "auto": false
-   },
-   {
-    "phrase": "general manager",
-    "jobs": 13,
-    "example": "General Manager - The Wild Rabbit & Daylesford Cottages",
-    "company": "Bamford Collection",
     "auto": false
    },
    {
@@ -569,13 +569,6 @@
     "auto": false
    },
    {
-    "phrase": "4th engineer",
-    "jobs": 5,
-    "example": "4th Engineer for Ro-Ro  \u2014 End of Dec (Hiring Office: Ukraine)",
-    "company": "vGroup International",
-    "auto": false
-   },
-   {
     "phrase": "travelling hca",
     "jobs": 4,
     "example": "Travelling HCAs - Multiple Locations",
@@ -594,6 +587,13 @@
     "jobs": 4,
     "example": "Head of DEI - UK",
     "company": "GoodOaks Homecare",
+    "auto": false
+   },
+   {
+    "phrase": "4th engineer",
+    "jobs": 4,
+    "example": "4th Engineer for Ro-Ro  \u2014 End of Dec (Hiring Office: Ukraine)",
+    "company": "vGroup International",
     "auto": false
    },
    {
@@ -647,33 +647,33 @@
    }
   ],
   "signals": {
-   "ns": 298,
-   "hr": 357,
-   "pt": 1154,
-   "tmp": 38
+   "ns": 297,
+   "hr": 359,
+   "pt": 1155,
+   "tmp": 39
   },
   "build": "ss6460bf0ecc"
  },
  "eligibility": {
-  "eligible": 2927,
-  "shortage_list": 271,
-  "unlikely": 4262,
+  "eligible": 2922,
+  "shortage_list": 270,
+  "unlikely": 4238,
   "removed_by_owner": 8,
-  "unlabelled": 8625
+  "unlabelled": 8612
  },
  "sources": {
-  "Ashby": 1912,
-  "BambooHR": 614,
-  "Breezy": 236,
+  "Ashby": 1900,
+  "BambooHR": 616,
+  "Breezy": 234,
   "Greenhouse": 3803,
   "Lever": 550,
   "Oracle": 567,
   "Personio": 134,
-  "Pinpoint": 2230,
-  "Recruitee": 222,
-  "SmartRecruiters": 3698,
-  "Teamtailor": 2005,
-  "Workday": 122
+  "Pinpoint": 2226,
+  "Recruitee": 223,
+  "SmartRecruiters": 3669,
+  "Teamtailor": 2007,
+  "Workday": 121
  },
  "suggestions_unmatched": [],
  "suggestions_closest": {},
@@ -691,12 +691,12 @@
   "Deliveroo": {
    "sponsor": "Roofoods Ltd t/a Deliveroo",
    "boards": 2,
-   "jobs": 127
+   "jobs": 128
   },
   "Funding Circle": {
    "sponsor": "FUNDING CIRCLE LTD",
    "boards": 2,
-   "jobs": 17
+   "jobs": 18
   },
   "GoCardless": {
    "sponsor": "GoCardless Limited",
@@ -706,12 +706,12 @@
   "J Sainsbury Plc": {
    "sponsor": "J Sainsbury Plc",
    "boards": 1,
-   "jobs": 82
+   "jobs": 84
   },
   "JPMorgan Chase Bank": {
    "sponsor": "JPMorgan Chase Bank, National Association",
    "boards": 1,
-   "jobs": 485
+   "jobs": 483
   },
   "Kpler": {
    "sponsor": "Kpler Limited",
