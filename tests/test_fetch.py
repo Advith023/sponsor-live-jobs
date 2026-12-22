@@ -321,3 +321,97 @@ def test_trade_engineers_are_not_software():
     assert F.categorise("Lead Gas Engineer") == "Engineering (non-software)"
     assert F.categorise("Senior Software Engineer") == "Software Engineering"
     assert F.categorise("Data Engineer") == "Data & Analytics"
+
+
+def _refresh(monkeypatch, tmp_path, boards, previous, down=(), answers=()):
+    """Run the whole refresh offline. Boards on a `down` system return nothing, except tokens in `answers`."""
+    paths = {n: tmp_path / f"{n}.json" for n in ("CACHE_PATH", "SEED_PATH", "OUT_PATH", "STATS_PATH", "SKILLS_PATH")}
+    for n, p in paths.items():
+        monkeypatch.setattr(fj, n, p)
+    names = sorted({k for k, _, _ in boards})
+    cache = {k: {"checked": fj.NOW.isoformat(), "wd": 1, "boards": []} for k in names}
+    for k, ats, empty in boards:
+        cache[k]["boards"].append({"ats": ats, "token": f"{ats}-{k}", "ok": 1, **({"empty": empty} if empty else {})})
+    paths["CACHE_PATH"].write_text(json.dumps(cache))
+    paths["OUT_PATH"].write_text(json.dumps(previous))
+    monkeypatch.setattr(fj, "load_sponsors", lambda: (
+        {k: {"name": k.title() + " Ltd", "town": "London", "rating": "Worker (A rating)"} for k in names}, "register"))
+    monkeypatch.setattr(fj, "load_suggestions", lambda: [])
+    monkeypatch.setattr(fj, "load_reports", lambda: [])
+    monkeypatch.setattr(fj.eligibility, "refresh", lambda get: {})
+    monkeypatch.setattr(fj.eligibility, "load_rules", lambda *a: {})
+    monkeypatch.setattr(fj.apply_rules, "load_reported", lambda *a: [])
+    monkeypatch.setattr(fj.apply_rules, "load_auto_hide", lambda *a: set())
+    monkeypatch.setattr(fj.insights, "write", lambda jobs: None)
+
+    def jobs_for(ats):
+        def get(token):
+            if ats in down and token not in answers:
+                return []
+            return [fj._job("Data Analyst", "London, United Kingdom", f"https://x/{token}/new", None)]
+        return get
+    monkeypatch.setattr(fj, "ATS", {a: (v[0], jobs_for(a), v[2]) for a, v in fj.ATS.items()})
+    fj.run()
+    return (json.loads(paths["OUT_PATH"].read_text()), json.loads(paths["CACHE_PATH"].read_text()),
+            json.loads(paths["STATS_PATH"].read_text()))
+
+
+def _old(sponsor, src, **kw):
+    return {"t": "Data Analyst", "c": sponsor.title(), "sp": sponsor.title() + " Ltd", "src": src, "l": "London",
+            "u": f"https://x/{sponsor}/old", "p": None, "r": False, **kw}
+
+
+def _ago(days):
+    return (fj.NOW - fj.timedelta(days=days)).isoformat()
+
+
+TT = [(f"firm{i}", "teamtailor", 2) for i in range(12)]
+
+
+def test_silent_job_system_keeps_jobs_and_boards(monkeypatch, tmp_path):
+    prev = {"generated": _ago(0.5), "jobs": [_old(k, "Teamtailor") for k, _, _ in TT] + [_old("solo", "Lever")]}
+    out, cache, stats = _refresh(monkeypatch, tmp_path, TT + [("solo", "lever", 0)], prev, down={"teamtailor"})
+    assert sum(j["src"] == "Teamtailor" for j in out["jobs"]) == 12
+    assert [j["u"] for j in out["jobs"] if j["src"] == "Lever"] == ["https://x/lever-solo/new"]  # working system: new jobs only
+    assert all(cache[k]["boards"][0]["empty"] == 2 for k, _, _ in TT)  # no third strike, nothing dropped
+    assert out["held"] == {"teamtailor": prev["generated"]}
+    assert stats["held"]["teamtailor"]["jobs_kept"] == 12
+
+
+def test_one_reply_does_not_hide_an_outage(monkeypatch, tmp_path):
+    prev = {"generated": _ago(0.5), "jobs": [_old(k, "Teamtailor") for k, _, _ in TT]}
+    out, _, _ = _refresh(monkeypatch, tmp_path, TT, prev, down={"teamtailor"}, answers={"teamtailor-firm0"})
+    urls = {j["u"] for j in out["jobs"]}
+    assert len(urls) == 12 and "https://x/teamtailor-firm0/new" in urls and "https://x/firm0/old" not in urls
+
+
+def test_held_jobs_expire_but_boards_stay(monkeypatch, tmp_path):
+    since = _ago(fj.HOLD_DAYS + 1)
+    prev = {"generated": _ago(0.5), "held": {"teamtailor": since}, "jobs": [_old(k, "Teamtailor") for k, _, _ in TT]}
+    out, cache, _ = _refresh(monkeypatch, tmp_path, TT, prev, down={"teamtailor"})
+    assert out["jobs"] == [] and out["held"] == {"teamtailor": since}
+    assert all(cache[k]["boards"] for k, _, _ in TT)
+
+
+def test_recovery_clears_strikes(monkeypatch, tmp_path):
+    prev = {"generated": _ago(0.5), "held": {"teamtailor": _ago(1)}, "jobs": [_old(k, "Teamtailor") for k, _, _ in TT]}
+    out, cache, _ = _refresh(monkeypatch, tmp_path, TT, prev)
+    assert out["held"] == {} and all(j["u"].endswith("/new") for j in out["jobs"]) and len(out["jobs"]) == 12
+    assert all("empty" not in cache[k]["boards"][0] for k, _, _ in TT)
+
+
+def test_single_closed_board_is_still_dropped(monkeypatch, tmp_path):
+    prev = {"generated": _ago(0.5), "jobs": [_old("firm0", "Teamtailor")]}
+    out, cache, _ = _refresh(monkeypatch, tmp_path, TT, prev, down={"teamtailor"},
+                             answers={f"teamtailor-firm{i}" for i in range(1, 12)})
+    assert cache["firm0"]["boards"] == [] and "https://x/firm0/old" not in {j["u"] for j in out["jobs"]}
+
+
+def test_held_jobs_follow_current_hide_rules():
+    k, b = "firm0", {"ats": "teamtailor", "token": "t"}
+    sponsors = {k: {"name": "Firm0 Ltd"}}
+    prev = {"generated": _ago(0.5), "jobs": [
+        _old(k, "Teamtailor", el="x"), {**_old(k, "Teamtailor", el="x"), "u": "https://x/2"},
+        {**_old(k, "Teamtailor", el="u", uw=["pt"]), "u": "https://x/3"}]}
+    jobs, _ = fj.hold_jobs(prev, {"teamtailor"}, [(k, b)], set(), sponsors, {}, [{"u": "https://x/2"}])
+    assert [j.get("el") for j in jobs] == [None, "x", None] and not any("uw" in j for j in jobs)
