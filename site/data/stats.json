@@ -1,14 +1,14 @@
 {
- "generated": "2026-12-23T14:55:32.619999+00:00",
+ "generated": "2026-12-23T19:42:24.921670+00:00",
  "sponsors": 119947,
  "sponsors_checked": 119947,
  "boards": 2967,
- "jobs": 15278,
- "companies": 1357,
+ "jobs": 15275,
+ "companies": 1355,
  "held": {},
  "quality": {
   "hidden_by_pay": 60,
-  "hidden_by_employer_profile": 407,
+  "hidden_by_employer_profile": 404,
   "review": [
    {
     "phrase": "back of house nandoca",
@@ -173,26 +173,26 @@
     "phrase": "supervisor",
     "jobs": 25,
     "example": "Supervisor",
-    "company": "Belstaff International",
+    "company": "Aramark",
     "auto": true
    },
    {
     "phrase": "field care supervisor",
-    "jobs": 25,
+    "jobs": 23,
     "example": "Field Care Supervisor",
     "company": "Home Instead",
     "auto": true
    },
    {
     "phrase": "customer host supervisor",
-    "jobs": 14,
+    "jobs": 13,
     "example": "Customer Host Supervisor (18 HRS)",
     "company": "White stuff",
     "auto": true
    },
    {
     "phrase": "maintenance operative",
-    "jobs": 7,
+    "jobs": 6,
     "example": "Maintenance Operative",
     "company": "CareTech Holdings",
     "auto": true
@@ -212,13 +212,6 @@
     "auto": true
    },
    {
-    "phrase": "senior residential childcare worker",
-    "jobs": 4,
-    "example": "Senior Residential Childcare Worker",
-    "company": "CareTech Holdings",
-    "auto": true
-   },
-   {
     "phrase": "mobile team leader",
     "jobs": 4,
     "example": "Mobile Team Leader (South East)",
@@ -230,6 +223,13 @@
     "jobs": 3,
     "example": "Front of House Assistant",
     "company": "Aramark",
+    "auto": true
+   },
+   {
+    "phrase": "senior residential childcare worker",
+    "jobs": 3,
+    "example": "Senior Residential Childcare Worker",
+    "company": "CareTech Holdings",
     "auto": true
    },
    {
@@ -254,17 +254,17 @@
     "auto": true
    },
    {
-    "phrase": "f and b assistant",
-    "jobs": 2,
-    "example": "F&B Assistant, The Bell",
-    "company": "Bamford Collection",
-    "auto": true
-   },
-   {
     "phrase": "hotel team leader",
     "jobs": 2,
     "example": "Hotel Team Leader",
     "company": "Aramark",
+    "auto": true
+   },
+   {
+    "phrase": "f and b assistant",
+    "jobs": 2,
+    "example": "F&B Assistant, The Bell",
+    "company": "Bamford Collection",
     "auto": true
    },
    {
@@ -324,13 +324,6 @@
     "auto": true
    },
    {
-    "phrase": "maintenance assistant",
-    "jobs": 1,
-    "example": "Maintenance Assistant (Painter & Decorator)",
-    "company": "Bamford Collection",
-    "auto": true
-   },
-   {
     "phrase": "mess supervisor",
     "jobs": 1,
     "example": "Mess Supervisor",
@@ -359,6 +352,13 @@
     "auto": true
    },
    {
+    "phrase": "park team leader",
+    "jobs": 1,
+    "example": "Park Team Leader",
+    "company": "Aramark",
+    "auto": true
+   },
+   {
     "phrase": "register your interest",
     "jobs": 26,
     "example": "Register Your Interest",
@@ -367,14 +367,14 @@
    },
    {
     "phrase": "assistant manager",
-    "jobs": 25,
+    "jobs": 24,
     "example": "Assistant Manager",
     "company": "Aramark",
     "auto": false
    },
    {
     "phrase": "care coordinator",
-    "jobs": 23,
+    "jobs": 22,
     "example": "Care Coordinator",
     "company": "Home Instead",
     "auto": false
@@ -402,7 +402,7 @@
    },
    {
     "phrase": "3rd engineer",
-    "jobs": 14,
+    "jobs": 15,
     "example": "3rd Engineer for Crude Oil Tanker with V.MS experience (Hiring Offices: Georgia / Europe / Manila / India)",
     "company": "vGroup International",
     "auto": false
@@ -471,24 +471,17 @@
     "auto": false
    },
    {
-    "phrase": "care manager",
-    "jobs": 8,
-    "example": "Care Manager",
-    "company": "Home Instead",
-    "auto": false
-   },
-   {
     "phrase": "3rd officer",
-    "jobs": 8,
+    "jobs": 9,
     "example": "3rd Officer for Transshipment Unit \u2014 End of Dec (Hiring Offices: Ukraine / Europe / Georgia / Manila)",
     "company": "vGroup International",
     "auto": false
    },
    {
-    "phrase": "deputy manager",
-    "jobs": 7,
-    "example": "Deputy Manager",
-    "company": "CareTech Holdings",
+    "phrase": "care manager",
+    "jobs": 8,
+    "example": "Care Manager",
+    "company": "Home Instead",
     "auto": false
    },
    {
@@ -503,6 +496,13 @@
     "jobs": 7,
     "example": "Wiper for Crude Oil Tanker \u2013 end February (Hiring Office: India)",
     "company": "vGroup International",
+    "auto": false
+   },
+   {
+    "phrase": "deputy manager",
+    "jobs": 6,
+    "example": "Deputy Manager",
+    "company": "CareTech Holdings",
     "auto": false
    },
    {
@@ -583,6 +583,13 @@
     "auto": false
    },
    {
+    "phrase": "team manager",
+    "jobs": 4,
+    "example": "Team Manager - Argos",
+    "company": "J Sainsbury",
+    "auto": false
+   },
+   {
     "phrase": "4th engineer",
     "jobs": 4,
     "example": "4th Engineer for Ro-Ro  \u2014 End of Dec (Hiring Office: Ukraine)",
@@ -601,13 +608,6 @@
     "jobs": 4,
     "example": "Plumber for Marella Cruises",
     "company": "vGroup International",
-    "auto": false
-   },
-   {
-    "phrase": "team manager",
-    "jobs": 4,
-    "example": "Team Manager - Argos",
-    "company": "J Sainsbury",
     "auto": false
    },
    {
@@ -640,32 +640,32 @@
    }
   ],
   "signals": {
-   "ns": 294,
-   "hr": 347,
-   "pt": 1126,
+   "ns": 298,
+   "pt": 1122,
+   "hr": 346,
    "tmp": 36
   },
   "build": "ss6460bf0ecc"
  },
  "eligibility": {
-  "eligible": 2887,
-  "shortage_list": 269,
-  "unlikely": 4194,
+  "eligible": 2884,
+  "shortage_list": 271,
+  "unlikely": 4187,
   "removed_by_owner": 8,
-  "unlabelled": 7920
+  "unlabelled": 7925
  },
  "sources": {
-  "Ashby": 1902,
-  "BambooHR": 613,
-  "Breezy": 237,
-  "Greenhouse": 3804,
-  "Lever": 546,
-  "Oracle": 564,
+  "Ashby": 1899,
+  "BambooHR": 614,
+  "Breezy": 236,
+  "Greenhouse": 3797,
+  "Lever": 549,
+  "Oracle": 563,
   "Personio": 93,
-  "Pinpoint": 1485,
-  "Recruitee": 225,
-  "SmartRecruiters": 3661,
-  "Teamtailor": 2025,
+  "Pinpoint": 1490,
+  "Recruitee": 226,
+  "SmartRecruiters": 3648,
+  "Teamtailor": 2037,
   "Workday": 123
  },
  "suggestions_unmatched": [],
@@ -699,12 +699,12 @@
   "J Sainsbury Plc": {
    "sponsor": "J Sainsbury Plc",
    "boards": 1,
-   "jobs": 85
+   "jobs": 83
   },
   "JPMorgan Chase Bank": {
    "sponsor": "JPMorgan Chase Bank, National Association",
    "boards": 1,
-   "jobs": 479
+   "jobs": 480
   },
   "Kpler": {
    "sponsor": "Kpler Limited",
@@ -714,7 +714,7 @@
   "Monzo Bank": {
    "sponsor": "Monzo Bank Ltd",
    "boards": 1,
-   "jobs": 54
+   "jobs": 53
   },
   "Octopus Energy": {
    "sponsor": "Octopus Energy Limited",
