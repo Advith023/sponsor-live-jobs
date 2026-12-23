@@ -415,3 +415,56 @@ def test_held_jobs_follow_current_hide_rules():
         {**_old(k, "Teamtailor", el="u", uw=["pt"]), "u": "https://x/3"}]}
     jobs, _ = fj.hold_jobs(prev, {"teamtailor"}, [(k, b)], set(), sponsors, {}, [{"u": "https://x/2"}])
     assert [j.get("el") for j in jobs] == [None, "x", None] and not any("uw" in j for j in jobs)
+
+
+def _pinpoint(*posts):
+    return {"data": [{"title": t, "url": f"https://x/{i}", "description": d, "location": {"city": "London"}}
+                     for i, (t, d) in enumerate(posts)]}
+
+
+@pytest.mark.parametrize("marker", [
+    "<p>This is a demo environment for testing purposes only. This is not a real job.</p>",
+    '<iframe src="https://www.youtube.com/embed/pFxm6fszrpw"></iframe>'])
+def test_pinpoint_demo_board_is_skipped_whole(monkeypatch, marker):
+    monkeypatch.setattr(fj, "safe_get", lambda *a, **k: _pinpoint(("Head of DEI - UK", marker), ("DevOps Engineer", "Run our cloud")))
+    assert fj.pinpoint_jobs("demo") == [] and fj.pinpoint_probe("demo") is False
+
+
+def test_real_pinpoint_board_and_real_head_of_dei_are_kept(monkeypatch):
+    monkeypatch.setattr(fj, "safe_get", lambda *a, **k: _pinpoint(("Head of DEI", "Lead our inclusion work"), ("Architect", "Design")))
+    assert [j["title"] for j in fj.pinpoint_jobs("real")] == ["Head of DEI", "Architect"]
+    assert fj.pinpoint_probe("real") is None
+
+
+@pytest.mark.parametrize("text, kept", [("Lorem ipsum dolor sit amet", 0), ("Look after our accounts", 1)])
+def test_personio_placeholder_board_is_skipped(monkeypatch, text, kept):
+    xml = ("<workzag-jobs><position><id>1</id><name>Analyst</name><office>London</office><jobDescriptions><jobDescription>"
+           f"<name>Role</name><value>{text}</value></jobDescription></jobDescriptions></position></workzag-jobs>")
+    monkeypatch.setattr(fj, "safe_text", lambda *a, **k: xml)
+    assert len(fj.personio_jobs("t")) == kept
+    assert fj.personio_probe("t") is (None if kept else False)
+
+
+def test_only_obvious_test_adverts_match():
+    for t in ("Test Job 06", "Test 2", "Test", "Vicki Test vac 2", "Test vacancy for integration 57", "Ami Test Job", "TEST SHQ"):
+        assert fj.is_test_title(t), t
+    for t in ("Test Engineer", "Flight Test Engineer", "Penetration Tester", "Software Developer in Test", "Test Lead",
+              "Head of Testing", "Test Manager", "Test Technician", "Experienced Electrician - with test an inspect"):
+        assert not fj.is_test_title(t), t
+
+
+def test_demo_boards_do_not_trigger_the_outage_safeguard():
+    boards = [(f"k{i}", {"ats": "pinpoint", "token": f"t{i}"}) for i in range(633)]
+    answered = {(k, "pinpoint", b["token"]) for k, b in boards[:138]}  # 23 Dec data: boards left once demos are skipped
+    assert fj.systems_down(boards, answered) == set()
+
+
+def test_outage_cannot_bring_demo_or_test_adverts_back():
+    names = [f"firm{i}" for i in range(100)] + ["real"]
+    sponsors = {k: {"name": k.title() + " Ltd"} for k in names}
+    jobs = [{**_old(k, "Pinpoint"), "t": "Head of DEI - UK"} for k in names[:100]]
+    jobs += [{**_old("firm0", "Pinpoint"), "t": "DevOps Engineer"},
+             {**_old("real", "Pinpoint"), "t": "Head of DEI"}, {**_old("real", "Pinpoint"), "t": "Test Job"}]
+    boards = [(k, {"ats": "pinpoint", "token": k}) for k in names]
+    held, _ = fj.hold_jobs({"generated": _ago(0.5), "jobs": jobs}, {"pinpoint"}, boards, set(), sponsors, {}, [])
+    assert [(j["sp"], j["t"]) for j in held] == [("Real Ltd", "Head of DEI")]

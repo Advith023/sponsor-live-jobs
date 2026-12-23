@@ -360,6 +360,44 @@ def _job(title, loc, url, posted=None, remote=False, type=None, dept=None, salar
                 type=type, dept=dept, salary=salary, desc=skills.strip_html(desc)[:MAX_DESC] if desc else "")
 
 
+# ---------------------------------------------------------------- Demo and test adverts
+# Job systems give sales demos and trial accounts a public page full of sample jobs, often
+# under a real company's name. Nobody can be hired through them, so they never go on the site.
+PINPOINT_DEMO = re.compile(r"demo environment for testing|this is not a real job|pFxm6fszrpw", re.I)
+PLACEHOLDER = re.compile(r"lorem\s+ipsum", re.I)
+# Only titles that name a test advert. "Test Engineer", "Flight Test Engineer",
+# "Penetration Tester" and "Software Developer in Test" must never match.
+TEST_TITLE = re.compile(
+    r"\btest (?:job|vacancy|vac)\s?\w*\b|\b(?:job|vacancy) test\b|^test(?:ing)?(?: \w{1,3})?$|"
+    r"^(?:phil|sr -|smartrecruiters) test(?:ing)?$|^dpd demo$", re.I)
+# The same title at this many employers on one system is that system's sample job.
+SAMPLE_TITLE_MIN = {"Pinpoint": 100, "Personio": 10}
+
+
+def is_test_title(title: str) -> bool:
+    return bool(TEST_TITLE.search((title or "").strip()))
+
+
+def pinpoint_is_demo(d) -> bool:
+    """True if any advert on the board carries Pinpoint's demo wording or demo video.
+    Reads the raw reply, because _job() strips the HTML the video sits in."""
+    return bool(PINPOINT_DEMO.search(json.dumps(d))) if isinstance(d, dict) else False
+
+
+def personio_is_demo(root) -> bool:
+    """True if any advert on the board is placeholder text, which means a trial account."""
+    return root is not None and bool(PLACEHOLDER.search(" ".join(root.itertext())))
+
+
+def sample_boards(jobs) -> set[tuple]:
+    """(sponsor, system) pairs in published jobs that carry a system's sample job."""
+    where = {}
+    for j in jobs:
+        if j.get("src") in SAMPLE_TITLE_MIN:
+            where.setdefault((j["src"], j.get("t")), set()).add(j.get("sp"))
+    return {(sp, src) for (src, _), sps in where.items() if len(sps) >= SAMPLE_TITLE_MIN[src] for sp in sps}
+
+
 def gh_probe(t):
     d = safe_get(f"https://boards-api.greenhouse.io/v1/boards/{t}")
     return (d.get("name") or None) if isinstance(d, dict) and "name" in d else False
@@ -497,12 +535,14 @@ def _personio_xml(t):
 
 def personio_probe(t):
     host, root = _personio_xml(t)
-    return None if root is not None and root.find("position") is not None else False
+    return None if root is not None and root.find("position") is not None and not personio_is_demo(root) else False
 
 
 def personio_jobs(t):
     host, root = _personio_xml(t)
     out = []
+    if personio_is_demo(root):
+        return out
     for p in (root.findall("position") if root is not None else []):
         g = lambda k: (p.findtext(k) or "").strip()  # noqa: E731
         offices = [g("office")] + [o.text or "" for o in p.findall("additionalOffices/office")]
@@ -571,12 +611,14 @@ def teamtailor_jobs(t):
 
 def pinpoint_probe(t):
     d = safe_get(f"https://{t}.pinpointhq.com/postings.json")
-    return None if isinstance(d, dict) and d.get("data") else False
+    return None if isinstance(d, dict) and d.get("data") and not pinpoint_is_demo(d) else False
 
 
 def pinpoint_jobs(t):
     d = safe_get(f"https://{t}.pinpointhq.com/postings.json") or {}
     out = []
+    if pinpoint_is_demo(d):
+        return out
     for j in d.get("data", []):
         l = j.get("location") or {}
         loc = ", ".join(x for x in [l.get("city"), l.get("province"), l.get("country")] if x) or l.get("name", "")
@@ -1162,8 +1204,11 @@ def hold_jobs(prev, down, boards, answered, sponsors, index, reported):
     want = {(sponsors[k]["name"], ATS[b["ats"]][2]) for k, b in boards
             if b["ats"] in fresh and (k, b["ats"], b["token"]) not in answered}
     out = []
+    samples = sample_boards(prev.get("jobs", []))  # never bring demo boards back
     for old in prev.get("jobs", []):
         if (old.get("sp"), old.get("src")) not in want:
+            continue
+        if (old.get("sp"), old.get("src")) in samples or is_test_title(old.get("t")):
             continue
         j = dict(old)
         # Undo last run's owner decisions; run() applies the current ones again
@@ -1328,6 +1373,8 @@ def run():
             s = sponsors[k]
             for j in js:
                 if not j.get("url") or not j.get("title") or not is_uk(j.get("loc", "")):
+                    continue
+                if is_test_title(j["title"]):
                     continue
                 kw = skills.extract(j["title"] + "\n" + (j.get("desc") or ""))
                 jobs.append({
