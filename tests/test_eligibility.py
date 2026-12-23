@@ -157,3 +157,19 @@ def test_team_leader_follows_the_employer():
     el.quality_pass(pub + tech)
     assert pub[-1].get("el") == "u"
     assert tech[-1].get("el") is None
+
+
+def test_sales_associate_follows_the_employer():
+    def job(t, c):
+        return {"t": t, "c": c, "sp": c}
+    chain = [job("Sales Associate", "Shop Chain") for _ in range(5)] + [job("Sales Associate - Temporary", "Shop Chain")]
+    firm = [job("Institutional Sales Associate, Crypto", "Finance Firm"), job("Sales Associate", "Finance Firm")]
+    el.quality_pass(chain + firm)
+    assert all(j.get("el") == "u" for j in chain)
+    assert not any(j.get("el") for j in firm)
+
+
+def test_site_card_and_careangel_titles_are_below_skill_level():
+    index = el.build_index(el.load())
+    assert el.classify("Labourer CSCS", index)[0] == "u"
+    assert el.classify("Live In CareAngel - Haywards Heath", index)[0] == "u"
