@@ -1,14 +1,14 @@
 {
- "generated": "2026-12-22T20:01:00.545102+00:00",
- "sponsors": 119927,
- "sponsors_checked": 119927,
+ "generated": "2026-12-23T12:22:51.771899+00:00",
+ "sponsors": 119947,
+ "sponsors_checked": 119947,
  "boards": 2970,
  "jobs": 16050,
- "companies": 1771,
+ "companies": 1767,
  "held": {},
  "quality": {
-  "hidden_by_pay": 62,
-  "hidden_by_employer_profile": 367,
+  "hidden_by_pay": 61,
+  "hidden_by_employer_profile": 373,
   "review": [
    {
     "phrase": "back of house nandoca",
@@ -164,7 +164,7 @@
    },
    {
     "phrase": "kitchen team leader",
-    "jobs": 52,
+    "jobs": 53,
     "example": "Kitchen Team Leader",
     "company": "Greene King",
     "auto": true
@@ -205,6 +205,13 @@
     "auto": true
    },
    {
+    "phrase": "residential childcare worker",
+    "jobs": 5,
+    "example": "Residential Childcare Worker",
+    "company": "CareTech Holdings",
+    "auto": true
+   },
+   {
     "phrase": "senior residential childcare worker",
     "jobs": 4,
     "example": "Senior Residential Childcare Worker",
@@ -212,10 +219,10 @@
     "auto": true
    },
    {
-    "phrase": "residential childcare worker",
+    "phrase": "mobile team leader",
     "jobs": 4,
-    "example": "Residential Childcare Worker",
-    "company": "CareTech Holdings",
+    "example": "Mobile Team Leader (South East)",
+    "company": "Securitas",
     "auto": true
    },
    {
@@ -230,13 +237,6 @@
     "jobs": 3,
     "example": "UK Team Leader",
     "company": "Mountain Warehouse",
-    "auto": true
-   },
-   {
-    "phrase": "mobile team leader",
-    "jobs": 3,
-    "example": "Mobile Team Leader",
-    "company": "Securitas",
     "auto": true
    },
    {
@@ -258,6 +258,13 @@
     "jobs": 2,
     "example": "Domestic Assistant",
     "company": "Advantage Angels",
+    "auto": true
+   },
+   {
+    "phrase": "hotel team leader",
+    "jobs": 2,
+    "example": "Hotel Team Leader",
+    "company": "Aramark",
     "auto": true
    },
    {
@@ -331,13 +338,6 @@
     "auto": true
    },
    {
-    "phrase": "hotel team leader",
-    "jobs": 1,
-    "example": "Hotel Team Leader",
-    "company": "Aramark",
-    "auto": true
-   },
-   {
     "phrase": "park supervisor",
     "jobs": 1,
     "example": "Park Supervisor",
@@ -366,17 +366,17 @@
     "auto": true
    },
    {
-    "phrase": "assistant manager",
-    "jobs": 26,
-    "example": "Assistant Manager",
-    "company": "Aramark",
-    "auto": false
-   },
-   {
     "phrase": "register your interest",
     "jobs": 26,
     "example": "Register Your Interest",
     "company": "Reiss",
+    "auto": false
+   },
+   {
+    "phrase": "assistant manager",
+    "jobs": 25,
+    "example": "Assistant Manager",
+    "company": "Aramark",
     "auto": false
    },
    {
@@ -388,36 +388,22 @@
    },
    {
     "phrase": "chief officer",
-    "jobs": 23,
+    "jobs": 21,
     "example": "Chief Officer for LNG Carrier \u2013 beg March (Hiring Office: India)",
     "company": "vGroup International",
     "auto": false
    },
    {
     "phrase": "able seaman",
-    "jobs": 20,
+    "jobs": 21,
     "example": "Able Seaman for LNG Carrier (Hiring Office: India)",
     "company": "vGroup International",
     "auto": false
    },
    {
     "phrase": "chief engineer",
-    "jobs": 19,
+    "jobs": 18,
     "example": "Chief Engineer for HSC RoRoPassenger Ferry",
-    "company": "vGroup International",
-    "auto": false
-   },
-   {
-    "phrase": "general manager",
-    "jobs": 14,
-    "example": "General Manager - The Wild Rabbit & Daylesford Cottages",
-    "company": "Bamford Collection",
-    "auto": false
-   },
-   {
-    "phrase": "master",
-    "jobs": 14,
-    "example": "Master for LNG \u2013 beg March (Hiring Office: India)",
     "company": "vGroup International",
     "auto": false
    },
@@ -429,9 +415,16 @@
     "auto": false
    },
    {
-    "phrase": "electro technical officer",
+    "phrase": "general manager",
     "jobs": 13,
-    "example": "Electro Technical Officer for Self Unloader (Hiring Office: India)",
+    "example": "General Manager - The Wild Rabbit & Daylesford Cottages",
+    "company": "Bamford Collection",
+    "auto": false
+   },
+   {
+    "phrase": "master",
+    "jobs": 13,
+    "example": "Master for LNG \u2013 beg March (Hiring Office: India)",
     "company": "vGroup International",
     "auto": false
    },
@@ -450,8 +443,15 @@
     "auto": false
    },
    {
+    "phrase": "electro technical officer",
+    "jobs": 12,
+    "example": "Electro Technical Officer for Self Unloader (Hiring Office: India)",
+    "company": "vGroup International",
+    "auto": false
+   },
+   {
     "phrase": "2nd engineer",
-    "jobs": 11,
+    "jobs": 12,
     "example": "2nd Engineer for Self-Unloader \u2013 end March (Hiring Office: India)",
     "company": "vGroup International",
     "auto": false
@@ -464,16 +464,16 @@
     "auto": false
    },
    {
-    "phrase": "ordinary seaman",
+    "phrase": "fitter",
     "jobs": 9,
-    "example": "Ordinary Seaman for Chemical Tanker \u2013 beg March (Hiring Office: India)",
+    "example": "Fitter for LNG Carrier \u2013 beg May (Hiring Office: India)",
     "company": "vGroup International",
     "auto": false
    },
    {
-    "phrase": "3rd officer",
+    "phrase": "ordinary seaman",
     "jobs": 9,
-    "example": "3rd Officer for Transshipment Unit \u2014 End of Dec (Hiring Offices: Ukraine / Europe / Georgia / Manila)",
+    "example": "Ordinary Seaman for Chemical Tanker \u2013 beg March (Hiring Office: India)",
     "company": "vGroup International",
     "auto": false
    },
@@ -492,10 +492,17 @@
     "auto": false
    },
    {
-    "phrase": "fitter",
+    "phrase": "3rd officer",
     "jobs": 8,
-    "example": "Fitter for LNG Carrier \u2013 beg May (Hiring Office: India)",
+    "example": "3rd Officer for Transshipment Unit \u2014 End of Dec (Hiring Offices: Ukraine / Europe / Georgia / Manila)",
     "company": "vGroup International",
+    "auto": false
+   },
+   {
+    "phrase": "scheduling administrator",
+    "jobs": 7,
+    "example": "Scheduling Administrator",
+    "company": "Securitas",
     "auto": false
    },
    {
@@ -604,17 +611,24 @@
     "auto": false
    },
    {
+    "phrase": "plumber",
+    "jobs": 4,
+    "example": "Plumber for Marella Cruises",
+    "company": "vGroup International",
+    "auto": false
+   },
+   {
+    "phrase": "team manager",
+    "jobs": 4,
+    "example": "Team Manager - Argos",
+    "company": "J Sainsbury",
+    "auto": false
+   },
+   {
     "phrase": "area manager",
     "jobs": 3,
     "example": "Area Manager",
     "company": "Aramark",
-    "auto": false
-   },
-   {
-    "phrase": "teacher",
-    "jobs": 3,
-    "example": "Teacher",
-    "company": "CareTech Holdings",
     "auto": false
    },
    {
@@ -630,50 +644,36 @@
     "example": "Nursery Deputy Manager",
     "company": "Fennies Day Nurseries",
     "auto": false
-   },
-   {
-    "phrase": "loneliness companion",
-    "jobs": 3,
-    "example": "Loneliness Companion \u2013 Personal Care",
-    "company": "Guardian Angel Carers",
-    "auto": false
-   },
-   {
-    "phrase": "mobile patrol officer",
-    "jobs": 3,
-    "example": "Mobile Patrol Officer",
-    "company": "Securitas",
-    "auto": false
    }
   ],
   "signals": {
-   "ns": 297,
-   "hr": 359,
-   "pt": 1155,
-   "tmp": 39
+   "ns": 295,
+   "hr": 352,
+   "pt": 1152,
+   "tmp": 38
   },
   "build": "ss6460bf0ecc"
  },
  "eligibility": {
-  "eligible": 2922,
-  "shortage_list": 270,
-  "unlikely": 4238,
+  "eligible": 2925,
+  "shortage_list": 269,
+  "unlikely": 4243,
   "removed_by_owner": 8,
-  "unlabelled": 8612
+  "unlabelled": 8605
  },
  "sources": {
-  "Ashby": 1900,
+  "Ashby": 1903,
   "BambooHR": 616,
   "Breezy": 234,
-  "Greenhouse": 3803,
-  "Lever": 550,
-  "Oracle": 567,
+  "Greenhouse": 3798,
+  "Lever": 543,
+  "Oracle": 571,
   "Personio": 134,
-  "Pinpoint": 2226,
+  "Pinpoint": 2215,
   "Recruitee": 223,
-  "SmartRecruiters": 3669,
-  "Teamtailor": 2007,
-  "Workday": 121
+  "SmartRecruiters": 3675,
+  "Teamtailor": 2016,
+  "Workday": 122
  },
  "suggestions_unmatched": [],
  "suggestions_closest": {},
@@ -691,7 +691,7 @@
   "Deliveroo": {
    "sponsor": "Roofoods Ltd t/a Deliveroo",
    "boards": 2,
-   "jobs": 128
+   "jobs": 132
   },
   "Funding Circle": {
    "sponsor": "FUNDING CIRCLE LTD",
@@ -706,17 +706,17 @@
   "J Sainsbury Plc": {
    "sponsor": "J Sainsbury Plc",
    "boards": 1,
-   "jobs": 84
+   "jobs": 87
   },
   "JPMorgan Chase Bank": {
    "sponsor": "JPMorgan Chase Bank, National Association",
    "boards": 1,
-   "jobs": 483
+   "jobs": 484
   },
   "Kpler": {
    "sponsor": "Kpler Limited",
    "boards": 1,
-   "jobs": 25
+   "jobs": 24
   },
   "Monzo Bank": {
    "sponsor": "Monzo Bank Ltd",
