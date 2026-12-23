@@ -4,7 +4,6 @@
   "back of house nandoca",
   "front of house nandoca",
   "seasonal sale associate",
-  "sale associate",
   "restaurant marketing associate",
   "trainee recruitment consultant",
   "bar and waiting staff",
@@ -12,24 +11,7 @@
   "duty manager live",
   "purchasing assistant",
   "assistant store leader",
-  "retail operator",
-  "general capability",
-  "team leader",
-  "product owner",
-  "data and strategy analyst",
-  "strategy analyst",
-  "ai operation associate",
-  "duty manager livein",
-  "team leader single livein option",
-  "ai associate",
-  "data analyst",
-  "team manager",
-  "area manager",
-  "nursery deputy manager",
-  "english teacher",
-  "nursery manager",
-  "hotel staff",
-  "assistant general manager"
+  "retail operator"
  ],
  "show": [
   "head of procurement"

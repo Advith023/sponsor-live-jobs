@@ -260,7 +260,7 @@ EXTRA = {
         "nursery practitioner", "early years practitioner", "early years educator",
         "nursery assistant", "home manager", "registered manager",
         "nursery educator", "nursery lunchtime practitioner", "early years teacher assistant",
-        "live in carer", "live in care assistant", "care professional",
+        "live in carer", "live in care assistant", "live in careangel", "care professional",
         # general labour and production
         "general operative", "production operative", "factory operative", "logistics operative",
         "yard operative", "base operative", "factory support operative", "labourer",
@@ -317,6 +317,7 @@ NOISE = {
     "temporary", "temp", "seasonal", "fixed", "term", "contract", "permanent", "ftc",
     "maternity", "cover", "uk", "london", "remote", "hybrid",
     "x", "waking", "relief", "hour", "hours", "experience", "agency",
+    "csc",   # the CSCS site card, as in "Labourer CSCS" (tokens drops the last s)
 }
 # Words that, after a matched role, mean a more senior or different job
 # ("Care Assistant Manager"), so a role named first does not count.
@@ -526,6 +527,10 @@ FRONTLINE = {
     "barista", "baker", "picker", "packer", "driver",
     "leader",   # "Team Leader" at a pub or care chain, not at a tech firm
 }
+# The same idea for whole phrases, where the last word alone is too broad:
+# "Sales Associate" is a shop role at a fashion chain, but not at a bank.
+FRONTLINE_PHRASES = {("sale", "associate")}
+STORE_CHAIN_MIN = 5   # this many such adverts at one employer means a shop chain
 
 
 def quality_pass(jobs: list, min_labelled: int = 10, share: float = 0.6, reports=()):
@@ -533,7 +538,8 @@ def quality_pass(jobs: list, min_labelled: int = 10, share: float = 0.6, reports
 
     1. Employer profile: if most of an employer's recognised roles are
        unlikely to qualify, an unrecognised title there that ends in a
-       front-line word is hidden too.
+       front-line word is hidden too. "Sales Associate" follows the employer
+       the same way, and is also hidden where one employer has five or more.
     2. Review queue: the most common titles still unlabelled at employers with
        many front-line roles, for a quick hide or keep in the control centre.
     """
@@ -545,6 +551,15 @@ def quality_pass(jobs: list, min_labelled: int = 10, share: float = 0.6, reports
     queue = Counter()
     example = {}
     for emp, js in by_emp.items():
+        # A shop chain advertises the same shop role again and again. Label those first,
+        # so they also count towards the employer's profile below.
+        shop = [(j, core) for j in js if not j.get("el") and not j.get("_kept")
+                for core in [_core((_segments(j["t"]) or [""])[0])] if tuple(core[-2:]) in FRONTLINE_PHRASES]
+        if len(shop) >= STORE_CHAIN_MIN:
+            for j, core in shop:
+                j["el"] = "u"
+                auto[" ".join(core)] += 1
+                example.setdefault(" ".join(core), (j["t"], j["c"]))
         # internships say nothing about the employer, so leave them out
         lab = [j for j in js if j.get("el") in ("e", "s", "u") and not ANYWHERE_U.search(j["t"])]
         if len(lab) < min_labelled:
@@ -554,7 +569,7 @@ def quality_pass(jobs: list, min_labelled: int = 10, share: float = 0.6, reports
             if j.get("el") or j.get("_kept"):
                 continue
             core = _core(_segments(j["t"])[0]) if _segments(j["t"]) else []
-            if u_share >= share and core and core[-1] in FRONTLINE:
+            if u_share >= share and core and (core[-1] in FRONTLINE or tuple(core[-2:]) in FRONTLINE_PHRASES):
                 j["el"] = "u"
                 auto[" ".join(core)] += 1
                 example.setdefault(" ".join(core), (j["t"], j["c"]))
