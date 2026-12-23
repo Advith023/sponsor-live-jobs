@@ -1,14 +1,14 @@
 {
- "generated": "2026-12-23T12:22:51.771899+00:00",
+ "generated": "2026-12-23T14:55:32.619999+00:00",
  "sponsors": 119947,
  "sponsors_checked": 119947,
- "boards": 2970,
- "jobs": 16050,
- "companies": 1767,
+ "boards": 2967,
+ "jobs": 15278,
+ "companies": 1357,
  "held": {},
  "quality": {
-  "hidden_by_pay": 61,
-  "hidden_by_employer_profile": 373,
+  "hidden_by_pay": 60,
+  "hidden_by_employer_profile": 407,
   "review": [
    {
     "phrase": "back of house nandoca",
@@ -45,8 +45,8 @@
    {
     "phrase": "sale associate",
     "jobs": 2,
-    "example": "Sales Associate (Part-time)",
-    "company": "Metrocentre",
+    "example": "Sales Associate",
+    "company": "Belstaff International",
     "auto": false,
     "reported": 2
    },
@@ -173,7 +173,7 @@
     "phrase": "supervisor",
     "jobs": 25,
     "example": "Supervisor",
-    "company": "Aramark",
+    "company": "Belstaff International",
     "auto": true
    },
    {
@@ -247,13 +247,6 @@
     "auto": true
    },
    {
-    "phrase": "assistant maintenance supervisor",
-    "jobs": 3,
-    "example": "Assistant Maintenance Supervisor (Offshore) - Floating Production Storage & Offloading Facility",
-    "company": "vGroup International",
-    "auto": true
-   },
-   {
     "phrase": "domestic assistant",
     "jobs": 2,
     "example": "Domestic Assistant",
@@ -261,17 +254,17 @@
     "auto": true
    },
    {
-    "phrase": "hotel team leader",
-    "jobs": 2,
-    "example": "Hotel Team Leader",
-    "company": "Aramark",
-    "auto": true
-   },
-   {
     "phrase": "f and b assistant",
     "jobs": 2,
     "example": "F&B Assistant, The Bell",
     "company": "Bamford Collection",
+    "auto": true
+   },
+   {
+    "phrase": "hotel team leader",
+    "jobs": 2,
+    "example": "Hotel Team Leader",
+    "company": "Aramark",
     "auto": true
    },
    {
@@ -296,6 +289,13 @@
     "auto": true
    },
    {
+    "phrase": "senior sale associate",
+    "jobs": 2,
+    "example": "Senior Sales Associate (FT & PT) | Bicester Village",
+    "company": "Reiss",
+    "auto": true
+   },
+   {
     "phrase": "security supervisor",
     "jobs": 2,
     "example": "Security Supervisor",
@@ -314,6 +314,20 @@
     "jobs": 2,
     "example": "Asst. Cargo Supervisor - Floating Production Storage & Offloading Facility",
     "company": "vGroup International",
+    "auto": true
+   },
+   {
+    "phrase": "assistant maintenance supervisor",
+    "jobs": 2,
+    "example": "Assistant Maintenance Supervisor (Offshore) - Floating Production Storage & Offloading Facility",
+    "company": "vGroup International",
+    "auto": true
+   },
+   {
+    "phrase": "maintenance assistant",
+    "jobs": 1,
+    "example": "Maintenance Assistant (Painter & Decorator)",
+    "company": "Bamford Collection",
     "auto": true
    },
    {
@@ -341,27 +355,6 @@
     "phrase": "park supervisor",
     "jobs": 1,
     "example": "Park Supervisor",
-    "company": "Aramark",
-    "auto": true
-   },
-   {
-    "phrase": "park team leader",
-    "jobs": 1,
-    "example": "Park Team Leader",
-    "company": "Aramark",
-    "auto": true
-   },
-   {
-    "phrase": "sandwich assistant",
-    "jobs": 1,
-    "example": "Sandwich Assistant",
-    "company": "Aramark",
-    "auto": true
-   },
-   {
-    "phrase": "chef assistant",
-    "jobs": 1,
-    "example": "Chef Assistant",
     "company": "Aramark",
     "auto": true
    },
@@ -485,17 +478,17 @@
     "auto": false
    },
    {
-    "phrase": "deputy manager",
-    "jobs": 8,
-    "example": "Deputy Manager",
-    "company": "CareTech Holdings",
-    "auto": false
-   },
-   {
     "phrase": "3rd officer",
     "jobs": 8,
     "example": "3rd Officer for Transshipment Unit \u2014 End of Dec (Hiring Offices: Ukraine / Europe / Georgia / Manila)",
     "company": "vGroup International",
+    "auto": false
+   },
+   {
+    "phrase": "deputy manager",
+    "jobs": 7,
+    "example": "Deputy Manager",
+    "company": "CareTech Holdings",
     "auto": false
    },
    {
@@ -590,13 +583,6 @@
     "auto": false
    },
    {
-    "phrase": "head of dei",
-    "jobs": 4,
-    "example": "Head of DEI - UK",
-    "company": "GoodOaks Homecare",
-    "auto": false
-   },
-   {
     "phrase": "4th engineer",
     "jobs": 4,
     "example": "4th Engineer for Ro-Ro  \u2014 End of Dec (Hiring Office: Ukraine)",
@@ -644,36 +630,43 @@
     "example": "Nursery Deputy Manager",
     "company": "Fennies Day Nurseries",
     "auto": false
+   },
+   {
+    "phrase": "loneliness companion",
+    "jobs": 3,
+    "example": "Loneliness Companion \u2013 Personal Care",
+    "company": "Guardian Angel Carers",
+    "auto": false
    }
   ],
   "signals": {
-   "ns": 295,
-   "hr": 352,
-   "pt": 1152,
-   "tmp": 38
+   "ns": 294,
+   "hr": 347,
+   "pt": 1126,
+   "tmp": 36
   },
   "build": "ss6460bf0ecc"
  },
  "eligibility": {
-  "eligible": 2925,
+  "eligible": 2887,
   "shortage_list": 269,
-  "unlikely": 4243,
+  "unlikely": 4194,
   "removed_by_owner": 8,
-  "unlabelled": 8605
+  "unlabelled": 7920
  },
  "sources": {
-  "Ashby": 1903,
-  "BambooHR": 616,
-  "Breezy": 234,
-  "Greenhouse": 3798,
-  "Lever": 543,
-  "Oracle": 571,
-  "Personio": 134,
-  "Pinpoint": 2215,
-  "Recruitee": 223,
-  "SmartRecruiters": 3675,
-  "Teamtailor": 2016,
-  "Workday": 122
+  "Ashby": 1902,
+  "BambooHR": 613,
+  "Breezy": 237,
+  "Greenhouse": 3804,
+  "Lever": 546,
+  "Oracle": 564,
+  "Personio": 93,
+  "Pinpoint": 1485,
+  "Recruitee": 225,
+  "SmartRecruiters": 3661,
+  "Teamtailor": 2025,
+  "Workday": 123
  },
  "suggestions_unmatched": [],
  "suggestions_closest": {},
@@ -691,12 +684,12 @@
   "Deliveroo": {
    "sponsor": "Roofoods Ltd t/a Deliveroo",
    "boards": 2,
-   "jobs": 132
+   "jobs": 131
   },
   "Funding Circle": {
    "sponsor": "FUNDING CIRCLE LTD",
-   "boards": 2,
-   "jobs": 18
+   "boards": 1,
+   "jobs": 17
   },
   "GoCardless": {
    "sponsor": "GoCardless Limited",
@@ -706,12 +699,12 @@
   "J Sainsbury Plc": {
    "sponsor": "J Sainsbury Plc",
    "boards": 1,
-   "jobs": 87
+   "jobs": 85
   },
   "JPMorgan Chase Bank": {
    "sponsor": "JPMorgan Chase Bank, National Association",
    "boards": 1,
-   "jobs": 484
+   "jobs": 479
   },
   "Kpler": {
    "sponsor": "Kpler Limited",
@@ -740,8 +733,8 @@
   },
   "Teya Services": {
    "sponsor": "Teya Europe Ltd",
-   "boards": 2,
-   "jobs": 49
+   "boards": 1,
+   "jobs": 48
   },
   "Trainline": {
    "sponsor": "Trainline.com Ltd",
