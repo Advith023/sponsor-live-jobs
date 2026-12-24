@@ -1,14 +1,14 @@
 {
- "generated": "2026-12-24T12:31:43.417332+00:00",
+ "generated": "2026-12-24T19:39:38.657013+00:00",
  "sponsors": 119966,
  "sponsors_checked": 119966,
- "boards": 2967,
- "jobs": 14763,
+ "boards": 2430,
+ "jobs": 14766,
  "companies": 1353,
  "held": {},
  "quality": {
   "hidden_by_pay": 58,
-  "hidden_by_employer_profile": 403,
+  "hidden_by_employer_profile": 399,
   "review": [
    {
     "phrase": "back of house nandoca",
@@ -170,17 +170,17 @@
     "auto": true
    },
    {
-    "phrase": "supervisor",
-    "jobs": 25,
-    "example": "Supervisor",
-    "company": "Aramark",
-    "auto": true
-   },
-   {
     "phrase": "field care supervisor",
     "jobs": 23,
     "example": "Field Care Supervisor",
     "company": "Home Instead",
+    "auto": true
+   },
+   {
+    "phrase": "supervisor",
+    "jobs": 22,
+    "example": "Supervisor",
+    "company": "Aramark",
     "auto": true
    },
    {
@@ -247,17 +247,17 @@
     "auto": true
    },
    {
-    "phrase": "hotel team leader",
-    "jobs": 2,
-    "example": "Hotel Team Leader",
-    "company": "Aramark",
-    "auto": true
-   },
-   {
     "phrase": "f and b assistant",
     "jobs": 2,
     "example": "F&B Assistant, The Bell",
     "company": "Bamford Collection",
+    "auto": true
+   },
+   {
+    "phrase": "hotel team leader",
+    "jobs": 2,
+    "example": "Hotel Team Leader",
+    "company": "Aramark",
     "auto": true
    },
    {
@@ -272,13 +272,6 @@
     "jobs": 2,
     "example": "Sessional Residential Childcare Worker",
     "company": "CareTech Holdings",
-    "auto": true
-   },
-   {
-    "phrase": "duel field care supervisor",
-    "jobs": 2,
-    "example": "Duel Field Care Supervisor / Care Coordinator",
-    "company": "Cera Care",
     "auto": true
    },
    {
@@ -321,6 +314,13 @@
     "jobs": 2,
     "example": "Assistant Maintenance Supervisor (Offshore) - Floating Production Storage & Offloading Facility",
     "company": "vGroup International",
+    "auto": true
+   },
+   {
+    "phrase": "maintenance assistant",
+    "jobs": 1,
+    "example": "Maintenance Assistant (Painter & Decorator)",
+    "company": "Bamford Collection",
     "auto": true
    },
    {
@@ -640,31 +640,31 @@
    }
   ],
   "signals": {
-   "ns": 296,
-   "hr": 346,
-   "pt": 1126,
+   "ns": 297,
+   "hr": 348,
+   "pt": 1121,
    "tmp": 36
   },
   "build": "ss6460bf0ecc"
  },
  "eligibility": {
-  "eligible": 2677,
-  "shortage_list": 268,
-  "unlikely": 4181,
+  "eligible": 2681,
+  "shortage_list": 269,
+  "unlikely": 4176,
   "removed_by_owner": 8,
-  "unlabelled": 7629
+  "unlabelled": 7632
  },
  "sources": {
   "Ashby": 1902,
-  "BambooHR": 620,
-  "Breezy": 236,
-  "Greenhouse": 3792,
-  "Lever": 546,
+  "BambooHR": 619,
+  "Breezy": 235,
+  "Greenhouse": 3796,
+  "Lever": 548,
   "Oracle": 85,
   "Personio": 94,
-  "Pinpoint": 1463,
+  "Pinpoint": 1464,
   "Recruitee": 226,
-  "SmartRecruiters": 3641,
+  "SmartRecruiters": 3639,
   "Teamtailor": 2035,
   "Workday": 123
  },
@@ -684,7 +684,7 @@
   "Deliveroo": {
    "sponsor": "Roofoods Ltd t/a Deliveroo",
    "boards": 2,
-   "jobs": 131
+   "jobs": 132
   },
   "Funding Circle": {
    "sponsor": "FUNDING CIRCLE LTD",
