@@ -1,14 +1,14 @@
 {
- "generated": "2026-12-23T19:42:24.921670+00:00",
- "sponsors": 119947,
- "sponsors_checked": 119947,
+ "generated": "2026-12-24T12:31:43.417332+00:00",
+ "sponsors": 119966,
+ "sponsors_checked": 119966,
  "boards": 2967,
- "jobs": 15275,
- "companies": 1355,
+ "jobs": 14763,
+ "companies": 1353,
  "held": {},
  "quality": {
-  "hidden_by_pay": 60,
-  "hidden_by_employer_profile": 404,
+  "hidden_by_pay": 58,
+  "hidden_by_employer_profile": 403,
   "review": [
    {
     "phrase": "back of house nandoca",
@@ -191,13 +191,6 @@
     "auto": true
    },
    {
-    "phrase": "maintenance operative",
-    "jobs": 6,
-    "example": "Maintenance Operative",
-    "company": "CareTech Holdings",
-    "auto": true
-   },
-   {
     "phrase": "nursery room leader",
     "jobs": 6,
     "example": "Nursery Room Leader",
@@ -208,6 +201,13 @@
     "phrase": "residential childcare worker",
     "jobs": 5,
     "example": "Residential Childcare Worker",
+    "company": "CareTech Holdings",
+    "auto": true
+   },
+   {
+    "phrase": "maintenance operative",
+    "jobs": 5,
+    "example": "Maintenance Operative",
     "company": "CareTech Holdings",
     "auto": true
    },
@@ -223,13 +223,6 @@
     "jobs": 3,
     "example": "Front of House Assistant",
     "company": "Aramark",
-    "auto": true
-   },
-   {
-    "phrase": "senior residential childcare worker",
-    "jobs": 3,
-    "example": "Senior Residential Childcare Worker",
-    "company": "CareTech Holdings",
     "auto": true
    },
    {
@@ -265,6 +258,13 @@
     "jobs": 2,
     "example": "F&B Assistant, The Bell",
     "company": "Bamford Collection",
+    "auto": true
+   },
+   {
+    "phrase": "senior residential childcare worker",
+    "jobs": 2,
+    "example": "Senior Residential Childcare Worker",
+    "company": "CareTech Holdings",
     "auto": true
    },
    {
@@ -367,7 +367,7 @@
    },
    {
     "phrase": "assistant manager",
-    "jobs": 24,
+    "jobs": 22,
     "example": "Assistant Manager",
     "company": "Aramark",
     "auto": false
@@ -380,13 +380,6 @@
     "auto": false
    },
    {
-    "phrase": "chief officer",
-    "jobs": 21,
-    "example": "Chief Officer for LNG Carrier \u2013 beg March (Hiring Office: India)",
-    "company": "vGroup International",
-    "auto": false
-   },
-   {
     "phrase": "able seaman",
     "jobs": 21,
     "example": "Able Seaman for LNG Carrier (Hiring Office: India)",
@@ -394,30 +387,23 @@
     "auto": false
    },
    {
-    "phrase": "chief engineer",
-    "jobs": 18,
-    "example": "Chief Engineer for HSC RoRoPassenger Ferry",
-    "company": "vGroup International",
-    "auto": false
-   },
-   {
     "phrase": "3rd engineer",
-    "jobs": 15,
+    "jobs": 16,
     "example": "3rd Engineer for Crude Oil Tanker with V.MS experience (Hiring Offices: Georgia / Europe / Manila / India)",
     "company": "vGroup International",
     "auto": false
    },
    {
     "phrase": "general manager",
-    "jobs": 13,
+    "jobs": 15,
     "example": "General Manager - The Wild Rabbit & Daylesford Cottages",
     "company": "Bamford Collection",
     "auto": false
    },
    {
-    "phrase": "master",
+    "phrase": "chief engineer",
     "jobs": 13,
-    "example": "Master for LNG \u2013 beg March (Hiring Office: India)",
+    "example": "Chief Engineer for HSC RoRoPassenger Ferry",
     "company": "vGroup International",
     "auto": false
    },
@@ -436,16 +422,16 @@
     "auto": false
    },
    {
-    "phrase": "electro technical officer",
+    "phrase": "2nd engineer",
     "jobs": 12,
-    "example": "Electro Technical Officer for Self Unloader (Hiring Office: India)",
+    "example": "2nd Engineer for Self-Unloader \u2013 end March (Hiring Office: India)",
     "company": "vGroup International",
     "auto": false
    },
    {
-    "phrase": "2nd engineer",
-    "jobs": 12,
-    "example": "2nd Engineer for Self-Unloader \u2013 end March (Hiring Office: India)",
+    "phrase": "chief officer",
+    "jobs": 10,
+    "example": "Chief Officer for LNG Carrier \u2013 beg March (Hiring Office: India)",
     "company": "vGroup International",
     "auto": false
    },
@@ -471,17 +457,24 @@
     "auto": false
    },
    {
-    "phrase": "3rd officer",
-    "jobs": 9,
-    "example": "3rd Officer for Transshipment Unit \u2014 End of Dec (Hiring Offices: Ukraine / Europe / Georgia / Manila)",
-    "company": "vGroup International",
-    "auto": false
-   },
-   {
     "phrase": "care manager",
     "jobs": 8,
     "example": "Care Manager",
     "company": "Home Instead",
+    "auto": false
+   },
+   {
+    "phrase": "electro technical officer",
+    "jobs": 8,
+    "example": "Electro Technical Officer for LPG (Hiring Office: India)",
+    "company": "vGroup International",
+    "auto": false
+   },
+   {
+    "phrase": "deputy manager",
+    "jobs": 7,
+    "example": "Deputy Manager",
+    "company": "CareTech Holdings",
     "auto": false
    },
    {
@@ -499,16 +492,23 @@
     "auto": false
    },
    {
-    "phrase": "deputy manager",
-    "jobs": 6,
-    "example": "Deputy Manager",
-    "company": "CareTech Holdings",
+    "phrase": "3rd officer",
+    "jobs": 7,
+    "example": "3rd Officer for Transshipment Unit \u2014 End of Dec (Hiring Offices: Ukraine / Europe / Georgia / Manila)",
+    "company": "vGroup International",
     "auto": false
    },
    {
-    "phrase": "eto",
+    "phrase": "master",
     "jobs": 6,
-    "example": "ETO for LNG Carrier (Hiring Office: India / Manila)",
+    "example": "Master for LNG \u2013 beg March (Hiring Office: India)",
+    "company": "vGroup International",
+    "auto": false
+   },
+   {
+    "phrase": "2nd officer",
+    "jobs": 6,
+    "example": "2nd Officer for Crude Oil Tanker (Hiring Office: India)",
     "company": "vGroup International",
     "auto": false
    },
@@ -541,13 +541,6 @@
     "auto": false
    },
    {
-    "phrase": "kitchen domestic",
-    "jobs": 5,
-    "example": "Kitchen Domestic",
-    "company": "Colten Care",
-    "auto": false
-   },
-   {
     "phrase": "field service engineer",
     "jobs": 5,
     "example": "Field Service Engineer (West Sussex)",
@@ -569,6 +562,13 @@
     "auto": false
    },
    {
+    "phrase": "4th engineer",
+    "jobs": 5,
+    "example": "4th Engineer for Ro-Ro  \u2014 End of Dec (Hiring Office: Ukraine)",
+    "company": "vGroup International",
+    "auto": false
+   },
+   {
     "phrase": "travelling hca",
     "jobs": 4,
     "example": "Travelling HCAs - Multiple Locations",
@@ -583,24 +583,17 @@
     "auto": false
    },
    {
-    "phrase": "team manager",
+    "phrase": "kitchen domestic",
     "jobs": 4,
-    "example": "Team Manager - Argos",
-    "company": "J Sainsbury",
+    "example": "Kitchen Domestic",
+    "company": "Colten Care",
     "auto": false
    },
    {
-    "phrase": "4th engineer",
+    "phrase": "site agent",
     "jobs": 4,
-    "example": "4th Engineer for Ro-Ro  \u2014 End of Dec (Hiring Office: Ukraine)",
-    "company": "vGroup International",
-    "auto": false
-   },
-   {
-    "phrase": "2nd officer",
-    "jobs": 4,
-    "example": "2nd Officer for Crude Oil Tanker (Hiring Office: India)",
-    "company": "vGroup International",
+    "example": "Site Agent -",
+    "company": "Joseph gallagher",
     "auto": false
    },
    {
@@ -608,6 +601,13 @@
     "jobs": 4,
     "example": "Plumber for Marella Cruises",
     "company": "vGroup International",
+    "auto": false
+   },
+   {
+    "phrase": "team manager",
+    "jobs": 4,
+    "example": "Team Manager - Argos",
+    "company": "J Sainsbury",
     "auto": false
    },
    {
@@ -640,32 +640,32 @@
    }
   ],
   "signals": {
-   "ns": 298,
-   "pt": 1122,
+   "ns": 296,
    "hr": 346,
+   "pt": 1126,
    "tmp": 36
   },
   "build": "ss6460bf0ecc"
  },
  "eligibility": {
-  "eligible": 2884,
-  "shortage_list": 271,
-  "unlikely": 4187,
+  "eligible": 2677,
+  "shortage_list": 268,
+  "unlikely": 4181,
   "removed_by_owner": 8,
-  "unlabelled": 7925
+  "unlabelled": 7629
  },
  "sources": {
-  "Ashby": 1899,
-  "BambooHR": 614,
+  "Ashby": 1902,
+  "BambooHR": 620,
   "Breezy": 236,
-  "Greenhouse": 3797,
-  "Lever": 549,
-  "Oracle": 563,
-  "Personio": 93,
-  "Pinpoint": 1490,
+  "Greenhouse": 3792,
+  "Lever": 546,
+  "Oracle": 85,
+  "Personio": 94,
+  "Pinpoint": 1463,
   "Recruitee": 226,
-  "SmartRecruiters": 3648,
-  "Teamtailor": 2037,
+  "SmartRecruiters": 3641,
+  "Teamtailor": 2035,
   "Workday": 123
  },
  "suggestions_unmatched": [],
@@ -689,7 +689,7 @@
   "Funding Circle": {
    "sponsor": "FUNDING CIRCLE LTD",
    "boards": 1,
-   "jobs": 17
+   "jobs": 16
   },
   "GoCardless": {
    "sponsor": "GoCardless Limited",
@@ -699,12 +699,12 @@
   "J Sainsbury Plc": {
    "sponsor": "J Sainsbury Plc",
    "boards": 1,
-   "jobs": 83
+   "jobs": 85
   },
   "JPMorgan Chase Bank": {
    "sponsor": "JPMorgan Chase Bank, National Association",
    "boards": 1,
-   "jobs": 480
+   "jobs": 0
   },
   "Kpler": {
    "sponsor": "Kpler Limited",
