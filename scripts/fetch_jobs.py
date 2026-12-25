@@ -29,6 +29,7 @@ import sys
 import time
 import urllib.error
 import urllib.parse
+import threading
 import urllib.request
 import urllib.robotparser
 import xml.etree.ElementTree as ET
@@ -65,13 +66,35 @@ SUGGESTIONS_CSV_URL = os.environ.get("SUGGESTIONS_CSV_URL", "")
 GITHUB_REPOSITORY = os.environ.get("GITHUB_REPOSITORY", "")
 GITHUB_TOKEN = os.environ.get("GITHUB_TOKEN", "")
 RECHECK_NEGATIVE_DAYS = int(os.environ.get("RECHECK_NEGATIVE_DAYS", "90"))
-HOLD_DAYS = float(os.environ.get("HOLD_DAYS", "3"))  # keep a silent job system's last jobs for this long
+HOLD_DAYS = float(os.environ.get("HOLD_DAYS", "3"))  # keep an unreachable board's last jobs for this long
+FAIL_DAYS = float(os.environ.get("FAIL_DAYS", "14"))  # keep retrying an unreachable board for this long
 NOW = datetime.now(timezone.utc)
 
 # ---------------------------------------------------------------- HTTP
 
+class Refused(Exception):
+    """401 or 403: the server answered but would not let us in, so we can't say there are no jobs."""
+
+
+_noted = threading.local()  # each worker thread keeps its own list, so boards never mix
+
+
+def failures() -> list[str]:
+    """Reasons for requests that failed on this thread since clear_failures()."""
+    return list(getattr(_noted, "reasons", []))
+
+
+def clear_failures() -> None:
+    _noted.reasons = []
+
+
+def note_failure(e) -> None:
+    _noted.reasons = failures() + [str(e)[:120] or type(e).__name__]
+
+
 def http_get(url: str, *, as_json: bool = True, retries: int = 2, body: dict | None = None):
-    """Return parsed JSON / text, or None on 404/410. Raises on repeated other errors."""
+    """Return parsed JSON / text, or None when there is nothing there (404, 410 and similar).
+    Raises Refused on 401/403, and RuntimeError when other errors keep repeating."""
     last = None
     for attempt in range(retries + 1):
         try:
@@ -86,19 +109,25 @@ def http_get(url: str, *, as_json: bool = True, retries: int = 2, body: dict | N
             text = raw.decode("utf-8-sig", errors="replace")
             return json.loads(text) if as_json else text
         except urllib.error.HTTPError as e:
-            if e.code in (400, 401, 403, 404, 410, 422):
+            if e.code in (400, 404, 410, 422):
                 return None
+            if e.code in (401, 403):
+                raise Refused(f"HTTP {e.code}") from None
             last = e
         except (urllib.error.URLError, TimeoutError, json.JSONDecodeError, ConnectionError) as e:
             last = e
         time.sleep(1.5 * (attempt + 1))
-    raise RuntimeError(f"GET failed {url}: {last}")
+    raise RuntimeError(f"{last or 'no reply'}, GET {url}")
 
 
-def safe_get(url: str, **kw):
+def safe_get(url: str, *, note: bool = True, **kw):
+    """http_get that never raises. None means "nothing there" or "couldn't reach it": failures()
+    tells the two apart. note=False is for optional extras, such as one job's description."""
     try:
         return http_get(url, **kw)
-    except Exception:
+    except Exception as e:
+        if note:
+            note_failure(e)
         return None
 
 
@@ -527,9 +556,12 @@ def _personio_xml(t):
         x = safe_text(f"{host}/xml?language=en")
         if x and "<workzag-jobs" in x:
             try:
-                return host, ET.fromstring(x.encode())
-            except ET.ParseError:
+                root = ET.fromstring(x.encode())
+            except ET.ParseError as e:
+                note_failure(e)
                 return None, None
+            clear_failures()  # one of the two addresses is enough
+            return host, root
     return None, None
 
 
@@ -580,7 +612,8 @@ def _teamtailor_rss(t):
         return None
     try:
         return ET.fromstring(x.encode())
-    except ET.ParseError:
+    except ET.ParseError as e:
+        note_failure(e)
         return None
 
 
@@ -777,7 +810,7 @@ def workday_jobs(t):
             break
     out = []
     for p in postings[:WD_MAX_DETAILS]:
-        info = (safe_get(api + p.get("externalPath", "")) or {}).get("jobPostingInfo") or {}
+        info = (safe_get(api + p.get("externalPath", ""), note=False) or {}).get("jobPostingInfo") or {}
         locs = [info.get("location") or p.get("locationsText") or ""] + (info.get("additionalLocations") or [])
         loc = " / ".join(x for x in locs if x)
         if facets and not is_uk(loc):
@@ -837,7 +870,7 @@ def oracle_jobs(t):
         desc = r.get("ShortDescriptionStr") or ""
         if i < OR_MAX_DETAILS:
             det = safe_get(f"https://{host}/hcmRestApi/resources/latest/recruitingCEJobRequisitionDetails?expand=all&onlyData=true"
-                           f"&finder=ById;Id=%22{r.get('Id')}%22,siteNumber={site}") or {}
+                           f"&finder=ById;Id=%22{r.get('Id')}%22,siteNumber={site}", note=False) or {}
             d = (det.get("items") or [{}])[0]
             desc = " ".join(str(d.get(k) or "") for k in ("ExternalDescriptionStr", "ExternalResponsibilitiesStr", "ExternalQualificationsStr")) or desc
         out.append(_job(r.get("Title"), loc, f"https://{host}/hcmUI/CandidateExperience/en/sites/{site}/job/{r.get('Id')}",
@@ -1035,7 +1068,9 @@ def board_from_link(url: str) -> dict | None:
 # ---------------------------------------------------------------- Discovery
 
 
-def discover(sponsor_name: str, extra_tokens: list[tuple[str, str]] | None = None) -> list[dict]:
+def discover(sponsor_name: str, extra_tokens: list[tuple[str, str]] | None = None,
+             unreachable: set | None = None) -> list[dict]:
+    """Boards found for a sponsor. Boards that couldn't be reached are added to `unreachable`."""
     found = []
     tries = list(extra_tokens or [])
     for tok in candidates(sponsor_name):
@@ -1046,8 +1081,11 @@ def discover(sponsor_name: str, extra_tokens: list[tuple[str, str]] | None = Non
     for ats, tok in tries:
         if ats in seen_ats or (ats == "lever_eu" and "lever" in seen_ats):
             continue
+        clear_failures()
         res = ATS[ats][0](tok)
         if res is False:
+            if unreachable is not None and failures():
+                unreachable.add((ats, tok))
             continue
         if not name_match(sponsor_name, res) and (ats, tok) not in (extra_tokens or []):
             continue
@@ -1198,22 +1236,55 @@ def systems_down(boards, answered) -> set[str]:
     return {a for a, n in tried.items() if n >= 2 and ok[a] * 10 < n}
 
 
-def hold_jobs(prev, down, boards, answered, sponsors, index, reported):
-    """(jobs, held): last refresh's jobs for boards on a system that is down, and when each
-    such system last worked. Jobs are held for HOLD_DAYS at most, so old listings never linger."""
+def known_boards(old: list[dict], found: list[dict], unreachable: set) -> list[dict]:
+    """Boards to keep after a sponsor is probed again: the ones found, plus earlier ones that can't be
+    found by name (LINK_ONLY) or couldn't be reached this time."""
+    have = {(b["ats"], b["token"]) for b in found}
+    return found + [b for b in old if (b["ats"], b["token"]) not in have
+                    and (b["ats"] in LINK_ONLY or (b["ats"], b["token"]) in unreachable)]
+
+
+def track_failures(boards, failed, answered, last_run: str) -> dict:
+    """{board: last good refresh} for boards that failed fully or partly this run. The date is kept on
+    the board itself ("failed" or "partial") and cleared once the board answers properly."""
+    since = {}
+    for k, b in boards:
+        key = (k, b["ats"], b["token"])
+        kind = None if key not in failed else "partial" if key in answered else "failed"
+        for other in {"failed", "partial"} - {kind}:
+            b.pop(other, None)
+        if kind:
+            since[key] = b.setdefault(kind, last_run)
+    return since
+
+
+def _within(iso: str, days: float) -> bool:
+    return NOW - datetime.fromisoformat(iso) <= timedelta(days=days)
+
+
+def hold_jobs(prev, down, boards, answered, sponsors, index, reported, failing=None):
+    """(jobs, held): last refresh's jobs for boards that couldn't be reached, and when each system
+    that is down last worked. `failing` is {board: last good refresh} for single boards.
+    Jobs are held for HOLD_DAYS at most, so old listings never linger, and each carries "nr",
+    the refresh it was last seen in, which the site shows."""
     last_ok = prev.get("held") or {}
     held = {a: last_ok.get(a) or prev.get("generated") or NOW.isoformat() for a in sorted(down)}
-    fresh = {a for a, since in held.items() if NOW - datetime.fromisoformat(since) <= timedelta(days=HOLD_DAYS)}
-    want = {(sponsors[k]["name"], ATS[b["ats"]][2]) for k, b in boards
-            if b["ats"] in fresh and (k, b["ats"], b["token"]) not in answered}
+    want = {}  # (sponsor, source) -> when it last worked
+    for k, b in boards:
+        key = (k, b["ats"], b["token"])
+        since = held.get(b["ats"]) if key not in answered else None
+        since = since or (failing or {}).get(key)
+        if since and _within(since, HOLD_DAYS):
+            want[(sponsors[k]["name"], ATS[b["ats"]][2])] = since
     out = []
     samples = sample_boards(prev.get("jobs", []))  # never bring demo boards back
     for old in prev.get("jobs", []):
-        if (old.get("sp"), old.get("src")) not in want:
+        seen = old.get("nr") or want.get((old.get("sp"), old.get("src")))
+        if (old.get("sp"), old.get("src")) not in want or not _within(seen, HOLD_DAYS):
             continue
         if (old.get("sp"), old.get("src")) in samples or is_test_title(old.get("t")):
             continue
-        j = dict(old)
+        j = dict(old, nr=seen)
         # Undo last run's owner decisions; run() applies the current ones again
         if (j.get("el") == "x" and not apply_rules.is_reported(j, reported)) or (j.get("uw") and "skill" not in j["uw"]):
             j.pop("el", None)
@@ -1328,7 +1399,8 @@ def run():
     def discover_timed(k):
         if time.time() > deadline and k not in seed_jobs:
             return None  # out of time; try again next run
-        return discover(sponsors[k]["name"], seed_jobs.get(k))
+        unreachable = set()
+        return discover(sponsors[k]["name"], seed_jobs.get(k), unreachable), unreachable
 
     with ThreadPoolExecutor(WORKERS) as ex:
         futs = {ex.submit(discover_timed, k): k for k in batch}
@@ -1337,8 +1409,8 @@ def run():
             try:
                 res = f.result()
                 if res is not None:
-                    prev = [b for b in cache.get(k, {}).get("boards", []) if b["ats"] in LINK_ONLY]
-                    cache[k] = {"checked": NOW.isoformat(), "boards": res + [b for b in prev if b not in res], "wd": 1}
+                    cache[k] = {"checked": NOW.isoformat(), "wd": 1,
+                                "boards": known_boards(cache.get(k, {}).get("boards", []), *res)}
             except Exception as e:
                 print(f"  discover error {k}: {e}", file=sys.stderr)
             if i % 500 == 0:
@@ -1357,20 +1429,26 @@ def run():
     boards = [(k, b) for k, c in cache.items() for b in c.get("boards", [])]
     print(f"Boards to fetch: {len(boards):,}")
     jobs, dead, answered = [], set(), set()
+    failed: dict[tuple, str] = {}  # boards we couldn't read, fully or partly -> first reason
     pay_hidden = [0]
 
     def fetch(k, b):
-        return k, b, ATS[b["ats"]][1](b["token"])
+        clear_failures()
+        try:
+            js = ATS[b["ats"]][1](b["token"])
+        except Exception as e:  # a reply our reader couldn't handle
+            js = []
+            note_failure(f"{type(e).__name__}: {e}")
+        return k, b, js, failures()
 
     with ThreadPoolExecutor(WORKERS) as ex:
         for f in as_completed([ex.submit(fetch, k, b) for k, b in boards]):
-            try:
-                k, b, js = f.result()
-            except Exception as e:
-                print(f"  fetch error: {e}", file=sys.stderr)
-                continue
+            k, b, js, why_failed = f.result()
+            if why_failed:
+                failed[(k, b["ats"], b["token"])] = why_failed[0]
             if not js:
-                dead.add((k, b["ats"], b["token"]))
+                if not why_failed:  # it answered and has no jobs
+                    dead.add((k, b["ats"], b["token"]))
                 continue
             answered.add((k, b["ats"], b["token"]))
             s = sponsors[k]
@@ -1420,16 +1498,25 @@ def run():
     # last jobs for now and don't count it against the boards
     reported = apply_rules.load_reported()
     down = systems_down(boards, answered)
-    kept, held = hold_jobs(previous, down, boards, answered, sponsors, elig_index, reported)
+    failing = track_failures(boards, failed, answered, previous.get("generated") or NOW.isoformat())
+    kept, held = hold_jobs(previous, down, boards, answered, sponsors, elig_index, reported, failing)
     have = {j["u"] for j in jobs}
     kept = [j for j in kept if j["u"] not in have]
     jobs += kept
     for a in sorted(down):
         n = sum(1 for j in kept if j["src"] == ATS[a][2])
         print(f"::warning::{ATS[a][2]} ({a}) returned almost nothing. Kept {n:,} jobs from the last refresh; last worked {held[a]}")
+    unreachable = []
+    for (k, ats, tok), since in sorted(failing.items()):
+        n = sum(1 for j in kept if (j["sp"], j["src"]) == (sponsors[k]["name"], ATS[ats][2]))
+        unreachable.append({"sponsor": sponsors[k]["name"], "source": ATS[ats][2], "reason": failed[(k, ats, tok)],
+                            "partly": (k, ats, tok) in answered, "last_worked": since, "jobs_kept": n})
+        if n:
+            print(f"::warning::{sponsors[k]['name']} ({ats}) couldn't be read. Kept {n:,} jobs; last worked {since}")
     dead = {d for d in dead if d[1] not in down}
 
-    # Boards that returned nothing three times in a row are dropped and rechecked later
+    # Boards that answered with no jobs three times in a row are dropped and rechecked later.
+    # A failed fetch is not a strike: those boards are retried for FAIL_DAYS first.
     for k, ats, tok in dead:
         c = cache.get(k)
         if not c:
@@ -1438,10 +1525,14 @@ def run():
             if b["ats"] == ats and b["token"] == tok:
                 b["empty"] = b.get("empty", 0) + 1
         c["boards"] = [b for b in c["boards"] if b.get("empty", 0) < 3]
+    for k, ats, tok in failing:
+        if ats not in down:
+            cache[k]["boards"] = [b for b in cache[k]["boards"] if (b["ats"], b["token"]) != (ats, tok)
+                                  or "failed" not in b or _within(b["failed"], FAIL_DAYS)]
     dead_keys = {(ats, tok) for _, ats, tok in dead}
     for c in cache.values():
         for b in c.get("boards", []):
-            if (b["ats"], b["token"]) not in dead_keys and b["ats"] not in down:
+            if (b["ats"], b["token"]) not in dead_keys and b["ats"] not in down and "failed" not in b:
                 b.pop("empty", None)
 
     # Quality checks: employer profile rule and the review queue for the control centre
@@ -1485,6 +1576,7 @@ def run():
         "generated": NOW.isoformat(), "sponsors": len(sponsors), "sponsors_checked": checked,
         "boards": len(boards), "jobs": len(jobs), "companies": payload["companies"],
         "held": {a: {"last_worked": held[a], "jobs_kept": sum(1 for j in kept if j["src"] == ATS[a][2])} for a in held},
+        "unreachable": unreachable,  # single boards that couldn't be read this run
         "quality": {"hidden_by_pay": pay_hidden[0], "hidden_by_employer_profile": auto_hidden,
                     "review": review, "signals": signal_counts, "build": "ss6460bf0ecc"},
         "eligibility": {k: sum(1 for j in jobs if j.get("el") == v)
