@@ -1,9 +1,9 @@
 {
- "generated": "2026-12-25T12:17:16.519012+00:00",
+ "generated": "2026-12-25T19:27:31.115131+00:00",
  "sponsors": 119966,
  "sponsors_checked": 119966,
- "boards": 2429,
- "jobs": 14752,
+ "boards": 2425,
+ "jobs": 14750,
  "companies": 1353,
  "held": {},
  "quality": {
@@ -641,8 +641,8 @@
   ],
   "signals": {
    "ns": 297,
-   "pt": 1122,
    "hr": 348,
+   "pt": 1122,
    "tmp": 36
   },
   "build": "ss6460bf0ecc"
@@ -650,7 +650,7 @@
  "eligibility": {
   "eligible": 2676,
   "shortage_list": 269,
-  "unlikely": 4169,
+  "unlikely": 4167,
   "removed_by_owner": 8,
   "unlabelled": 7630
  },
@@ -660,7 +660,7 @@
   "Breezy": 235,
   "Greenhouse": 3796,
   "Lever": 548,
-  "Oracle": 78,
+  "Oracle": 76,
   "Personio": 94,
   "Pinpoint": 1455,
   "Recruitee": 226,
@@ -699,7 +699,7 @@
   "J Sainsbury Plc": {
    "sponsor": "J Sainsbury Plc",
    "boards": 1,
-   "jobs": 78
+   "jobs": 76
   },
   "JPMorgan Chase Bank": {
    "sponsor": "JPMorgan Chase Bank, National Association",
