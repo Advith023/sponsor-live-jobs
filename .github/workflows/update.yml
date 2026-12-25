@@ -41,7 +41,7 @@ jobs:
         env:
           DISCOVERY_BATCH: ${{ github.event.inputs.batch || '8000' }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          SUGGESTIONS_CSV_URL: ${{ vars.SUGGESTIONS_CSV_URL }}
+          SUGGESTIONS_CSV_URL: ${{ secrets.SUGGESTIONS_CSV_URL }}  # private link to the form responses
         run: python scripts/fetch_jobs.py
       - name: Commit data
         run: |

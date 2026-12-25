@@ -1,6 +1,7 @@
 # Sponsor Scout by Advith Ashok (github.com/Advith023/sponsor-live-jobs). Copyright (c) 2026 Advith Ashok. All rights reserved. Not licensed for reuse; see LICENSE.
 """Offline tests for the scraper: parsing uses response shapes captured from the live platforms."""
 import json
+import re
 import sys
 import pytest
 from pathlib import Path
@@ -142,7 +143,6 @@ def test_match_sponsor_and_sheet_links():
     assert fj.match_sponsor("Sainsbury\u2019s", sp) == "sainsburys supermarkets"
     assert fj.match_sponsor("Monzo", sp) == "monzo bank"
     assert fj.match_sponsor("Nobody", sp) is None
-    assert fj.sheet_csv_url("https://docs.google.com/spreadsheets/d/e/X/pubhtml?gid=1&single=true").endswith("/pub?gid=1&single=true&output=csv")
 
 
 def test_workday_first_word_needs_rest_of_name():
@@ -500,7 +500,7 @@ def test_dealt_with_reports_leave_the_review_list(monkeypatch, tmp_path):
     rules.write_text(json.dumps({"handled": {f"12/8/2026 18:21:59|{done}": {"action": "hide"}}}))
     handled = apply_rules.load_handled(rules)
     monkeypatch.setattr(fj.apply_rules, "load_handled", lambda *a: handled)
-    monkeypatch.setattr(fj, "sheet_csv_url", lambda u: "sheet")
+    monkeypatch.setattr(fj, "SUGGESTIONS_CSV_URL", "https://private")
     monkeypatch.setattr(fj, "safe_text", lambda *a: f'1/1/2027,"{done}"\n1/1/2027,"{new}"\n')
     assert fj.load_reports() == [("Chef", "Firm B")]
 
@@ -649,3 +649,19 @@ def test_personio_second_address_is_enough(monkeypatch):
     monkeypatch.setattr(fj, "http_get", get)
     fj.clear_failures()
     assert len(fj.personio_jobs("acme")) == 1 and fj.failures() == []
+
+
+def test_form_responses_link_is_never_public(monkeypatch):
+    root = fj.ROOT
+    for f in [*(root / "site").rglob("*.js"), *(root / "site").rglob("*.html"), *(root / "docs").glob("*"), root / "README.md"]:
+        if f.suffix in (".js", ".html", ".md", ".gs"):
+            text = f.read_text()
+            assert "spreadsheets/d/" not in text, f
+            assert not re.search(r"script\.google\.com/macros/s/\w{20}", text), f
+    monkeypatch.setattr(fj, "safe_text", lambda url: pytest.fail("no link, so nothing should be read"))
+    monkeypatch.setattr(fj, "SUGGESTIONS_CSV_URL", "")
+    assert fj.sheet_rows() == []
+    monkeypatch.setattr(fj, "SUGGESTIONS_CSV_URL", "https://private")
+    for bad in ("Not allowed", "<html>a, b</html>", None):
+        monkeypatch.setattr(fj, "safe_text", lambda url, bad=bad: bad)
+        assert fj.sheet_rows() == []
