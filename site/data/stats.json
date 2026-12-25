@@ -1,172 +1,44 @@
 {
- "generated": "2026-12-25T19:27:31.115131+00:00",
+ "generated": "2026-12-25T23:41:04.002091+00:00",
  "sponsors": 119966,
  "sponsors_checked": 119966,
- "boards": 2425,
+ "boards": 2423,
  "jobs": 14750,
  "companies": 1353,
  "held": {},
+ "unreachable": [
+  {
+   "sponsor": "Veracode Ltd",
+   "source": "Greenhouse",
+   "reason": "AttributeError: 'NoneType' object has no attribute 'lower'",
+   "partly": false,
+   "last_worked": "2026-12-25T19:27:31.115131+00:00",
+   "jobs_kept": 0
+  }
+ ],
  "quality": {
   "hidden_by_pay": 58,
   "hidden_by_employer_profile": 395,
   "review": [
    {
-    "phrase": "back of house nandoca",
-    "jobs": 23,
-    "example": "Back of House Nandoca",
-    "company": "Nando's",
-    "auto": false,
-    "reported": 23
-   },
-   {
-    "phrase": "front of house nandoca",
-    "jobs": 9,
-    "example": "Front of House Nandoca",
-    "company": "Nando's",
-    "auto": false,
-    "reported": 9
-   },
-   {
-    "phrase": "bar and waiting staff",
-    "jobs": 4,
-    "example": "Bar & Waiting Staff",
-    "company": "Greene King",
-    "auto": false,
-    "reported": 4
-   },
-   {
-    "phrase": "seasonal sale associate",
-    "jobs": 2,
-    "example": "Seasonal Sales Associate",
-    "company": "Metro Centre",
-    "auto": false,
-    "reported": 2
-   },
-   {
-    "phrase": "sale associate",
-    "jobs": 2,
-    "example": "Sales Associate",
-    "company": "Belstaff International",
-    "auto": false,
-    "reported": 2
-   },
-   {
     "phrase": "team leader",
-    "jobs": 2,
+    "jobs": 158,
     "example": "Team Leader - Kitchen - Pret a Manger",
     "company": "Carebrook",
-    "auto": false,
-    "reported": 2
-   },
-   {
-    "phrase": "product owner",
-    "jobs": 1,
-    "example": "Product Owner (12 month FTC)",
-    "company": "Hiscox Underwriting Group Services",
-    "auto": false,
-    "reported": 1
-   },
-   {
-    "phrase": "interim social media writer",
-    "jobs": 1,
-    "example": "Interim Social Media Writer (Part-Time)",
-    "company": "Farfetch",
-    "auto": false,
-    "reported": 1
-   },
-   {
-    "phrase": "head of procurement",
-    "jobs": 1,
-    "example": "Head of Procurement",
-    "company": "Farfetch",
-    "auto": false,
-    "reported": 1
-   },
-   {
-    "phrase": "restaurant marketing associate",
-    "jobs": 1,
-    "example": "Restaurant Marketing Associate",
-    "company": "Deliveroo",
-    "auto": false,
-    "reported": 1
-   },
-   {
-    "phrase": "trainee recruitment consultant",
-    "jobs": 1,
-    "example": "Trainee Recruitment Consultant",
-    "company": "Amoria Bond",
-    "auto": false,
-    "reported": 1
-   },
-   {
-    "phrase": "data and strategy analyst",
-    "jobs": 1,
-    "example": "Data and Strategy Analyst",
-    "company": "Plentific",
-    "auto": false,
-    "reported": 1
-   },
-   {
-    "phrase": "strategy analyst",
-    "jobs": 1,
-    "example": "Strategy Analyst",
-    "company": "Hargreaves Lansdown",
-    "auto": false,
-    "reported": 1
-   },
-   {
-    "phrase": "data analyst",
-    "jobs": 1,
-    "example": "Data Analyst, Revenue Protection (Investigations)",
-    "company": "Sportradar",
-    "auto": false,
-    "reported": 1
-   },
-   {
-    "phrase": "general capability",
-    "jobs": 1,
-    "example": "General Capabilities - Member of Technical Staff",
-    "company": "Callosum",
-    "auto": false,
-    "reported": 1
-   },
-   {
-    "phrase": "team leader single livein option",
-    "jobs": 1,
-    "example": "Team Leader Single Live in Option",
-    "company": "Greene King",
-    "auto": false,
-    "reported": 1
-   },
-   {
-    "phrase": "duty manager livein",
-    "jobs": 1,
-    "example": "Duty Manager Live in",
-    "company": "Greene King",
-    "auto": false,
-    "reported": 1
-   },
-   {
-    "phrase": "ai associate",
-    "jobs": 1,
-    "example": "AI Associate, Growth",
-    "company": "Private Equity Insights",
-    "auto": false,
-    "reported": 1
-   },
-   {
-    "phrase": "ai operation associate",
-    "jobs": 1,
-    "example": "AI Operations Associate",
-    "company": "Private Equity Insights",
-    "auto": false,
-    "reported": 1
+    "auto": true
    },
    {
     "phrase": "kitchen team leader",
     "jobs": 52,
     "example": "Kitchen Team Leader",
     "company": "Greene King",
+    "auto": true
+   },
+   {
+    "phrase": "sale associate",
+    "jobs": 30,
+    "example": "Sales Associate",
+    "company": "Belstaff International",
     "auto": true
    },
    {
@@ -380,31 +252,10 @@
     "auto": false
    },
    {
-    "phrase": "able seaman",
-    "jobs": 21,
-    "example": "Able Seaman for LNG Carrier (Hiring Office: India)",
-    "company": "vGroup International",
-    "auto": false
-   },
-   {
     "phrase": "general manager",
     "jobs": 15,
     "example": "General Manager - The Wild Rabbit & Daylesford Cottages",
     "company": "Bamford Collection",
-    "auto": false
-   },
-   {
-    "phrase": "3rd engineer",
-    "jobs": 15,
-    "example": "3rd Engineer for Chemical Tanker (Hiring Offices: Manila / India)",
-    "company": "vGroup International",
-    "auto": false
-   },
-   {
-    "phrase": "chief engineer",
-    "jobs": 13,
-    "example": "Chief Engineer for HSC RoRoPassenger Ferry",
-    "company": "vGroup International",
     "auto": false
    },
    {
@@ -415,52 +266,10 @@
     "auto": false
    },
    {
-    "phrase": "bosun",
-    "jobs": 12,
-    "example": "Bosun for Bulk Carrier \u2013 end February (Hiring Office: India)",
-    "company": "vGroup International",
-    "auto": false
-   },
-   {
-    "phrase": "2nd engineer",
-    "jobs": 12,
-    "example": "2nd Engineer for Self-Unloader \u2013 end March (Hiring Office: India)",
-    "company": "vGroup International",
-    "auto": false
-   },
-   {
-    "phrase": "oiler",
-    "jobs": 9,
-    "example": "Oiler for LPG Carrier - beg February (Hiring Office: India)",
-    "company": "vGroup International",
-    "auto": false
-   },
-   {
-    "phrase": "fitter",
-    "jobs": 9,
-    "example": "Fitter for LNG Carrier \u2013 beg May (Hiring Office: India)",
-    "company": "vGroup International",
-    "auto": false
-   },
-   {
-    "phrase": "ordinary seaman",
-    "jobs": 9,
-    "example": "Ordinary Seaman for Chemical Tanker \u2013 beg March (Hiring Office: India)",
-    "company": "vGroup International",
-    "auto": false
-   },
-   {
     "phrase": "care manager",
     "jobs": 8,
     "example": "Care Manager",
     "company": "Home Instead",
-    "auto": false
-   },
-   {
-    "phrase": "chief officer",
-    "jobs": 8,
-    "example": "Chief Officer for LNG Carrier \u2013 beg March (Hiring Office: India)",
-    "company": "vGroup International",
     "auto": false
    },
    {
@@ -475,48 +284,6 @@
     "jobs": 7,
     "example": "Scheduling Administrator",
     "company": "Securitas",
-    "auto": false
-   },
-   {
-    "phrase": "wiper",
-    "jobs": 7,
-    "example": "Wiper for Crude Oil Tanker \u2013 end February (Hiring Office: India)",
-    "company": "vGroup International",
-    "auto": false
-   },
-   {
-    "phrase": "electro technical officer",
-    "jobs": 7,
-    "example": "Electro Technical Officer for LPG (Hiring Office: India)",
-    "company": "vGroup International",
-    "auto": false
-   },
-   {
-    "phrase": "3rd officer",
-    "jobs": 7,
-    "example": "3rd Officer for Transshipment Unit \u2014 End of Dec (Hiring Offices: Ukraine / Europe / Georgia / Manila)",
-    "company": "vGroup International",
-    "auto": false
-   },
-   {
-    "phrase": "master",
-    "jobs": 6,
-    "example": "Master for LNG \u2013 beg March (Hiring Office: India)",
-    "company": "vGroup International",
-    "auto": false
-   },
-   {
-    "phrase": "2nd officer",
-    "jobs": 6,
-    "example": "2nd Officer for Crude Oil Tanker (Hiring Office: India)",
-    "company": "vGroup International",
-    "auto": false
-   },
-   {
-    "phrase": "officer engine",
-    "jobs": 6,
-    "example": "Officer Engine 2 (OOW) - Construction vessel",
-    "company": "vGroup International",
     "auto": false
    },
    {
@@ -562,13 +329,6 @@
     "auto": false
    },
    {
-    "phrase": "4th engineer",
-    "jobs": 5,
-    "example": "4th Engineer for Ro-Ro  \u2014 End of Dec (Hiring Office: Ukraine)",
-    "company": "vGroup International",
-    "auto": false
-   },
-   {
     "phrase": "travelling hca",
     "jobs": 4,
     "example": "Travelling HCAs - Multiple Locations",
@@ -594,13 +354,6 @@
     "jobs": 4,
     "example": "Site Agent -",
     "company": "Joseph gallagher",
-    "auto": false
-   },
-   {
-    "phrase": "plumber",
-    "jobs": 4,
-    "example": "Plumber for Marella Cruises",
-    "company": "vGroup International",
     "auto": false
    },
    {
@@ -637,6 +390,125 @@
     "example": "Loneliness Companion \u2013 Personal Care",
     "company": "Guardian Angel Carers",
     "auto": false
+   },
+   {
+    "phrase": "mobile patrol officer",
+    "jobs": 3,
+    "example": "Mobile Patrol Officer",
+    "company": "Securitas",
+    "auto": false
+   },
+   {
+    "phrase": "deputy nursery manager",
+    "jobs": 3,
+    "example": "Deputy Nursery Manager",
+    "company": "Storal Learning",
+    "auto": false
+   },
+   {
+    "phrase": "customer experience manager",
+    "jobs": 3,
+    "example": "Customer Experience Manager",
+    "company": "J Sainsbury",
+    "auto": false
+   },
+   {
+    "phrase": "training manager",
+    "jobs": 2,
+    "example": "Training Manager",
+    "company": "Aramark",
+    "auto": false
+   },
+   {
+    "phrase": "group manager",
+    "jobs": 2,
+    "example": "Group Manager",
+    "company": "Aramark",
+    "auto": false
+   },
+   {
+    "phrase": "teacher",
+    "jobs": 2,
+    "example": "Teacher",
+    "company": "CareTech Holdings",
+    "auto": false
+   },
+   {
+    "phrase": "conference and event lead",
+    "jobs": 2,
+    "example": "Conference & Events Lead",
+    "company": "Convene UK Holdings",
+    "auto": false
+   },
+   {
+    "phrase": "female care assisstant",
+    "jobs": 2,
+    "example": "Female Care Assisstant",
+    "company": "Cera Care",
+    "auto": false
+   },
+   {
+    "phrase": "service support officer",
+    "jobs": 2,
+    "example": "Service Support Officer",
+    "company": "Cera Care",
+    "auto": false
+   },
+   {
+    "phrase": "regional operation manager",
+    "jobs": 2,
+    "example": "Regional Operations Manager",
+    "company": "Cera Care",
+    "auto": false
+   },
+   {
+    "phrase": "rota coordinator",
+    "jobs": 2,
+    "example": "Rota Coordinator",
+    "company": "Cera Care",
+    "auto": false
+   },
+   {
+    "phrase": "business development coordinator",
+    "jobs": 2,
+    "example": "Business Development Coordinator (20 hours/week)",
+    "company": "GoodOaks Homecare",
+    "auto": false
+   },
+   {
+    "phrase": "elderly care specialist",
+    "jobs": 2,
+    "example": "Elderly Care Specialist - Set Hours",
+    "company": "GoodOaks Homecare",
+    "auto": false
+   },
+   {
+    "phrase": "third",
+    "jobs": 2,
+    "example": "Third in Charge",
+    "company": "Fennies Day Nurseries",
+    "auto": false
+   },
+   {
+    "phrase": "female loneliness companion",
+    "jobs": 2,
+    "example": "Female Loneliness Companion",
+    "company": "Guardian Angel Carers",
+    "auto": false
+   },
+   {
+    "phrase": "unit manager",
+    "jobs": 2,
+    "example": "Unit Manager",
+    "company": "Holcim",
+    "auto": false
+   },
+   {
+    "phrase": "payroll manager",
+    "jobs": 2,
+    "example": "Payroll Manager",
+    "company": "Holcim",
+    "auto": false
    }
   ],
   "signals": {
@@ -648,11 +520,11 @@
   "build": "ss6460bf0ecc"
  },
  "eligibility": {
-  "eligible": 2676,
-  "shortage_list": 269,
-  "unlikely": 4167,
+  "eligible": 2675,
+  "shortage_list": 265,
+  "unlikely": 4396,
   "removed_by_owner": 8,
-  "unlabelled": 7630
+  "unlabelled": 7406
  },
  "sources": {
   "Ashby": 1904,
