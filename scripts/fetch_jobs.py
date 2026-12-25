@@ -1448,11 +1448,12 @@ def run():
     # reported or individually hidden roles are removed ("x", never shown); warning signs set to
     # Always hide go under "Include roles unlikely to qualify" ("u") with the reason in "uw".
     auto = apply_rules.load_auto_hide()
+    employers = apply_rules.load_employers()
     signal_counts = {}
     for j in jobs:
         for code in j.get("f", []):
             signal_counts[code] = signal_counts.get(code, 0) + 1
-        apply_rules.decide(j, reported, auto)
+        apply_rules.decide(j, reported, auto, employers)
     for j in jobs:
         j.pop("_kept", None)
 

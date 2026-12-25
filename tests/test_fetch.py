@@ -342,6 +342,7 @@ def _refresh(monkeypatch, tmp_path, boards, previous, down=(), answers=()):
     monkeypatch.setattr(fj.eligibility, "load_rules", lambda *a: {})
     monkeypatch.setattr(fj.apply_rules, "load_reported", lambda *a: [])
     monkeypatch.setattr(fj.apply_rules, "load_auto_hide", lambda *a: set())
+    monkeypatch.setattr(fj.apply_rules, "load_employers", lambda *a: {})
     monkeypatch.setattr(fj.insights, "write", lambda jobs: None)
 
     def jobs_for(ats):
@@ -468,3 +469,24 @@ def test_outage_cannot_bring_demo_or_test_adverts_back():
     boards = [(k, {"ats": "pinpoint", "token": k}) for k in names]
     held, _ = fj.hold_jobs({"generated": _ago(0.5), "jobs": jobs}, {"pinpoint"}, boards, set(), sponsors, {}, [])
     assert [(j["sp"], j["t"]) for j in held] == [("Real Ltd", "Head of DEI")]
+
+
+def test_employer_rule_moves_only_that_employers_roles():
+    import apply_rules
+    rules = {"vgroup international": "sea"}
+    crew = {"t": "Chief Officer for LNG Carrier", "c": "vGroup International", "sp": "vGroup International", "el": "e"}
+    other = {"t": "Chief Officer", "c": "vGroup International Travel", "sp": "vGroup International Travel Ltd", "el": "e"}
+    skill = {"t": "Messman", "c": "vGroup International", "sp": "vGroup International", "el": "u"}
+    for j in (crew, other, skill):
+        apply_rules.decide(j, [], set(), rules)
+    assert (crew["el"], crew["uw"]) == ("u", ["sea"])
+    assert other["el"] == "e" and "uw" not in other
+    assert skill["uw"] == ["sea", "skill"]
+
+
+def test_every_employer_rule_has_a_reason_label_on_the_site():
+    import apply_rules
+    app = (fj.ROOT / "site" / "app.js").read_text()
+    why = app.split("const WHY = {")[1].split("}")[0]
+    assert apply_rules.load_employers()["vgroup international"] == "sea"
+    assert all(f"{code}:" in why for code in apply_rules.load_employers().values())
