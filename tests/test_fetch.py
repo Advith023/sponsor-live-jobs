@@ -512,3 +512,140 @@ def test_employers_with_a_rule_stay_out_of_the_review_list():
                 + [{"t": f"{c} Coordinator", "c": c, "sp": c}])
     _, review = fj.eligibility.quality_pass(firm("Alpha") + firm("Beta"), settled={"alpha"})
     assert [r["company"] for r in review] == ["Beta"]
+
+
+# ---------------------------------------------------------------- failed fetches (one employer's board, not a whole system)
+
+class _Net:
+    """Stands in for http_get. `down` tokens raise; everything else answers from `boards` (Recruitee format)."""
+    def __init__(self, boards, down=(), error="HTTP Error 503"):
+        self.boards, self.down, self.error = boards, set(down), error
+
+    def __call__(self, url, **kw):
+        token = url.split("//")[1].split(".")[0]
+        if "recruitee" not in url or token not in self.boards:
+            return None
+        if token in self.down:
+            raise RuntimeError(self.error)
+        return {"offers": [{"title": t, "careers_url": f"https://x/{token}/{t}", "city": "London", "country": "United Kingdom"}
+                           for t in self.boards[token]]}
+
+
+FIRMS = [f"firm{i}" for i in range(12)]
+
+
+def _run_net(monkeypatch, tmp_path, net, previous, board=None, seeds=None):
+    """A full offline refresh through the real readers. `board` adds fields to firm0's saved board."""
+    paths = {n: tmp_path / f"{n}.json" for n in ("CACHE_PATH", "SEED_PATH", "OUT_PATH", "STATS_PATH", "SKILLS_PATH")}
+    for n, p in paths.items():
+        monkeypatch.setattr(fj, n, p)
+    cache = {k: {"checked": fj.NOW.isoformat(), "wd": 1, "boards": [{"ats": "recruitee", "token": k}]} for k in FIRMS}
+    cache["firm0"]["boards"][0].update(board or {})
+    paths["CACHE_PATH"].write_text(json.dumps(cache))
+    paths["OUT_PATH"].write_text(json.dumps(previous))
+    paths["SEED_PATH"].write_text(json.dumps(seeds or {}))
+    monkeypatch.setattr(fj, "http_get", net)
+    monkeypatch.setattr(fj, "load_sponsors", lambda: (
+        {k: {"name": k.title(), "town": "London", "rating": "Worker (A rating)"} for k in FIRMS}, "register"))
+    monkeypatch.setattr(fj, "load_suggestions", lambda: [])
+    monkeypatch.setattr(fj, "load_reports", lambda: [])
+    monkeypatch.setattr(fj, "workday_discover", lambda name: None)
+    monkeypatch.setattr(fj.eligibility, "refresh", lambda get: {})
+    monkeypatch.setattr(fj.eligibility, "load_rules", lambda *a: {})
+    monkeypatch.setattr(fj.apply_rules, "load_reported", lambda *a: [])
+    monkeypatch.setattr(fj.apply_rules, "load_auto_hide", lambda *a: set())
+    monkeypatch.setattr(fj.apply_rules, "load_employers", lambda *a: {})
+    monkeypatch.setattr(fj.insights, "write", lambda jobs: None)
+    fj.run()
+    out, cache, stats = (json.loads(paths[n].read_text()) for n in ("OUT_PATH", "CACHE_PATH", "STATS_PATH"))
+    return [j for j in out["jobs"] if j["sp"] == "Firm0"], cache["firm0"]["boards"], stats
+
+
+def _was(**kw):
+    return {"generated": _ago(0.5), "jobs": [dict(_old("firm0", "Recruitee"), sp="Firm0", **kw)]}
+
+
+LIVE = {k: ["Data Analyst"] for k in FIRMS}
+
+
+def test_failed_board_keeps_jobs_without_a_strike(monkeypatch, tmp_path):
+    prev = _was()
+    jobs, boards, stats = _run_net(monkeypatch, tmp_path, _Net(LIVE, down=["firm0"]), prev, {"empty": 2})
+    assert [j["u"] for j in jobs] == ["https://x/firm0/old"] and jobs[0]["nr"] == prev["generated"]
+    assert boards == [{"ats": "recruitee", "token": "firm0", "empty": 2, "failed": prev["generated"]}]
+    assert stats["unreachable"] == [{"sponsor": "Firm0", "source": "Recruitee", "reason": "HTTP Error 503",
+                                     "partly": False, "last_worked": prev["generated"], "jobs_kept": 1}]
+
+
+def test_empty_answer_still_counts_as_a_strike(monkeypatch, tmp_path):
+    jobs, boards, stats = _run_net(monkeypatch, tmp_path, _Net({**LIVE, "firm0": []}), _was(), {"empty": 1})
+    assert jobs == [] and boards[0]["empty"] == 2 and stats["unreachable"] == []
+
+
+def test_failed_board_jobs_expire_then_board_is_dropped(monkeypatch, tmp_path):
+    net = _Net(LIVE, down=["firm0"])
+    since = _ago(fj.HOLD_DAYS + 1)
+    jobs, boards, _ = _run_net(monkeypatch, tmp_path, net, _was(nr=since), {"failed": since})
+    assert jobs == [] and boards[0]["failed"] == since  # listings gone, still being retried
+    # a brief recovery of the date on the board can't extend an old listing
+    jobs, _, _ = _run_net(monkeypatch, tmp_path, net, _was(nr=since))
+    assert jobs == []
+    _, boards, _ = _run_net(monkeypatch, tmp_path, net, _was(), {"failed": _ago(fj.FAIL_DAYS + 1)})
+    assert boards == []
+
+
+def test_recovered_board_is_clean(monkeypatch, tmp_path):
+    jobs, boards, _ = _run_net(monkeypatch, tmp_path, _Net(LIVE), _was(nr=_ago(1)), {"failed": _ago(1), "empty": 1})
+    assert [j["u"] for j in jobs] == ["https://x/firm0/Data Analyst"] and "nr" not in jobs[0]
+    assert boards == [{"ats": "recruitee", "token": "firm0"}]
+
+
+def test_seeded_board_survives_a_failed_check(monkeypatch, tmp_path):
+    seeds = {"Firm0": [{"ats": "recruitee", "token": "firm0"}]}
+    jobs, boards, _ = _run_net(monkeypatch, tmp_path, _Net(LIVE, down=["firm0"]), _was(), seeds=seeds)
+    assert len(boards) == 1 and boards[0]["token"] == "firm0" and [j["u"] for j in jobs] == ["https://x/firm0/old"]
+    jobs, boards, _ = _run_net(monkeypatch, tmp_path, _Net({**LIVE, "firm0": []}), _was(), seeds=seeds)
+    assert boards == [] and jobs == []  # it answered with nothing, so the hint is not kept
+
+
+def test_part_of_a_list_failing_keeps_the_missing_jobs(monkeypatch, tmp_path):
+    def pages(url, **kw):
+        if "offset=0" in url:
+            return {"totalFound": 200, "content": [{"id": "1", "name": "Data Analyst", "location": {"city": "London", "country": "gb"}}]}
+        raise RuntimeError("timed out")
+    monkeypatch.setattr(fj, "http_get", pages)
+    fj.clear_failures()
+    assert len(fj.sr_jobs("acme")) == 1 and fj.failures() == ["timed out"]
+    b = {"ats": "smartrecruiters", "token": "acme"}
+    key, last = ("firm0", "smartrecruiters", "acme"), _ago(0.5)
+    since = fj.track_failures([("firm0", b)], {key: "timed out"}, {key}, last)
+    assert b["partial"] == last and "failed" not in b
+    prev = {"generated": last, "jobs": [_old("firm0", "SmartRecruiters")]}
+    held, _ = fj.hold_jobs(prev, set(), [("firm0", b)], {key}, {"firm0": {"name": "Firm0 Ltd"}}, {}, [], since)
+    assert [j["u"] for j in held] == ["https://x/firm0/old"]
+
+
+def test_refused_is_a_failure_but_not_found_is_not(monkeypatch):
+    def status(code):
+        def boom(*a, **k):
+            raise fj.urllib.error.HTTPError("https://x", code, "", {}, None)
+        return boom
+    for code, failed in ((403, True), (401, True), (404, False), (410, False)):
+        monkeypatch.setattr(fj.urllib.request, "urlopen", status(code))
+        fj.clear_failures()
+        assert fj.safe_get("https://x") is None and bool(fj.failures()) is failed
+    monkeypatch.setattr(fj.urllib.request, "urlopen", status(403))
+    fj.clear_failures()
+    assert fj.safe_get("https://x", note=False) is None and fj.failures() == []
+
+
+def test_personio_second_address_is_enough(monkeypatch):
+    xml = "<workzag-jobs><position><id>1</id><name>Data Analyst</name><office>London</office></position></workzag-jobs>"
+
+    def get(url, **kw):
+        if ".de/" in url:
+            raise RuntimeError("timed out")
+        return xml
+    monkeypatch.setattr(fj, "http_get", get)
+    fj.clear_failures()
+    assert len(fj.personio_jobs("acme")) == 1 and fj.failures() == []

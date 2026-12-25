@@ -78,6 +78,8 @@ def job_items(jobs: list[dict], rules: dict, co_link: dict | None = None, up: st
                 bits.append("posted " + datetime.strptime(posted, "%Y-%m-%d").strftime("%-d %b %Y"))
             except ValueError:
                 pass
+        if j.get("nr"):  # kept from an earlier refresh, see hold_jobs() in fetch_jobs.py
+            bits.append("not refreshed since " + datetime.fromisoformat(j["nr"]).strftime("%-d %b"))
         meta = e(" · ".join(b for b in bits if b))
         items.append(f'<li><a href="{e(j.get("u"))}" rel="nofollow noopener" target="_blank">{e(j.get("t"))}</a>'
                      f'<div class="m">{co + " · " if co else ""}{meta}</div></li>')

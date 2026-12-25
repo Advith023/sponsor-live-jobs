@@ -305,6 +305,7 @@
     if (j._dup) add(`${j._dup + 1} openings like this`, "tag info");
     const when = ago(j.p);
     add(when, when === "Today" || when === "Yesterday" ? "new" : "");
+    if (j.nr) add("Not refreshed since " + new Date(j.nr).toLocaleDateString("en-GB", { day: "numeric", month: "short" }), "tag info");
     if (j.r) add("Remote-friendly", "tag");
     if (j.ty) add(j.ty, "tag");
     if (j.s) add(j.s, "tag");

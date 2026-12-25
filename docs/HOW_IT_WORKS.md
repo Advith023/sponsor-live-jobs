@@ -179,7 +179,7 @@ Every decision is saved to `data/title_rules.json` in the repository and applies
 1. **No server, no database, no cost.** Everything runs on GitHub Actions and GitHub Pages. The data is two JSON files. That keeps it free, fast and hard to break.
 2. **Only verifiable claims.** A job is shown only if it is live on the employer's own system today and the employer is on the register. The site says "holds a sponsor licence", never "will sponsor you".
 3. **Privacy by design.** CVs and application records never leave the visitor's device. Suggestions and feedback are anonymous, so no personal data is collected.
-4. **Fail safe.** Every network call can fail without breaking the run. A board that returns nothing three times in a row is dropped. Tests run before every refresh.
+4. **Fail safe.** Every network call can fail without breaking the run. A board that answers with no jobs three times in a row is dropped. A board that can't be reached is not treated as empty: its last jobs stay for up to 3 days, labelled "Not refreshed since" with the date, and it is retried for 14 days. Tests run before every refresh.
 5. **Be a good citizen.** Public endpoints only, a clear user agent, `robots.txt` respected on ordinary websites, and polite request rates.
 
 ### The data model
