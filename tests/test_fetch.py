@@ -490,3 +490,25 @@ def test_every_employer_rule_has_a_reason_label_on_the_site():
     why = app.split("const WHY = {")[1].split("}")[0]
     assert apply_rules.load_employers()["vgroup international"] == "sea"
     assert all(f"{code}:" in why for code in apply_rules.load_employers().values())
+
+
+def test_dealt_with_reports_leave_the_review_list(monkeypatch, tmp_path):
+    import apply_rules
+    done = "Report role: Data Analyst | Firm A | https://x/1"
+    new = "Report role: Chef | Firm B | https://x/2"
+    rules = tmp_path / "rules.json"
+    rules.write_text(json.dumps({"handled": {f"12/8/2026 18:21:59|{done}": {"action": "hide"}}}))
+    handled = apply_rules.load_handled(rules)
+    monkeypatch.setattr(fj.apply_rules, "load_handled", lambda *a: handled)
+    monkeypatch.setattr(fj, "sheet_csv_url", lambda u: "sheet")
+    monkeypatch.setattr(fj, "safe_text", lambda *a: f'1/1/2027,"{done}"\n1/1/2027,"{new}"\n')
+    assert fj.load_reports() == [("Chef", "Firm B")]
+
+
+def test_employers_with_a_rule_stay_out_of_the_review_list():
+    def firm(c):
+        return ([{"t": "Cleaner", "c": c, "sp": c, "el": "u"} for _ in range(5)]
+                + [{"t": "Data Engineer", "c": c, "sp": c, "el": "e"} for _ in range(5)]
+                + [{"t": f"{c} Coordinator", "c": c, "sp": c}])
+    _, review = fj.eligibility.quality_pass(firm("Alpha") + firm("Beta"), settled={"alpha"})
+    assert [r["company"] for r in review] == ["Beta"]
