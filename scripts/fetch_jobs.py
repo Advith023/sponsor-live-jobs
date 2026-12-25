@@ -1147,16 +1147,24 @@ def load_suggestions() -> list[tuple[str, str]]:
                     out += [(company, l) for l in links[:3]]
         except Exception as e:
             print(f"  could not read suggestion issues: {e}", file=sys.stderr)
-    csv_url = SUGGESTIONS_CSV_URL or site_config().get("suggestionsCsvUrl", "")
-    csv_url = sheet_csv_url(csv_url)
-    if csv_url:
-        text = safe_text(csv_url) or ""
-        for row in csv.reader(io.StringIO(text)):
-            links = [c for c in row if re.match(r"https?://", c.strip())]
-            names = [c for c in row if c.strip() and not re.match(r"https?://", c.strip()) and not re.match(r"\d{1,2}/\d{1,2}/\d{2,4}", c.strip())]
-            if links and names:
-                out.append((names[0].strip(), links[0].strip()))  # company is the first text answer
+    for row in sheet_rows():
+        links = [c for c in row if re.match(r"https?://", c.strip())]
+        names = [c for c in row if c.strip() and not re.match(r"https?://", c.strip()) and not re.match(r"\d{1,2}/\d{1,2}/\d{2,4}", c.strip())]
+        if links and names:
+            out.append((names[0].strip(), links[0].strip()))  # company is the first text answer
     return out
+
+
+def sheet_rows() -> list[list[str]]:
+    """The form's responses, read through the private link in the SUGGESTIONS_CSV_URL secret.
+    Never put that link in the repository or in site/: everything there is public."""
+    if not SUGGESTIONS_CSV_URL:
+        return []
+    text = safe_text(SUGGESTIONS_CSV_URL) or ""
+    if "," not in text or text.lstrip().startswith("<"):  # refused, or a web page instead of the responses
+        print("::warning::Couldn't read the form responses. Check the SUGGESTIONS_CSV_URL secret.")
+        return []
+    return list(csv.reader(io.StringIO(text)))
 
 
 def load_reports() -> list[tuple[str, str]]:
@@ -1165,34 +1173,13 @@ def load_reports() -> list[tuple[str, str]]:
     Reports already hidden or ignored in the control centre are left out: that job has been
     dealt with, so its title doesn't need a decision for every company."""
     handled = apply_rules.load_handled()
-    csv_url = sheet_csv_url(SUGGESTIONS_CSV_URL or site_config().get("suggestionsCsvUrl", ""))
     out = []
-    if csv_url:
-        for row in csv.reader(io.StringIO(safe_text(csv_url) or "")):
-            for c in row:
-                m = re.match(r"\s*Report role:\s*(.+?)\s*\|\s*(.+?)\s*(\||$)", c)
-                if m and c.strip() not in handled:
-                    out.append((m.group(1), m.group(2)))
+    for row in sheet_rows():
+        for c in row:
+            m = re.match(r"\s*Report role:\s*(.+?)\s*\|\s*(.+?)\s*(\||$)", c)
+            if m and c.strip() not in handled:
+                out.append((m.group(1), m.group(2)))
     return out
-
-
-def sheet_csv_url(url: str) -> str:
-    """Accept a Google Sheet 'Publish to web' link in either format and return the CSV version."""
-    if not url or "docs.google.com/spreadsheets" not in url:
-        return url
-    url = re.sub(r"/pubhtml(\?|$)", r"/pub\1", url)
-    if "output=csv" not in url:
-        url = re.sub(r"[?&]output=\w+", "", url)
-        url += ("&" if "?" in url else "?") + "output=csv"
-    return url
-
-
-def site_config() -> dict:
-    try:
-        t = (ROOT / "site" / "config.js").read_text()
-        return json.loads(t[t.index("{"):t.rindex("}") + 1])
-    except Exception:
-        return {}
 
 
 def closest_sponsors(name: str, sponsors: dict, n: int = 3) -> list[str]:

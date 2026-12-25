@@ -485,20 +485,25 @@
     if (cell || row.length) { row.push(cell); rows.push(row); }
     return rows;
   }
-  const sheetCsvUrl = (url) => {
-    if (!url || !/docs\.google\.com\/spreadsheets/.test(url)) return url;
-    url = url.replace(/\/pubhtml(\?|$)/, "/pub$1");
-    if (!/output=csv/.test(url)) url = url.replace(/[?&]output=\w+/, "") + (url.includes("?") ? "&" : "?") + "output=csv";
-    return url;
+  // Private link to the form responses. Kept in this browser only, never in site/config.js, which is public.
+  const SHEET_KEY = "sponsorlive-sheet-link";
+  $("sheetSave").onclick = async () => {
+    const url = $("sheetLink").value.trim();
+    if (!/^https:\/\/script\.google\.com\/macros\/s\/.+\/exec\?key=.+/.test(url)) { $("sheetMsg").textContent = "That should start with https://script.google.com/macros/s/ and end with ?key= and your key."; return; }
+    localStorage.setItem(SHEET_KEY, url); $("sheetLink").value = ""; $("sheetMsg").textContent = "Saved on this device. Loading…";
+    await loadSuggestions();
+    $("sheetMsg").textContent = $("sheetSetup").open ? "Saved, but the responses couldn't be read. Check the link and key." : "Saved on this device.";
   };
   const isLink = (c) => /^https?:\/\//i.test((c || "").trim());
   const isDate = (c) => /^\d{1,2}\/\d{1,2}\/\d{2,4}/.test((c || "").trim());
 
   async function sheetRows() {
-    const url = configData && configData.suggestionsCsvUrl;
+    const url = localStorage.getItem(SHEET_KEY);
+    $("sheetSetup").open = !url;
     if (!url) return null;
-    const text = await (await fetch(sheetCsvUrl(url), { cache: "no-store" })).text();
-    if (/^\s*</.test(text)) throw new Error("The sheet link gives a web page, not CSV. Re-publish it as Comma-separated values (.csv).");
+    let text = "";
+    try { text = await (await fetch(url, { cache: "no-store" })).text(); } catch {}
+    if (!text.includes(",") || /^\s*</.test(text)) { $("sheetSetup").open = true; throw new Error("Couldn't read the form responses. Check the private link under Feedback from visitors."); }
     const rows = parseCsv(text);
     const head = (rows.shift() || []).map((h) => h.trim().toLowerCase());
     return { rows, head };
@@ -506,7 +511,7 @@
 
   function renderFeedback(sheet) {
     const body = $("fbs"); body.replaceChildren();
-    if (!sheet) { $("fbCount").textContent = "Set up the form in Site settings"; return; }
+    if (!sheet) { $("fbCount").textContent = "Private link not set up on this device"; return; }
     const fi = sheet.head.findIndex((h) => /feedback/.test(h));
     const ri = sheet.head.findIndex((h) => /rating/.test(h));
     const hidden = new Set(JSON.parse(localStorage.getItem("sponsorlive-hidden-feedback") || "[]"));
@@ -636,8 +641,8 @@
     const form = e.target, msg = $("setMsg");
     const next = { ...configData };
     for (const el2 of form.elements) if (el2.name) next[el2.name] = el2.value.trim();
-    next.suggestionsCsvUrl = sheetCsvUrl(next.suggestionsCsvUrl);
-    for (const k of ["alertFormAction", "featureContactUrl", "suggestEndpoint", "suggestGoogleFormPrefill", "suggestionsCsvUrl"])
+    delete next.suggestionsCsvUrl;  // this file is public, so the responses link must never be saved here
+    for (const k of ["alertFormAction", "featureContactUrl", "suggestEndpoint", "suggestGoogleFormPrefill"])
       if (next[k] && !/^(https:\/\/|mailto:)/i.test(next[k])) { msg.textContent = "Links must start with https:// (or mailto: for the contact link)."; return; }
     msg.textContent = "Publishing…";
     try {

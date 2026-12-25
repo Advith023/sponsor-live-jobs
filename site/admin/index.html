@@ -140,6 +140,22 @@
     <section class="card" id="sec-feedback">
       <div class="bar"><h2>Feedback from visitors</h2><span id="fbCount" class="muted"></span></div>
       <p class="muted">Anonymous notes sent from the site's "Feedback" button. Hiding one only hides it on this device.</p>
+      <details id="sheetSetup">
+        <summary>Private link to the form responses</summary>
+        <div class="row">
+          <label>Private link <input id="sheetLink" type="password" autocomplete="off" placeholder="https://script.google.com/macros/s/…/exec?key=…"></label>
+          <button id="sheetSave" class="primary" type="button">Save on this device</button>
+          <span id="sheetMsg" class="muted small" role="status"></span>
+        </div>
+        <ol>
+          <li>Open the responses sheet and choose <b>Extensions</b>, <b>Apps Script</b>. Replace what's there with <a href="https://github.com/Advith023/sponsor-live-jobs/blob/main/docs/private-sheet.gs" target="_blank" rel="noopener">this script</a> and save.</li>
+          <li>Pick <b>makeLink</b> at the top, click <b>Run</b> and allow access. The log shows your key.</li>
+          <li>Click <b>Deploy</b>, <b>New deployment</b>, type <b>Web app</b>. Execute as <b>Me</b>, access <b>Anyone</b>. Without the key it only answers "Not allowed".</li>
+          <li>Copy the web app link, add the <b>?key=…</b> part to the end, and paste it above.</li>
+          <li>For the twice-daily refresh, save the same link in GitHub: <b>Settings</b>, <b>Secrets and variables</b>, <b>Actions</b>, <b>New repository secret</b>, named <b>SUGGESTIONS_CSV_URL</b>.</li>
+          <li>In the sheet, choose <b>File</b>, <b>Share</b>, <b>Publish to web</b> and check that publishing is stopped.</li>
+        </ol>
+      </details>
       <table class="tbl"><thead><tr><th>Sent</th><th>Feedback</th><th></th></tr></thead><tbody id="fbs"></tbody></table>
     </section>
 
@@ -157,7 +173,6 @@
         <label>Job alerts form link (leave empty to hide)<input name="alertFormAction" type="url" placeholder="https://formspree.io/f/…"></label>
         <label>"Feature a role" contact link (leave empty to hide)<input name="featureContactUrl" placeholder="mailto:you@example.com or https://…"></label>
         <label class="wide">Google Form pre-filled link (suggestions and feedback) (see "Set up the suggestion form" below)<input name="suggestGoogleFormPrefill" type="url" placeholder="https://docs.google.com/forms/d/e/…/viewform?usp=pp_url&entry.…=COMPANY&entry.…=LINK&entry.…=FEEDBACK"></label>
-        <label class="wide">Suggestions sheet, published as CSV<input name="suggestionsCsvUrl" type="url" placeholder="https://docs.google.com/spreadsheets/d/e/…/pub?output=csv"></label>
         <input type="hidden" name="suggestEndpoint">
         <div class="wide row"><button class="primary">Save and publish</button><span id="setMsg" role="status"></span></div>
       </form>
@@ -168,7 +183,7 @@
           <li>Add four questions, in this order: <b>Company name</b> (Short answer), <b>Careers page link</b> (Short answer), <b>Feedback</b> (Paragraph) and <b>Rating</b> (Rating, 1 to 5). Leave all three <b>not required</b>, and in <b>Settings</b> make sure <b>Collect email addresses</b> is off.</li>
           <li>Click the <b>⋮</b> menu (top right), then <b>Get pre-filled link</b>. Type <b>COMPANY</b>, <b>LINK</b> and <b>FEEDBACK</b> in the first three answers, click <b>Get link</b>, then <b>Copy link</b>. Paste it in the first box above and add <b>&amp;entry.NUMBER=RATING</b> for the rating question (or ask for help finding its number).</li>
           <li>In the form's <b>Responses</b> tab, click <b>Link to Sheets</b> and create a new sheet.</li>
-          <li>In that sheet: <b>File</b>, <b>Share</b>, <b>Publish to web</b>. Choose the responses tab and <b>Comma-separated values (.csv)</b>, click <b>Publish</b>, and copy the link. Paste it in the second box above.</li>
+          <li>Don't share that sheet or use Publish to web. Set up the private link under <b>Feedback from visitors</b> instead.</li>
           <li>Click <b>Save and publish</b>. The site's "Missing a company?" box now sends to your form, and every refresh reads the sheet.</li>
         </ol>
       </details>
