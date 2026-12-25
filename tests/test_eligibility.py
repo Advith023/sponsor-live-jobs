@@ -173,3 +173,39 @@ def test_site_card_and_careangel_titles_are_below_skill_level():
     index = el.build_index(el.load())
     assert el.classify("Labourer CSCS", index)[0] == "u"
     assert el.classify("Live In CareAngel - Haywards Heath", index)[0] == "u"
+
+
+# ---- the shortage list changes on 1 January 2027 (HC 791)
+from datetime import date  # noqa: E402
+
+DEC, JAN = date(2026, 12, 31), date(2027, 1, 1)
+OLD_TSL = sorted(el.TSL_LEFT | {"3112", "3113", "3114", "3116", "3120", "3133", "3512", "3544", "5213", "5214", "5223",
+                                "5235", "5241", "5242", "5249", "5315", "5319", "5322", "5323", "5330"})
+
+
+def test_shortage_list_sizes():
+    assert (len(OLD_TSL), len(el.TSL_LEFT), len(set(el.TSL_2027))) == (52, 32, 28)
+    assert not el.TSL_LEFT & set(el.TSL_2027)
+
+
+def test_2027_list_takes_over_on_1_january_only():
+    assert el.current_tsl(OLD_TSL, DEC) == OLD_TSL
+    assert el.current_tsl(OLD_TSL, JAN) == el.TSL_2027
+    newer = [c for c in el.TSL_2027 if c != "8113"] + ["1243"]
+    assert el.current_tsl(newer, JAN) == sorted(newer)     # a newer list on GOV.UK always wins
+
+
+def test_labels_before_and_after_1_january():
+    d = {**el.load(), "tsl": OLD_TSL}
+    before, after = el.build_index(d, DEC), el.build_index(d, JAN)
+    for title, b, a in [("Data Analyst", "s", "s"), ("Recruiter", "s", "u"), ("Carpenter", "u", "s"),
+                        ("Overhead Line Worker", "s", "s"), ("Fence Erector", "s", "u"), ("Software Engineer", "e", "e")]:
+        assert (el.classify(title, before)[0], el.classify(title, after)[0]) == (b, a), title
+
+
+def test_refresh_accepts_a_28_code_list(tmp_path, monkeypatch):
+    occ = {str(c): {"n": "x", "t": [], "g": ["eligible" if c < 1200 else "not_eligible"]} for c in range(1000, 1400)}
+    monkeypatch.setattr(el, "parse_appendix", lambda h: occ)
+    monkeypatch.setattr(el, "parse_tsl", lambda h: sorted(el.TSL_2027))
+    out = el.refresh(lambda url, as_json=False: "page", tmp_path / "occ.json")
+    assert out["tsl"] == sorted(el.TSL_2027)

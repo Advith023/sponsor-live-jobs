@@ -25,7 +25,7 @@ from __future__ import annotations
 
 import json
 import re
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from html.parser import HTMLParser
 from pathlib import Path
 
@@ -46,7 +46,19 @@ TABLE_GROUPS = {
     "6": "not_eligible",
 }
 MIN_CODES = 300      # sanity checks before a fresh parse replaces the snapshot
-MIN_TSL = 30
+MIN_TSL = 20         # 52 codes in 2026, 28 from 1 January 2027
+
+# The Temporary Shortage List from 1 January 2027 to 31 July 2028: Appendix Temporary Shortage
+# List, Statement of Changes HC 791 (10 December 2026). Used if the GOV.UK page is still the
+# 2026 list, or has moved, after that date. A newer list on the page is always used instead.
+TSL_2027_FROM = date(2027, 1, 1)
+TSL_2027 = """3112 3113 3114 3116 3120 3133 3512 3544 5211 5212 5213 5214 5221 5223 5235 5241 5242
+5249 5313 5314 5315 5316 5319 5321 5322 5323 5330 8113""".split()
+TSL_LEFT = set("""1243 1258 3111 3115 3131 3132 3412 3414 3417 3422 3429 3520 3532 3533 3541 3549 3552
+3554 3571 3573 4121 4122 4129 4132 5225 5231 5232 5233 5244 5245 5311 8133""".split())
+# On the 2027 list for these jobs only, not the whole occupation
+TSL_2027_ONLY = {"5249": re.compile(r"\boverhead line|\bline(s)?(man|men|worker|person)", re.I),
+                 "5319": re.compile(r"curtain wall|building envelope", re.I)}
 
 
 # --------------------------------------------------------------------------
@@ -143,12 +155,24 @@ def parse_tsl(html: str) -> list:
     return sorted(codes)
 
 
+def current_tsl(codes, today: date | None = None) -> list:
+    """The shortage list in force today. Swaps the 2026 list for the 2027 one from 1 January 2027."""
+    today = today or datetime.now(timezone.utc).date()
+    if today >= TSL_2027_FROM and len(TSL_LEFT & set(codes)) * 2 >= len(TSL_LEFT):
+        return list(TSL_2027)
+    return sorted(codes)
+
+
 def refresh(http_get, path: Path = SNAPSHOT) -> dict:
     """Fetch both pages and update the snapshot. Keeps the old one on failure."""
     old = load(path)
     try:
         occ = parse_appendix(http_get(APPENDIX_URL, as_json=False) or "")
         tsl = parse_tsl(http_get(TSL_URL, as_json=False) or "")
+        if len(tsl) < MIN_TSL and datetime.now(timezone.utc).date() >= TSL_2027_FROM:
+            print("  shortage list page not readable, using the built-in 2027 list")
+            tsl = list(TSL_2027)
+        tsl = current_tsl(tsl)
         groups = [g for o in occ.values() for g in o["g"]]
         if (len(occ) < MIN_CODES or len(tsl) < MIN_TSL
                 or groups.count("eligible") < 100 or groups.count("not_eligible") < 50):
@@ -276,14 +300,6 @@ EXTRA = {
         "receptionist", "administrative assistant", "admin assistant", "office administrator",
         "administration assistant", "security officer", "security guard", "door supervisor",
     ],
-    "s": [
-        "data analyst", "business intelligence analyst", "bi analyst", "insight analyst",
-        "insights analyst", "reporting analyst", "mi analyst", "recruiter",
-        "talent acquisition partner", "talent acquisition specialist",
-        "talent acquisition advisor", "recruitment consultant", "recruitment advisor",
-        "hr advisor", "hr adviser", "human resources advisor", "people advisor",
-        "sales executive", "underwriter", "copywriter", "translator", "interpreter",
-    ],
     "e": [
         "software engineer", "software developer", "backend engineer", "back end engineer",
         "frontend engineer", "front end engineer", "fullstack engineer", "full stack engineer",
@@ -380,16 +396,32 @@ def _slash_alts(t: str) -> list:
 _RANK = {"e": 3, "s": 2, "u": 1}
 
 
-def build_index(data: dict) -> dict:
+# Curated titles for shortage list occupations, by occupation code. They count as shortage
+# list roles only while that code is on the list, and as below skill level once it isn't.
+EXTRA_TSL = {
+    "3544": ["data analyst", "business intelligence analyst", "bi analyst", "insight analyst",
+             "insights analyst", "reporting analyst", "mi analyst"],
+    "3571": ["recruiter", "talent acquisition partner", "talent acquisition specialist",
+             "talent acquisition advisor", "recruitment consultant", "recruitment advisor",
+             "hr advisor", "hr adviser", "human resources advisor", "people advisor"],
+    "3552": ["sales executive"],
+    "3532": ["underwriter"],
+    "3412": ["copywriter", "translator", "interpreter"],
+}
+
+
+def build_index(data: dict, today: date | None = None) -> dict:
     """phrase tuple -> label"""
     occ = data.get("occupations") or {}
-    tsl = set(data.get("tsl") or [])
+    tsl = set(current_tsl(data.get("tsl") or [], today))
+    only = TSL_2027_ONLY if tsl == set(TSL_2027) else {}   # part of an occupation, not all of it
     index: dict = {}
     ignore = {tuple(tokens(p)) for p in IGNORE_OFFICIAL}
     for code, o in occ.items():
         g = o.get("g") or []
-        label = "e" if "eligible" in g else ("s" if code in tsl and "transitional" in g else "u")
+        label = base = "e" if "eligible" in g else ("s" if code in tsl and "transitional" in g else "u")
         for title in list(o.get("t") or []) + [o.get("n") or ""]:
+            label = "u" if code in only and base == "s" and not only[code].search(title) else base
             for v, literal in _variants(title):
                 key = tuple(tokens(v))
                 if not key or key in ignore:
@@ -405,6 +437,9 @@ def build_index(data: dict) -> dict:
     for label, phrases in EXTRA.items():   # curated phrases win over official ones
         for p in phrases:
             index[tuple(tokens(p))] = label
+    for code, phrases in EXTRA_TSL.items():
+        for p in phrases:
+            index[tuple(tokens(p))] = "s" if code in tsl or not tsl else "u"
     return index
 
 

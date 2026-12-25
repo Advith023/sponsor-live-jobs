@@ -186,7 +186,7 @@
   const tpl = $("#tpl").content;
   const REP_KEY = "sponsorlive-reported";
   const reported = () => { try { return JSON.parse(localStorage.getItem(REP_KEY) || "[]"); } catch { return []; } };
-  const TIP_S = "This type of role is on the Temporary Shortage List, which has its own conditions and runs until 31 December 2026. Check GOV.UK and ask the employer.";
+  const TIP_S = "This type of role is on the Temporary Shortage List, which has its own conditions and end dates. Check GOV.UK and ask the employer.";
   const TIP_U = "The job title matches an occupation that is below the Skilled Worker skill level, so this role is unlikely to be sponsored. This is a guide, not advice: the employer decides.";
   // ---------- sponsorship insights: public records only, each with its source
   const REG_URL = "https://www.gov.uk/government/publications/register-of-licensed-sponsors-workers";
