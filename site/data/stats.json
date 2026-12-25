@@ -1,14 +1,14 @@
 {
- "generated": "2026-12-24T19:39:38.657013+00:00",
+ "generated": "2026-12-25T12:17:16.519012+00:00",
  "sponsors": 119966,
  "sponsors_checked": 119966,
- "boards": 2430,
- "jobs": 14766,
+ "boards": 2429,
+ "jobs": 14752,
  "companies": 1353,
  "held": {},
  "quality": {
   "hidden_by_pay": 58,
-  "hidden_by_employer_profile": 399,
+  "hidden_by_employer_profile": 395,
   "review": [
    {
     "phrase": "back of house nandoca",
@@ -164,7 +164,7 @@
    },
    {
     "phrase": "kitchen team leader",
-    "jobs": 53,
+    "jobs": 52,
     "example": "Kitchen Team Leader",
     "company": "Greene King",
     "auto": true
@@ -180,7 +180,7 @@
     "phrase": "supervisor",
     "jobs": 22,
     "example": "Supervisor",
-    "company": "Aramark",
+    "company": "Belstaff International",
     "auto": true
    },
    {
@@ -223,13 +223,6 @@
     "jobs": 3,
     "example": "Front of House Assistant",
     "company": "Aramark",
-    "auto": true
-   },
-   {
-    "phrase": "uk team leader",
-    "jobs": 3,
-    "example": "UK Team Leader",
-    "company": "Mountain Warehouse",
     "auto": true
    },
    {
@@ -279,6 +272,13 @@
     "jobs": 2,
     "example": "Multi-Skilled Operative",
     "company": "Holcim",
+    "auto": true
+   },
+   {
+    "phrase": "uk team leader",
+    "jobs": 2,
+    "example": "UK Team Leader",
+    "company": "Mountain Warehouse",
     "auto": true
    },
    {
@@ -387,17 +387,17 @@
     "auto": false
    },
    {
-    "phrase": "3rd engineer",
-    "jobs": 16,
-    "example": "3rd Engineer for Crude Oil Tanker with V.MS experience (Hiring Offices: Georgia / Europe / Manila / India)",
-    "company": "vGroup International",
-    "auto": false
-   },
-   {
     "phrase": "general manager",
     "jobs": 15,
     "example": "General Manager - The Wild Rabbit & Daylesford Cottages",
     "company": "Bamford Collection",
+    "auto": false
+   },
+   {
+    "phrase": "3rd engineer",
+    "jobs": 15,
+    "example": "3rd Engineer for Chemical Tanker (Hiring Offices: Manila / India)",
+    "company": "vGroup International",
     "auto": false
    },
    {
@@ -425,13 +425,6 @@
     "phrase": "2nd engineer",
     "jobs": 12,
     "example": "2nd Engineer for Self-Unloader \u2013 end March (Hiring Office: India)",
-    "company": "vGroup International",
-    "auto": false
-   },
-   {
-    "phrase": "chief officer",
-    "jobs": 10,
-    "example": "Chief Officer for LNG Carrier \u2013 beg March (Hiring Office: India)",
     "company": "vGroup International",
     "auto": false
    },
@@ -464,9 +457,9 @@
     "auto": false
    },
    {
-    "phrase": "electro technical officer",
+    "phrase": "chief officer",
     "jobs": 8,
-    "example": "Electro Technical Officer for LPG (Hiring Office: India)",
+    "example": "Chief Officer for LNG Carrier \u2013 beg March (Hiring Office: India)",
     "company": "vGroup International",
     "auto": false
    },
@@ -488,6 +481,13 @@
     "phrase": "wiper",
     "jobs": 7,
     "example": "Wiper for Crude Oil Tanker \u2013 end February (Hiring Office: India)",
+    "company": "vGroup International",
+    "auto": false
+   },
+   {
+    "phrase": "electro technical officer",
+    "jobs": 7,
+    "example": "Electro Technical Officer for LPG (Hiring Office: India)",
     "company": "vGroup International",
     "auto": false
    },
@@ -641,28 +641,28 @@
   ],
   "signals": {
    "ns": 297,
+   "pt": 1122,
    "hr": 348,
-   "pt": 1121,
    "tmp": 36
   },
   "build": "ss6460bf0ecc"
  },
  "eligibility": {
-  "eligible": 2681,
+  "eligible": 2676,
   "shortage_list": 269,
-  "unlikely": 4176,
+  "unlikely": 4169,
   "removed_by_owner": 8,
-  "unlabelled": 7632
+  "unlabelled": 7630
  },
  "sources": {
-  "Ashby": 1902,
+  "Ashby": 1904,
   "BambooHR": 619,
   "Breezy": 235,
   "Greenhouse": 3796,
   "Lever": 548,
-  "Oracle": 85,
+  "Oracle": 78,
   "Personio": 94,
-  "Pinpoint": 1464,
+  "Pinpoint": 1455,
   "Recruitee": 226,
   "SmartRecruiters": 3639,
   "Teamtailor": 2035,
@@ -699,11 +699,11 @@
   "J Sainsbury Plc": {
    "sponsor": "J Sainsbury Plc",
    "boards": 1,
-   "jobs": 85
+   "jobs": 78
   },
   "JPMorgan Chase Bank": {
    "sponsor": "JPMorgan Chase Bank, National Association",
-   "boards": 1,
+   "boards": 0,
    "jobs": 0
   },
   "Kpler": {
