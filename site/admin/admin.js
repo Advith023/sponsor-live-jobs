@@ -138,6 +138,44 @@
     toast(action === "hide" ? `Saved. Jobs ending "${phrase}" leave the site in about 2 minutes.` : "Saved. This takes effect at the next refresh.");
     await loadQuality();
   }
+  // ---------- hiding: one job, or a title at every company
+  const loadJobs = async () => jobsCache || (jobsCache = (await (await fetch("../data/jobs.json", { cache: "no-store" })).json()).jobs || []);
+  // A title as words, one list per part. Close to _segments() and tokens() in scripts/eligibility.py.
+  const words = (s) => (s || "").toLowerCase().replace(/[\u2019']/g, "").replace(/&/g, " and ").replace(/\blive[- ]in\b/g, "livein").match(/[a-z0-9]+/g) || [];
+  const single = (w) => (w.length > 3 && w.endsWith("ies") ? w.slice(0, -3) + "y" : w.length > 3 && /s$/.test(w) && !/(ss|us|is)$/.test(w) ? w.slice(0, -1) : w);
+  const titleParts = (t) => (t || "").replace(/\([^)]*\)|\[[^\]]*\]/g, " ").split(/\s[-\u2013\u2014|]\s|[|,:;/]|\s[-\u2013\u2014]|[-\u2013\u2014]\s/).map((x) => ` ${words(x).map(single).join(" ")} `);
+  // Jobs on the main list whose title starts or ends with this wording
+  const jobsWithTitle = (jobs, phrase) => {
+    const p = ` ${words(phrase).map(single).join(" ")} `;
+    return p.trim() ? jobs.filter((j) => j.el !== "u" && j.el !== "x" && titleParts(j.t).some((x) => x.endsWith(p) || x.startsWith(p))) : [];
+  };
+  // Hides a title everywhere, so say what will go and ask first
+  async function hideTitle(phrase) {
+    if (!phrase) return alert("Type the title first.");
+    const hits = jobsWithTitle(await loadJobs(), phrase);
+    const firms = [...new Set(hits.map((j) => j.c))];
+    const examples = hits.filter((j, i) => hits.findIndex((o) => o.c === j.c) === i).slice(0, 5).map((j) => `- ${j.t} (${j.c})`).join("\n");
+    const what = hits.length
+      ? `This hides about ${fmt(hits.length)} ${hits.length === 1 ? "job" : "jobs"} at ${fmt(firms.length)} ${firms.length === 1 ? "company" : "companies"}, including:\n${examples}`
+      : "No job on the main list has this title now, but future ones would be hidden.";
+    if (!confirm(`Hide "${phrase}" at ALL companies?\n\n${what}\n\nTo hide just one job, press Cancel, search for it under Quality check and choose "Hide this job only".`)) return;
+    await decide(phrase, "hide");
+  }
+  // Hides exactly one job, matched by its apply link
+  async function hideOne(j) {
+    const r = await readRules();
+    const key = "manual|" + j.u;
+    if (!r.hide_jobs.some((o) => o.key === key)) r.hide_jobs.push({ u: j.u, t: j.t, c: j.c, key });
+    await writeRules(`Hide role "${j.t}" at ${j.c}`);
+    j.el = "x"; toast("Saved. This job leaves the site in about 2 minutes.");
+  }
+  async function unhideOne(o) {
+    const r = await readRules();
+    r.hide_jobs = r.hide_jobs.filter((x) => x.key !== o.key);
+    await writeRules(`Undo hiding role "${o.t}" at ${o.c}`);
+    jobsCache = null; toast("Undone. The job is back on the site in about 2 minutes, if it's still open.");
+    await loadQuality();
+  }
   // The part of a job title that names the role: "Beauty Expert - Stroud" -> "Beauty Expert"
   const titlePhrase = (t, company) => {
     const segs = (t || "").replace(/\([^)]*\)|\[[^\]]*\]/g, " ").split(/\s[-\u2013\u2014|]\s|[|,:;]|\s[-\u2013\u2014]|[-\u2013\u2014]\s/).map((x) => x.split("/")[0].trim()).filter(Boolean);
@@ -215,11 +253,7 @@
           const link = Object.assign(el("a", j.t), { href: j.u, target: "_blank", rel: "noopener" });
           const tr = row([link, j.c, j.ty || "", null]);
           tr.lastChild.append(btn("Hide", async () => {
-            const r = await readRules(); r.hide_jobs = r.hide_jobs || [];
-            const key = "manual|" + j.u;
-            if (!r.hide_jobs.some((o) => o.key === key)) r.hide_jobs.push({ u: j.u, t: j.t, c: j.c, key });
-            await writeRules(`Hide role "${j.t}" at ${j.c}`);
-            j.el = "x"; tr.remove(); toast("Saved. This job leaves the site in about 2 minutes.");
+            await hideOne(j); tr.remove(); loadQuality();
           }, "small"));
           body.append(tr);
         });
@@ -305,7 +339,7 @@
     const out = $("qSearchRows"); out.replaceChildren();
     if (!q) { $("qSearchMsg").textContent = ""; return; }
     $("qSearchMsg").textContent = "Searching…";
-    if (!jobsCache) jobsCache = (await (await fetch("../data/jobs.json", { cache: "no-store" })).json()).jobs || [];
+    await loadJobs();
     const d = await readRules();
     const ql = q.toLowerCase();
     const hits = jobsCache.filter((j) => j.u === q || j.t.toLowerCase().includes(ql) || (/^https?:/.test(q) && j.u.startsWith(q)));
@@ -318,7 +352,8 @@
       if (pending === "show" && j.el === "u") st.append(" ", tag("Shown from next refresh", "warn"));
       const inp = phraseInput(titlePhrase(j.t, j.c));
       const act = el("span");
-      act.append(inp, " ", btn("Hide title", () => decide(inp.value.trim(), "hide").then(searchJobs), "small"), " ",
+      if (j.el !== "x") act.append(btn("Hide this job only", () => hideOne(j).then(loadQuality).then(searchJobs), "small primary"), " ");
+      act.append(inp, " ", btn("Hide at all companies", () => hideTitle(inp.value.trim()).then(searchJobs), "small"), " ",
         btn("Keep title", () => decide(inp.value.trim(), "show").then(searchJobs), "small"));
       body2(out, [st, Object.assign(el("a", j.t), { href: j.u, target: "_blank", rel: "noopener" }), j.c, act]);
     }
@@ -335,13 +370,17 @@
     const decided = new Set([...d.hide, ...d.show]);
     (q.review || []).filter((r) => !decided.has(r.phrase)).forEach((r) => {
       const act = el("span");
-      act.append(btn("Hide", () => decide(r.phrase, "hide"), "small"), " ", btn("Keep", () => decide(r.phrase, "show"), "small"));
+      act.append(btn("See jobs", () => { $("qSearch").value = r.phrase; $("qSearch").scrollIntoView({ block: "center" }); return searchJobs(); }, "small"), " ",
+        btn("Hide at all companies", () => hideTitle(r.phrase), "small"), " ", btn("Keep", () => decide(r.phrase, "show"), "small"));
       body.append(row([r.reported ? tag(`Reported ×${r.reported}`, "bad") : r.auto ? tag("Auto-hidden", "warn") : tag("Shown", "ok"), r.phrase, fmt(r.jobs), `${r.example} (${r.company})`, act]));
     });
     if (!body.children.length) body.append(row(["", "Nothing to review. New titles appear here after each refresh.", "", "", ""]));
     const rules = $("qRules"); rules.replaceChildren();
     [...d.hide.map((p) => [p, "hide"]), ...d.show.map((p) => [p, "show"])].forEach(([p, a]) => {
-      rules.append(row([a === "hide" ? tag("Hidden", "bad") : tag("Kept", "ok"), p, btn("Undo", () => decide(p, "clear"), "small")]));
+      rules.append(row([a === "hide" ? tag("Hidden at all companies", "bad") : tag("Kept", "ok"), p, btn("Undo", () => decide(p, "clear"), "small")]));
+    });
+    d.hide_jobs.filter((o) => (o.key || "").startsWith("manual|")).forEach((o) => {
+      rules.append(row([tag("One job hidden", "bad"), `${o.t} (${o.c})`, btn("Undo", () => unhideOne(o), "small")]));
     });
   }
 
