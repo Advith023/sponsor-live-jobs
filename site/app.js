@@ -449,6 +449,7 @@
       state.sort = "match";
       syncControls();
       apply();
+      if (names.length) document.dispatchEvent(new Event("cv-matched"));
     } catch (e) {
       out.textContent = "Sorry, that didn't work: " + (e.message || e);
     }
@@ -477,6 +478,65 @@
       return { action: u.origin + u.pathname.replace(/\/viewform.*$/, "/formResponse"), company, link, feedback, rating };
     } catch { return null; }
   }
+  // ---------- reviews: anonymous, sent to their own Google Form with a private responses sheet.
+  // Its pre-filled link has REVIEW, STARS, PUBLISH and USED as the answers. Nothing shows until it is set.
+  function reviewForm(prefill) {
+    try {
+      const u = new URL(prefill), f = {};
+      for (const [k, v] of u.searchParams) if (/^entry\./.test(k)) f[v.trim().toLowerCase()] = k;
+      return f.review && f.stars && f.publish && f.used ? { action: u.origin + u.pathname.replace(/\/viewform.*$/, "/formResponse"), ...f } : null;
+    } catch { return null; }
+  }
+  function setUpReviews() {
+    const rf = reviewForm(cfg.reviewFormPrefill);
+    if (!rf) return;
+    const KEY = "sponsorlive-rate-nudge", EARNED = "sponsorlive-review-earned";
+    const card = $("#rateNudge"), dlg = $("#rvDialog"), form = $("#rvForm"), msg = $("#rvMsg");
+    // Asked once per device. A visitor who already saw the older rating prompt isn't asked again.
+    const asked = () => { try { return !!localStorage.getItem(KEY); } catch { return true; } };
+    const save = () => { try { localStorage.setItem(KEY, String(Date.now())); return true; } catch { return false; } };
+    function open(stars) {
+      card.hidden = true; msg.textContent = "";
+      const pick = stars && form.querySelector(`input[name="rvStars"][value="${stars}"]`);
+      if (pick) pick.checked = true;
+      if (!dlg.open) dlg.showModal();
+      gc("review-open");
+    }
+    // Ask after use, whatever the outcome: inviting only happy visitors would be misleading
+    function ask() {
+      if (card.hidden && !asked() && !document.querySelector("dialog[open]") && save()) card.hidden = false;
+    }
+    const earn = () => { try { sessionStorage.setItem(EARNED, "1"); } catch {} };
+    const earned = () => { try { return sessionStorage.getItem(EARNED) === "1"; } catch { return false; } };
+    document.addEventListener("click", (e) => { if (e.target.closest("a.apply, a.title, a.track")) earn(); });
+    document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && earned()) ask(); });
+    window.addEventListener("pageshow", () => { if (earned()) setTimeout(ask, 3000); });  // back from the tracker
+    document.addEventListener("cv-matched", () => { earn(); setTimeout(ask, 20000); });  // time to read the matches first
+    card.querySelectorAll("[data-v]").forEach((b) => (b.onclick = () => open(b.dataset.v)));
+    $("#rateClose").onclick = () => (card.hidden = true);
+    $("#rvLink").hidden = false;
+    $("#rvLink").querySelector("a").onclick = (e) => { e.preventDefault(); open(); };
+    $("#rvCancel").onclick = () => dlg.close();
+    form.addEventListener("change", () => (msg.textContent = ""));
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const stars = (form.querySelector('input[name="rvStars"]:checked') || {}).value;
+      const text = $("#rvText").value.trim();
+      if (!stars) { msg.textContent = "Please choose a star rating first."; return; }
+      if (!$("#rvUsed").checked) { msg.textContent = "Please confirm you've used the site and have no connection to it."; return; }
+      $("#rvSend").disabled = true;
+      try {
+        const body = new URLSearchParams({ [rf.review]: text, [rf.stars]: stars, [rf.publish]: $("#rvOk").checked ? "Yes" : "No", [rf.used]: "Yes" });
+        await fetch(rf.action, { method: "POST", mode: "no-cors", body });
+        gc("review-sent"); save();
+        form.reset(); msg.textContent = "Thank you! Your review has been sent.";
+        setTimeout(() => dlg.close(), 1800);
+      } catch { msg.textContent = "Couldn't send that just now. Please try again later."; }
+      finally { $("#rvSend").disabled = false; }
+    });
+    if (new URLSearchParams(location.search).get("review") === "1") open();  // shareable link: ?review=1
+  }
+
   // ---------- anonymous feedback (only shown once the Google Form has a FEEDBACK question)
   const gfb = googleForm(cfg.suggestGoogleFormPrefill);
   if (gfb && gfb.feedback) {
@@ -490,24 +550,7 @@
     $("#fbText").required = false;
     $("#fbOpen").onclick = () => { $("#fbMsg").textContent = ""; $("#fbDialog").showModal(); };
     $("#fbCancel").onclick = () => $("#fbDialog").close();
-    // A quiet, one-off rating nudge: only after someone has opened a job and come back
-    const NUDGE = "sponsorlive-rate-nudge";
-    let openedJob = false;
-    document.addEventListener("click", (e) => { if (e.target.closest("a.apply, a.title")) openedJob = true; });
-    document.addEventListener("visibilitychange", () => {
-      if (document.visibilityState !== "visible" || !openedJob) return;
-      try { if (localStorage.getItem(NUDGE)) return; localStorage.setItem(NUDGE, String(Date.now())); } catch { return; }
-      const card = $("#rateNudge"); card.hidden = false;
-      card.querySelectorAll("[data-v]").forEach((b) => (b.onclick = () => {
-        card.hidden = true;
-        const target = document.querySelector(`#fbStars button[data-v="${b.dataset.v}"]`);
-        $("#fbMsg").textContent = ""; $("#fbDialog").showModal();
-        if (target) target.click();
-      }));
-      $("#rateClose").onclick = () => (card.hidden = true);
-    });
     $("#fbForm").addEventListener("submit", async (e) => {
-      gc("feedback-sent");
       e.preventDefault();
       const text = $("#fbText").value.trim();
       if (!text && !stars) { $("#fbMsg").textContent = "Add a rating or a comment first."; return; }
@@ -517,12 +560,14 @@
         if (text) fields[gfb.feedback] = text;
         if (stars && gfb.rating) fields[gfb.rating] = String(stars);
         await fetch(gfb.action, { method: "POST", mode: "no-cors", body: new URLSearchParams(fields) });
+        gc("feedback-sent");
         $("#fbText").value = ""; stars = 0; paint(); $("#fbMsg").textContent = "Thank you! Sent.";
         setTimeout(() => $("#fbDialog").close(), 1200);
       } catch { $("#fbMsg").textContent = "Couldn't send that just now. Please try again later."; }
       finally { $("#fbSend").disabled = false; }
     });
   }
+  setUpReviews();
   if (!googleForm(cfg.suggestGoogleFormPrefill) && !cfg.suggestEndpoint) {
     $("#suggestBtn").textContent = "Suggest via GitHub";
     $("#suggestNote").textContent = "Needs a free GitHub account for now.";

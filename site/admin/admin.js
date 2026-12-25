@@ -642,7 +642,7 @@
     const next = { ...configData };
     for (const el2 of form.elements) if (el2.name) next[el2.name] = el2.value.trim();
     delete next.suggestionsCsvUrl;  // this file is public, so the responses link must never be saved here
-    for (const k of ["alertFormAction", "featureContactUrl", "suggestEndpoint", "suggestGoogleFormPrefill"])
+    for (const k of ["alertFormAction", "featureContactUrl", "suggestEndpoint", "suggestGoogleFormPrefill", "reviewFormPrefill"])
       if (next[k] && !/^(https:\/\/|mailto:)/i.test(next[k])) { msg.textContent = "Links must start with https:// (or mailto: for the contact link)."; return; }
     msg.textContent = "Publishing…";
     try {
