@@ -110,6 +110,15 @@ select{width:100%;padding:8px;border-radius:10px;border:1px solid var(--line);ba
 #fbStars{display:flex;gap:4px;margin:4px 0 2px}
 #fbStars button{border:0;background:none;font-size:28px;line-height:1;cursor:pointer;color:#c9d2ce;padding:0 2px}
 #fbStars button.on{color:#f5a524}
+/* reviews: stars are radio buttons in reverse order, so CSS alone can fill the ones before the choice */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.rvstars{position:relative;display:flex;flex-direction:row-reverse;justify-content:flex-end;gap:2px;border:0;margin:8px 0 12px;padding:0}
+.rvstars input{position:absolute;opacity:0;pointer-events:none}
+.rvstars label{font-size:34px;line-height:1;padding:4px;cursor:pointer;color:#c9d2ce}
+.rvstars input:checked~label,.rvstars label:hover,.rvstars label:hover~label{color:#f5a524}
+.rvstars input:focus-visible+label{outline:2px solid var(--brand);border-radius:6px}
+.rvok{display:flex;gap:8px;align-items:flex-start;margin:4px 0 10px;cursor:pointer}
+.rvok input{margin-top:4px}
 /* visa fit */
 .meta .tag.info{border-color:#9cc3e6;background:#eef5fc;color:#1d4f7a}
 .meta .tag.warn{border-color:#e6c08a;background:#fdf5e9;color:#7a4b10}

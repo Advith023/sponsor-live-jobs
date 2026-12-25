@@ -166,13 +166,13 @@
 <footer class="wrap foot">
   <p><strong>Not immigration advice.</strong> Check your own eligibility on <a href="https://www.gov.uk/skilled-worker-visa" target="_blank" rel="noopener">gov.uk</a>. Jobs are refreshed daily from public company job boards; listings may close at any time.</p>
   <p>Sponsor data: <a id="regLink" href="https://www.gov.uk/government/publications/register-of-licensed-sponsors-workers" target="_blank" rel="noopener">Register of licensed sponsors: workers</a>. Contains public sector information licensed under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" target="_blank" rel="noopener">Open Government Licence v3.0</a>.</p>
-  <p><a href="about/">About</a> · <a href="company/">Employers A to Z</a> · <a href="visa-sponsorship-jobs/">Jobs by role and city</a> · <a href="hiring-now/">Hiring now</a> · <a href="tracker/">Application tracker</a> · Your CV and tracker data stay on your device; nothing is sent to us.</p>
+  <p><a href="about/">About</a> · <a href="company/">Employers A to Z</a> · <a href="visa-sponsorship-jobs/">Jobs by role and city</a> · <a href="hiring-now/">Hiring now</a> · <a href="tracker/">Application tracker</a><span id="rvLink" hidden> · <a href="?review=1">Leave a review</a></span> · Your CV and tracker data stay on your device; nothing is sent to us.</p>
   <p>Built in the open: <a href="https://github.com/Advith023/sponsor-live-jobs" target="_blank" rel="noopener">see how it works on GitHub</a>. Visits are counted anonymously with GoatCounter (no cookies, no personal data).</p>
   <p>© <span id="yr"></span> <span id="owner">Advith⁠​‌​​​​​‌​‌‌​​‌​​​‌‌‌​‌‌​​‌‌​‌​​‌​‌‌‌​‌​​​‌‌​‌​​​​​‌​​​​​​‌​​​​​‌​‌‌‌​​‌‌​‌‌​‌​​​​‌‌​‌‌‌‌​‌‌​‌​‌‌​‌‌‌‌‌​​​‌‌‌​​‌‌​‌‌‌​​‌‌​​‌‌​‌‌​​​‌‌​‌​​​​‌‌​‌‌​​​‌‌​​​​​‌‌​​​‌​​‌‌​​‌‌​​​‌‌​​​​​‌‌​​‌​‌​‌‌​​​‌‌​‌‌​​​‌‌⁠ Ashok</span></p>
 </footer>
 
-<div id="rateNudge" class="nudge" hidden role="dialog" aria-label="Rate Sponsor Scout">
-  <span>How useful was Sponsor Scout?</span>
+<div id="rateNudge" class="nudge" hidden role="dialog" aria-label="Review Sponsor Scout">
+  <span>How was Sponsor Scout for you?</span>
   <span class="nstars"><button type="button" data-v="1" aria-label="1 star">★</button><button type="button" data-v="2" aria-label="2 stars">★</button><button type="button" data-v="3" aria-label="3 stars">★</button><button type="button" data-v="4" aria-label="4 stars">★</button><button type="button" data-v="5" aria-label="5 stars">★</button></span>
   <button type="button" id="rateClose" class="nclose" aria-label="Close">×</button>
 </div>
@@ -190,6 +190,21 @@
     <textarea id="fbText" rows="5" maxlength="1500" placeholder="What's missing, confusing or broken? (optional)"></textarea>
     <div class="fbacts"><button type="button" class="link" id="fbCancel">Cancel</button><button class="btn" id="fbSend">Send</button></div>
     <p id="fbMsg" class="small" role="status"></p>
+  </form>
+</dialog>
+
+<dialog id="rvDialog" class="fbdlg" aria-labelledby="rvTitle">
+  <form id="rvForm" method="dialog">
+    <h3 id="rvTitle">How was Sponsor Scout for you?</h3>
+    <p class="small">Good or bad, an honest review helps other job seekers and shows what to fix.</p>
+    <fieldset class="rvstars"><legend class="sr">Your rating out of 5</legend><input type="radio" name="rvStars" id="rv5" value="5"><label for="rv5" title="5 stars"><span class="sr">5 stars</span><span aria-hidden="true">★</span></label><input type="radio" name="rvStars" id="rv4" value="4"><label for="rv4" title="4 stars"><span class="sr">4 stars</span><span aria-hidden="true">★</span></label><input type="radio" name="rvStars" id="rv3" value="3"><label for="rv3" title="3 stars"><span class="sr">3 stars</span><span aria-hidden="true">★</span></label><input type="radio" name="rvStars" id="rv2" value="2"><label for="rv2" title="2 stars"><span class="sr">2 stars</span><span aria-hidden="true">★</span></label><input type="radio" name="rvStars" id="rv1" value="1"><label for="rv1" title="1 star"><span class="sr">1 star</span><span aria-hidden="true">★</span></label></fieldset>
+    <label class="small" for="rvText">How has Sponsor Scout helped your job search, or not?</label>
+    <textarea id="rvText" rows="4" maxlength="600"></textarea>
+    <label class="rvok"><input type="checkbox" id="rvOk"> <span>You can publish this anonymously on Sponsor Scout.</span></label>
+    <label class="rvok"><input type="checkbox" id="rvUsed"> <span>I've used the site myself, and I have no connection to it.</span></label>
+    <p class="small">Please leave out names, contact details and anything about your visa status.</p>
+    <div class="fbacts"><button type="button" class="link" id="rvCancel">Not now</button><button class="btn" id="rvSend">Send review</button></div>
+    <p id="rvMsg" class="small" role="status"></p>
   </form>
 </dialog>
 

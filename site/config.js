@@ -10,5 +10,6 @@ window.SPONSORLIVE_CONFIG = {
   "featureContactUrl": "",
   "suggestEndpoint": "",
   "githubRepo": "Advith023/sponsor-live-jobs",
+  "reviewFormPrefill": "https://docs.google.com/forms/d/e/1FAIpQLSfKhiPzhtlqg8270bJUW6EJqre4mkBMZAWZ1nH9sKjSTkr6-A/viewform?usp=pp_url&entry.1699224814=REVIEW&entry.222213118=STARS&entry.1898733960=PUBLISH&entry.1571916981=USED",
   "suggestGoogleFormPrefill": "https://docs.google.com/forms/d/e/1FAIpQLSczC3XRJowUfsR_Y3cks59gPQpH8kd0xMVxXpVWke85iqehUg/viewform?usp=pp_url&entry.505698376=COMPANY&entry.1476431749=LINK&entry.320662032=FEEDBACK&entry.1558330735=RATING"
 };
