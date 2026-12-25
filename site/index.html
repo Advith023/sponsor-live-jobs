@@ -180,6 +180,7 @@
 <dialog id="fbDialog" class="fbdlg">
   <form id="fbForm" method="dialog">
     <h3>How can we make this better?</h3>
+    <p class="small" id="fbReview" hidden>Used Sponsor Scout? <button type="button" class="link">Leave a review, good or bad.</button></p>
     <p class="small">Anonymous. Please don't include your name or contact details.</p>
     <div id="fbStarsRow" hidden>
       <span class="small">How useful is Sponsor Scout?</span>
@@ -195,7 +196,7 @@
 
 <dialog id="rvDialog" class="fbdlg" aria-labelledby="rvTitle">
   <form id="rvForm" method="dialog">
-    <h3 id="rvTitle">How was Sponsor Scout for you?</h3>
+    <h3 id="rvTitle" tabindex="-1" autofocus>How was Sponsor Scout for you?</h3>
     <p class="small">Good or bad, an honest review helps other job seekers and shows what to fix.</p>
     <fieldset class="rvstars"><legend class="sr">Your rating out of 5</legend><input type="radio" name="rvStars" id="rv5" value="5"><label for="rv5" title="5 stars"><span class="sr">5 stars</span><span aria-hidden="true">★</span></label><input type="radio" name="rvStars" id="rv4" value="4"><label for="rv4" title="4 stars"><span class="sr">4 stars</span><span aria-hidden="true">★</span></label><input type="radio" name="rvStars" id="rv3" value="3"><label for="rv3" title="3 stars"><span class="sr">3 stars</span><span aria-hidden="true">★</span></label><input type="radio" name="rvStars" id="rv2" value="2"><label for="rv2" title="2 stars"><span class="sr">2 stars</span><span aria-hidden="true">★</span></label><input type="radio" name="rvStars" id="rv1" value="1"><label for="rv1" title="1 star"><span class="sr">1 star</span><span aria-hidden="true">★</span></label></fieldset>
     <label class="small" for="rvText">How has Sponsor Scout helped your job search, or not?</label>
