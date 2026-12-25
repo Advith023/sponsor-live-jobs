@@ -55,6 +55,16 @@ def load_employers(path: Path = RULES) -> dict[str, str]:
         return {}
 
 
+def load_handled(path: Path = RULES) -> set[str]:
+    """Text of the visitor reports already hidden or ignored in the control centre.
+    Saved as "date|Report role: title | company | url"; the date is dropped here, so
+    the same job reported again later still counts as dealt with."""
+    try:
+        return {k.partition("|")[2].strip() for k in json.loads(path.read_text()).get("handled") or {}}
+    except Exception:
+        return set()
+
+
 def auto_codes(job: dict, auto: set[str]) -> list[str]:
     """Warning signs on this job that the owner set to Always hide."""
     if not auto:

@@ -533,7 +533,7 @@ FRONTLINE_PHRASES = {("sale", "associate")}
 STORE_CHAIN_MIN = 5   # this many such adverts at one employer means a shop chain
 
 
-def quality_pass(jobs: list, min_labelled: int = 10, share: float = 0.6, reports=()):
+def quality_pass(jobs: list, min_labelled: int = 10, share: float = 0.6, reports=(), settled=()):
     """Second pass over the labelled jobs. Returns (auto_hidden, review_queue).
 
     1. Employer profile: if most of an employer's recognised roles are
@@ -542,6 +542,7 @@ def quality_pass(jobs: list, min_labelled: int = 10, share: float = 0.6, reports
        the same way, and is also hidden where one employer has five or more.
     2. Review queue: the most common titles still unlabelled at employers with
        many front-line roles, for a quick hide or keep in the control centre.
+       Employers in `settled` have an employer rule, so their titles are left out.
     """
     from collections import Counter, defaultdict
     by_emp = defaultdict(list)
@@ -573,7 +574,7 @@ def quality_pass(jobs: list, min_labelled: int = 10, share: float = 0.6, reports
                 j["el"] = "u"
                 auto[" ".join(core)] += 1
                 example.setdefault(" ".join(core), (j["t"], j["c"]))
-            elif u_share >= 0.3 and core:
+            elif u_share >= 0.3 and core and " ".join(j["c"].lower().split()) not in settled:
                 queue[" ".join(core)] += 1
                 example.setdefault(" ".join(core), (j["t"], j["c"]))
     # 3. Roles visitors reported with "Report this role" go to the top of the queue

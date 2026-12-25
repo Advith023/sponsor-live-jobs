@@ -1123,14 +1123,17 @@ def load_suggestions() -> list[tuple[str, str]]:
 
 def load_reports() -> list[tuple[str, str]]:
     """(title, company) pairs from "Report this role" clicks on the site. They
-    arrive in the Google Form's feedback answer as "Report role: title | company | url"."""
+    arrive in the Google Form's feedback answer as "Report role: title | company | url".
+    Reports already hidden or ignored in the control centre are left out: that job has been
+    dealt with, so its title doesn't need a decision for every company."""
+    handled = apply_rules.load_handled()
     csv_url = sheet_csv_url(SUGGESTIONS_CSV_URL or site_config().get("suggestionsCsvUrl", ""))
     out = []
     if csv_url:
         for row in csv.reader(io.StringIO(safe_text(csv_url) or "")):
             for c in row:
                 m = re.match(r"\s*Report role:\s*(.+?)\s*\|\s*(.+?)\s*(\||$)", c)
-                if m:
+                if m and c.strip() not in handled:
                     out.append((m.group(1), m.group(2)))
     return out
 
@@ -1442,7 +1445,7 @@ def run():
                 b.pop("empty", None)
 
     # Quality checks: employer profile rule and the review queue for the control centre
-    auto_hidden, review = eligibility.quality_pass(jobs, reports=load_reports())
+    auto_hidden, review = eligibility.quality_pass(jobs, reports=load_reports(), settled=set(apply_rules.load_employers()))
 
     # Owner decisions, after the quality pass so they don't skew its employer shares:
     # reported or individually hidden roles are removed ("x", never shown); warning signs set to
