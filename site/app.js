@@ -116,7 +116,7 @@
   }
 
   // Why a role is under "Include roles unlikely to qualify" (codes from scripts/signals.py)
-  const WHY = { skill: "Below skill level", pt: "Part-time", tmp: "Seasonal, casual or freelance", ns: "Says it can't sponsor", hr: "Low hourly pay" };
+  const WHY = { skill: "Below skill level", pt: "Part-time", tmp: "Seasonal, casual or freelance", ns: "Says it can't sponsor", hr: "Low hourly pay", sea: "Ship or offshore role" };
   const WHY_ORDER = Object.values(WHY);
   const reasons = (j) => (j.el === "u" ? (j.uw && j.uw.length ? j.uw : ["skill"]).map((c) => WHY[c] || c) : []);
 

@@ -1,11 +1,13 @@
 # Sponsor Scout by Advith Ashok (github.com/Advith023/sponsor-live-jobs). Copyright (c) 2026 Advith Ashok. All rights reserved. Not licensed for reuse; see LICENSE.
 """Apply the control centre's Hide decisions to the published jobs straight away.
 
-Three kinds of hide, both from data/title_rules.json:
+Four kinds of hide, all from data/title_rules.json:
 - "hide_jobs": roles visitors reported. Only that exact job is hidden (matched by
   its apply link), never other jobs with a similar title.
 - "hide": title wording hidden from the Quality check panel.
 - "auto_hide": warning signs (scripts/signals.py) the owner chose to always hide.
+- "employers": every role at one employer, with the reason, for example ship crew
+  jobs that are listed under a London office. Matched on the full employer name.
 
 The full refresh applies both too, but it only runs twice a day. This runs in
 seconds whenever the rules change, so a Hide shows on the site within a couple
@@ -45,6 +47,14 @@ def load_auto_hide(path: Path = RULES) -> set[str]:
         return set()
 
 
+def load_employers(path: Path = RULES) -> dict[str, str]:
+    """{employer name: reason code} for employers whose roles all go off the main list."""
+    try:
+        return {_key(k): v for k, v in (json.loads(path.read_text()).get("employers") or {}).items()}
+    except Exception:
+        return {}
+
+
 def auto_codes(job: dict, auto: set[str]) -> list[str]:
     """Warning signs on this job that the owner set to Always hide."""
     if not auto:
@@ -54,16 +64,19 @@ def auto_codes(job: dict, auto: set[str]) -> list[str]:
     return sorted(auto & found)
 
 
-def decide(job: dict, reported: list[dict], auto: set[str]) -> None:
+def decide(job: dict, reported: list[dict], auto: set[str], employers: dict[str, str] | None = None) -> None:
     """Apply the owner's decisions to one job, in place.
     Reported or individually hidden: "x", never shown on the site.
-    Warning sign set to Always hide: "u", shown only under "Include roles unlikely to
+    Warning sign set to Always hide, or an employer rule: "u", shown only under "Include roles unlikely to
     qualify", with the reasons in "uw" (a job with no "uw" is below the skill level)."""
     if is_reported(job, reported):
         job["el"] = "x"
         job.pop("uw", None)
         return
     codes = auto_codes(job, auto)
+    why = (employers or {}).get(_key(job.get("c"))) or (employers or {}).get(_key(job.get("sp")))
+    if why:
+        codes = sorted(set(codes) | {why})
     if not codes:
         return
     if job.get("el") == "u":
@@ -92,6 +105,7 @@ def main() -> int:
     index = eligibility.apply_rules({}, eligibility.load_rules())
     reported = load_reported()
     auto = load_auto_hide()
+    employers = load_employers()
     changed = 0
     for j in data.get("jobs", []):
         before = (j.get("el"), j.get("uw"))
@@ -101,7 +115,7 @@ def main() -> int:
             if "skill" not in j["uw"]:
                 j.pop("el", None)
             j.pop("uw")
-        decide(j, reported, auto)
+        decide(j, reported, auto, employers)
         if j.get("el") not in ("u", "x") and eligibility.classify(j.get("t", ""), index)[0] == "u":
             j["el"] = "u"
         if (j.get("el"), j.get("uw")) != before:
