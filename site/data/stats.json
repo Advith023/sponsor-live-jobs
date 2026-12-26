@@ -1,21 +1,12 @@
 {
- "generated": "2026-12-25T23:41:04.002091+00:00",
+ "generated": "2026-12-26T11:43:47.767442+00:00",
  "sponsors": 119966,
  "sponsors_checked": 119966,
  "boards": 2423,
- "jobs": 14750,
+ "jobs": 14763,
  "companies": 1353,
  "held": {},
- "unreachable": [
-  {
-   "sponsor": "Veracode Ltd",
-   "source": "Greenhouse",
-   "reason": "AttributeError: 'NoneType' object has no attribute 'lower'",
-   "partly": false,
-   "last_worked": "2026-12-25T19:27:31.115131+00:00",
-   "jobs_kept": 0
-  }
- ],
+ "unreachable": [],
  "quality": {
   "hidden_by_pay": 58,
   "hidden_by_employer_profile": 395,
@@ -522,22 +513,22 @@
  "eligibility": {
   "eligible": 2675,
   "shortage_list": 265,
-  "unlikely": 4396,
+  "unlikely": 4404,
   "removed_by_owner": 8,
-  "unlabelled": 7406
+  "unlabelled": 7411
  },
  "sources": {
-  "Ashby": 1904,
+  "Ashby": 1902,
   "BambooHR": 619,
   "Breezy": 235,
   "Greenhouse": 3796,
-  "Lever": 548,
-  "Oracle": 76,
+  "Lever": 549,
+  "Oracle": 84,
   "Personio": 94,
   "Pinpoint": 1455,
   "Recruitee": 226,
   "SmartRecruiters": 3639,
-  "Teamtailor": 2035,
+  "Teamtailor": 2041,
   "Workday": 123
  },
  "suggestions_unmatched": [],
@@ -571,7 +562,7 @@
   "J Sainsbury Plc": {
    "sponsor": "J Sainsbury Plc",
    "boards": 1,
-   "jobs": 76
+   "jobs": 84
   },
   "JPMorgan Chase Bank": {
    "sponsor": "JPMorgan Chase Bank, National Association",
