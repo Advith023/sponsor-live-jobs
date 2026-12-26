@@ -665,3 +665,32 @@ def test_form_responses_link_is_never_public(monkeypatch):
     for bad in ("Not allowed", "<html>a, b</html>", None):
         monkeypatch.setattr(fj, "safe_text", lambda url, bad=bad: bad)
         assert fj.sheet_rows() == []
+
+
+def test_one_blank_location_does_not_lose_the_board(monkeypatch):
+    jobs = {"jobs": [{"title": "Engineer", "location": {"name": None}, "absolute_url": "https://x/1"},
+                     {"title": "Data Analyst", "location": {"name": "London, UK"}, "absolute_url": "https://x/2"}]}
+    monkeypatch.setattr(fj, "safe_get", lambda *a, **k: jobs)
+    assert [(j["title"], j["loc"]) for j in fj.gh_jobs("acme")] == [("Engineer", ""), ("Data Analyst", "London, UK")]
+    monkeypatch.setattr(fj, "safe_get", lambda *a, **k: [{"name": "Engineer", "url": "https://x/1", "location": {"name": None}}])
+    assert fj.breezy_jobs("acme")[0]["loc"] == ""
+
+
+def test_pages_link_to_their_own_version_of_the_code(tmp_path):
+    import stamp_assets
+    (tmp_path / "about").mkdir()
+    (tmp_path / "app.js").write_text("one")
+    (tmp_path / "style.css").write_text("body{}")
+    home, about = tmp_path / "index.html", tmp_path / "about" / "index.html"
+    other = '<script src="//gc.zgo.at/count.js"></script><script src="https://x.com/a.js"></script><a href="about/">About</a>'
+    home.write_text('<script src="app.js"></script>' + other)
+    about.write_text('<link rel="stylesheet" href="../style.css"><script src="missing.js"></script>')
+    assert stamp_assets.stamp(tmp_path) == 2
+    first = home.read_text()
+    assert re.search(r'src="app\.js\?v=\w{10}"', first) and first.endswith(other)
+    assert re.search(r'href="\.\./style\.css\?v=\w{10}"', about.read_text()) and 'src="missing.js"' in about.read_text()
+    stamp_assets.stamp(tmp_path)
+    assert home.read_text() == first  # running it twice changes nothing
+    (tmp_path / "app.js").write_text("two")
+    stamp_assets.stamp(tmp_path)
+    assert home.read_text() != first and home.read_text().count("?v=") == 1
