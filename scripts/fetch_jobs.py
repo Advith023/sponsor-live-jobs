@@ -436,7 +436,7 @@ def gh_jobs(t):
     d = safe_get(f"https://boards-api.greenhouse.io/v1/boards/{t}/jobs?content=true") or {}
     out = []
     for j in d.get("jobs", []):
-        loc = (j.get("location") or {}).get("name", "")
+        loc = (j.get("location") or {}).get("name") or ""  # some adverts have a blank location
         out.append(_job(j.get("title"), loc, j.get("absolute_url"), _iso(j.get("first_published") or j.get("updated_at")),
                         "remote" in loc.lower(), desc=j.get("content")))
     return out
@@ -596,7 +596,7 @@ def breezy_jobs(t):
     out = []
     for j in d if isinstance(d, list) else []:
         locs = j.get("locations") or [j.get("location") or {}]
-        loc = " / ".join(dict.fromkeys(", ".join(x for x in [l.get("city"), (l.get("country") or {}).get("name")] if x) or l.get("name", "") for l in locs))
+        loc = " / ".join(dict.fromkeys(", ".join(x for x in [l.get("city"), (l.get("country") or {}).get("name")] if x) or l.get("name") or "" for l in locs))
         out.append(_job(j.get("name"), loc, j.get("url"), _iso(j.get("published_date")),
                         any(l.get("is_remote") for l in locs), (j.get("type") or {}).get("name"), j.get("department"), j.get("salary")))
     return out
@@ -654,7 +654,7 @@ def pinpoint_jobs(t):
         return out
     for j in d.get("data", []):
         l = j.get("location") or {}
-        loc = ", ".join(x for x in [l.get("city"), l.get("province"), l.get("country")] if x) or l.get("name", "")
+        loc = ", ".join(x for x in [l.get("city"), l.get("province"), l.get("country")] if x) or l.get("name") or ""
         out.append(_job(j.get("title"), loc, j.get("url"), None, (j.get("workplace_type") or "").lower() == "remote",
                         j.get("employment_type_text") or j.get("employment_type"), (j.get("department") or {}).get("name") if isinstance(j.get("department"), dict) else None,
                         desc=" ".join(str(j.get(k) or "") for k in ("description", "key_responsibilities", "skills_knowledge_expertise"))))
@@ -982,7 +982,7 @@ def _ld_to_job(p, page_url):
             parts.append(", ".join(x for x in [a.get("addressLocality"), a.get("addressRegion"), c] if x))
     remote = "TELECOMMUTE" in str(p.get("jobLocationType", "")).upper()
     for r in (p.get("applicantLocationRequirements") or []) if remote else []:
-        parts.append((r or {}).get("name", "") + " (Remote)")
+        parts.append(((r or {}).get("name") or "") + " (Remote)")
     org = p.get("hiringOrganization") or {}
     et = p.get("employmentType")
     return _job(p.get("title"), " / ".join(x for x in parts if x), p.get("url") or page_url, _iso(p.get("datePosted")),
