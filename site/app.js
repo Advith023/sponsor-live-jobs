@@ -403,7 +403,10 @@
 
   // ---------- CV matching (in memory only)
   // Anonymous usage counts (GoatCounter, no cookies, no personal data)
-  const gc = (path) => { try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path, event: true }); } catch {} };
+  // GoatCounter loads after this file, so events that happen first (such as opening ?review=1) wait for it
+  const gcWaiting = [];
+  const gc = (path) => { try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path, event: true }); else if (document.readyState !== "complete") gcWaiting.push(path); } catch {} };
+  window.addEventListener("load", () => gcWaiting.splice(0).forEach(gc));
   document.addEventListener("click", (e) => {
     const a = e.target.closest("a"); if (!a) return;
     if (a.matches(".apply, .title")) { gc("apply-click"); const li = a.closest(".job"); if (li) gc("apply/" + (li.dataset.co || "unknown") + "/" + (li.dataset.title || "unknown")); }
@@ -489,7 +492,7 @@
   }
   function setUpReviews() {
     const rf = reviewForm(cfg.reviewFormPrefill);
-    if (!rf) return;
+    if (!rf || !$("#rvForm")) return;
     const KEY = "sponsorlive-rate-nudge", EARNED = "sponsorlive-review-earned";
     const card = $("#rateNudge"), dlg = $("#rvDialog"), form = $("#rvForm"), msg = $("#rvMsg");
     // Asked once per device. A visitor who already saw the older rating prompt isn't asked again.
@@ -502,13 +505,21 @@
       if (!dlg.open) dlg.showModal();
       gc("review-open");
     }
+    // On small screens the prompt goes inside the job card the visitor just used, or the first one on screen
+    let used = null;
+    function place() {
+      if (!matchMedia("(max-width:860px)").matches) { if (card.closest(".job")) document.body.append(card); return; }
+      const onScreen = (li) => { const b = li.getBoundingClientRect(); return b.bottom > 80 && b.bottom < innerHeight - 80; };
+      const li = used && used.isConnected ? used : [...document.querySelectorAll("#list > .job")].find(onScreen);
+      if (li) li.append(card); else $("#cvResult").after(card);
+    }
     // Ask after use, whatever the outcome: inviting only happy visitors would be misleading
     function ask() {
-      if (card.hidden && !asked() && !document.querySelector("dialog[open]") && save()) card.hidden = false;
+      if (card.hidden && !asked() && !document.querySelector("dialog[open]") && save()) { place(); card.hidden = false; }
     }
     const earn = () => { try { sessionStorage.setItem(EARNED, "1"); } catch {} };
     const earned = () => { try { return sessionStorage.getItem(EARNED) === "1"; } catch { return false; } };
-    document.addEventListener("click", (e) => { if (e.target.closest("a.apply, a.title, a.track")) earn(); });
+    document.addEventListener("click", (e) => { const a = e.target.closest("a.apply, a.title, a.track"); if (a) { used = a.closest(".job"); earn(); } });
     document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && earned()) ask(); });
     window.addEventListener("pageshow", () => { if (earned()) setTimeout(ask, 3000); });  // back from the tracker
     document.addEventListener("cv-matched", () => { earn(); setTimeout(ask, 20000); });  // time to read the matches first
@@ -517,6 +528,8 @@
     $("#rvLink").hidden = false;
     $("#rvLink").querySelector("a").onclick = (e) => { e.preventDefault(); open(); };
     $("#rvCancel").onclick = () => dlg.close();
+    const fromFeedback = $("#fbReview");
+    if (fromFeedback) { fromFeedback.hidden = false; fromFeedback.querySelector("button").onclick = () => { $("#fbDialog").close(); open(); }; }
     form.addEventListener("change", () => (msg.textContent = ""));
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
