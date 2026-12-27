@@ -1,26 +1,35 @@
 {
- "generated": "2026-12-27T11:50:37.387796+00:00",
+ "generated": "2026-12-27T18:35:31.951967+00:00",
  "sponsors": 119966,
  "sponsors_checked": 119966,
  "boards": 2423,
- "jobs": 15253,
+ "jobs": 15254,
  "companies": 1353,
  "held": {},
- "unreachable": [],
+ "unreachable": [
+  {
+   "sponsor": "JPMorgan Chase Bank, National Association",
+   "source": "Oracle",
+   "reason": "HTTP Error 302: Moved Temporarily, GET https://jpmc.fa.oraclecloud.com/hcmRestApi/resources/latest/recruitingCEJobRequis",
+   "partly": false,
+   "last_worked": "2026-12-27T11:50:37.387796+00:00",
+   "jobs_kept": 480
+  }
+ ],
  "quality": {
   "hidden_by_pay": 58,
-  "hidden_by_employer_profile": 395,
+  "hidden_by_employer_profile": 396,
   "review": [
    {
     "phrase": "team leader",
-    "jobs": 158,
+    "jobs": 157,
     "example": "Team Leader - Kitchen - Pret a Manger",
     "company": "Carebrook",
     "auto": true
    },
    {
     "phrase": "kitchen team leader",
-    "jobs": 52,
+    "jobs": 54,
     "example": "Kitchen Team Leader",
     "company": "Greene King",
     "auto": true
@@ -43,7 +52,7 @@
     "phrase": "supervisor",
     "jobs": 22,
     "example": "Supervisor",
-    "company": "Belstaff International",
+    "company": "Aramark",
     "auto": true
    },
    {
@@ -503,9 +512,9 @@
    }
   ],
   "signals": {
-   "ns": 297,
+   "ns": 298,
+   "pt": 1118,
    "hr": 348,
-   "pt": 1119,
    "tmp": 36
   },
   "build": "ss6460bf0ecc"
@@ -513,19 +522,19 @@
  "eligibility": {
   "eligible": 2888,
   "shortage_list": 270,
-  "unlikely": 4412,
-  "removed_by_owner": 8,
+  "unlikely": 4415,
+  "removed_by_owner": 6,
   "unlabelled": 7675
  },
  "sources": {
   "Ashby": 1902,
   "BambooHR": 619,
   "Breezy": 235,
-  "Greenhouse": 3797,
+  "Greenhouse": 3798,
   "Lever": 549,
-  "Oracle": 575,
+  "Oracle": 576,
   "Personio": 93,
-  "Pinpoint": 1451,
+  "Pinpoint": 1450,
   "Recruitee": 226,
   "SmartRecruiters": 3638,
   "Teamtailor": 2045,
@@ -562,7 +571,7 @@
   "J Sainsbury Plc": {
    "sponsor": "J Sainsbury Plc",
    "boards": 1,
-   "jobs": 95
+   "jobs": 96
   },
   "JPMorgan Chase Bank": {
    "sponsor": "JPMorgan Chase Bank, National Association",
