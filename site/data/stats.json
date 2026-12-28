@@ -1,10 +1,10 @@
 {
- "generated": "2026-12-28T14:24:14.253490+00:00",
+ "generated": "2026-12-28T23:30:22.091349+00:00",
  "sponsors": 119966,
  "sponsors_checked": 119966,
- "boards": 2423,
- "jobs": 15257,
- "companies": 1353,
+ "boards": 2422,
+ "jobs": 15245,
+ "companies": 1351,
  "held": {},
  "unreachable": [],
  "quality": {
@@ -43,7 +43,7 @@
     "phrase": "supervisor",
     "jobs": 22,
     "example": "Supervisor",
-    "company": "Belstaff International",
+    "company": "Aramark",
     "auto": true
    },
    {
@@ -504,31 +504,31 @@
   ],
   "signals": {
    "ns": 298,
-   "pt": 1117,
    "hr": 350,
+   "pt": 1117,
    "tmp": 36
   },
   "build": "ss6460bf0ecc"
  },
  "eligibility": {
-  "eligible": 2884,
-  "shortage_list": 268,
-  "unlikely": 4436,
-  "removed_by_owner": 6,
-  "unlabelled": 7663
+  "eligible": 2657,
+  "shortage_list": 251,
+  "unlikely": 5153,
+  "removed_by_owner": 9,
+  "unlabelled": 7175
  },
  "sources": {
-  "Ashby": 1901,
-  "BambooHR": 619,
+  "Ashby": 1898,
+  "BambooHR": 617,
   "Breezy": 235,
-  "Greenhouse": 3793,
+  "Greenhouse": 3790,
   "Lever": 549,
-  "Oracle": 587,
+  "Oracle": 585,
   "Personio": 93,
-  "Pinpoint": 1457,
+  "Pinpoint": 1458,
   "Recruitee": 219,
   "SmartRecruiters": 3637,
-  "Teamtailor": 2046,
+  "Teamtailor": 2043,
   "Workday": 121
  },
  "suggestions_unmatched": [],
@@ -562,12 +562,12 @@
   "J Sainsbury Plc": {
    "sponsor": "J Sainsbury Plc",
    "boards": 1,
-   "jobs": 107
+   "jobs": 106
   },
   "JPMorgan Chase Bank": {
    "sponsor": "JPMorgan Chase Bank, National Association",
    "boards": 1,
-   "jobs": 480
+   "jobs": 479
   },
   "Kpler": {
    "sponsor": "Kpler Limited",
