@@ -1,28 +1,19 @@
 {
- "generated": "2026-12-27T18:35:31.951967+00:00",
+ "generated": "2026-12-28T14:24:14.253490+00:00",
  "sponsors": 119966,
  "sponsors_checked": 119966,
  "boards": 2423,
- "jobs": 15254,
+ "jobs": 15257,
  "companies": 1353,
  "held": {},
- "unreachable": [
-  {
-   "sponsor": "JPMorgan Chase Bank, National Association",
-   "source": "Oracle",
-   "reason": "HTTP Error 302: Moved Temporarily, GET https://jpmc.fa.oraclecloud.com/hcmRestApi/resources/latest/recruitingCEJobRequis",
-   "partly": false,
-   "last_worked": "2026-12-27T11:50:37.387796+00:00",
-   "jobs_kept": 480
-  }
- ],
+ "unreachable": [],
  "quality": {
-  "hidden_by_pay": 58,
-  "hidden_by_employer_profile": 396,
+  "hidden_by_pay": 59,
+  "hidden_by_employer_profile": 394,
   "review": [
    {
     "phrase": "team leader",
-    "jobs": 157,
+    "jobs": 155,
     "example": "Team Leader - Kitchen - Pret a Manger",
     "company": "Carebrook",
     "auto": true
@@ -52,7 +43,7 @@
     "phrase": "supervisor",
     "jobs": 22,
     "example": "Supervisor",
-    "company": "Aramark",
+    "company": "Belstaff International",
     "auto": true
    },
    {
@@ -406,13 +397,6 @@
     "auto": false
    },
    {
-    "phrase": "customer experience manager",
-    "jobs": 3,
-    "example": "Customer Experience Manager",
-    "company": "J Sainsbury",
-    "auto": false
-   },
-   {
     "phrase": "training manager",
     "jobs": 2,
     "example": "Training Manager",
@@ -509,36 +493,43 @@
     "example": "Payroll Manager",
     "company": "Holcim",
     "auto": false
+   },
+   {
+    "phrase": "mechanical fitter",
+    "jobs": 2,
+    "example": "Mechanical Fitter",
+    "company": "Holcim",
+    "auto": false
    }
   ],
   "signals": {
    "ns": 298,
-   "pt": 1118,
-   "hr": 348,
+   "pt": 1117,
+   "hr": 350,
    "tmp": 36
   },
   "build": "ss6460bf0ecc"
  },
  "eligibility": {
-  "eligible": 2888,
-  "shortage_list": 270,
-  "unlikely": 4415,
+  "eligible": 2884,
+  "shortage_list": 268,
+  "unlikely": 4436,
   "removed_by_owner": 6,
-  "unlabelled": 7675
+  "unlabelled": 7663
  },
  "sources": {
-  "Ashby": 1902,
+  "Ashby": 1901,
   "BambooHR": 619,
   "Breezy": 235,
-  "Greenhouse": 3798,
+  "Greenhouse": 3793,
   "Lever": 549,
-  "Oracle": 576,
+  "Oracle": 587,
   "Personio": 93,
-  "Pinpoint": 1450,
-  "Recruitee": 226,
-  "SmartRecruiters": 3638,
-  "Teamtailor": 2045,
-  "Workday": 123
+  "Pinpoint": 1457,
+  "Recruitee": 219,
+  "SmartRecruiters": 3637,
+  "Teamtailor": 2046,
+  "Workday": 121
  },
  "suggestions_unmatched": [],
  "suggestions_closest": {},
@@ -556,7 +547,7 @@
   "Deliveroo": {
    "sponsor": "Roofoods Ltd t/a Deliveroo",
    "boards": 2,
-   "jobs": 133
+   "jobs": 132
   },
   "Funding Circle": {
    "sponsor": "FUNDING CIRCLE LTD",
@@ -571,7 +562,7 @@
   "J Sainsbury Plc": {
    "sponsor": "J Sainsbury Plc",
    "boards": 1,
-   "jobs": 96
+   "jobs": 107
   },
   "JPMorgan Chase Bank": {
    "sponsor": "JPMorgan Chase Bank, National Association",
