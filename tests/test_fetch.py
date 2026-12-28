@@ -4,6 +4,7 @@ import json
 import re
 import sys
 import pytest
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -694,3 +695,25 @@ def test_pages_link_to_their_own_version_of_the_code(tmp_path):
     (tmp_path / "app.js").write_text("two")
     stamp_assets.stamp(tmp_path)
     assert home.read_text() != first and home.read_text().count("?v=") == 1
+
+
+def test_old_adverts_go_off_the_main_list():
+    import apply_rules
+    ago = lambda days: (datetime.now(timezone.utc) - timedelta(days=days)).isoformat()
+    old = {"t": "Data Analyst", "c": "A", "p": ago(800), "el": "e"}
+    recent = {"t": "Data Analyst", "c": "A", "p": ago(700), "el": "e"}
+    undated = {"t": "Data Analyst", "c": "A", "p": None}
+    skill = {"t": "Cleaner", "c": "A", "p": ago(800), "el": "u"}
+    for j in (old, recent, undated, skill):
+        apply_rules.decide(j, [], set())
+    assert (old["el"], old["uw"]) == ("u", ["old"])        # findable, with the reason
+    assert recent["el"] == "e" and "uw" not in recent
+    assert "el" not in undated                             # no date: we can't tell, so it stays
+    assert skill["uw"] == ["old", "skill"]
+    assert 'old: "' in (fj.ROOT / "site" / "app.js").read_text().split("const WHY = {")[1].split("}")[0]
+
+
+def test_https_only_for_checked_sites():
+    assert fj.secure("http://www.circleci.com/careers/jobs/1/?gh_jid=1") == "https://www.circleci.com/careers/jobs/1/?gh_jid=1"
+    assert fj.secure("http://example.com/jobs/1") == "http://example.com/jobs/1"
+    assert fj.secure(None) is None

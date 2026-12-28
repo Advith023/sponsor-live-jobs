@@ -384,8 +384,19 @@ def _iso(v) -> str | None:
         return None
 
 
+HTTPS_HOSTS = ("www.circleci.com",)  # sites that give us http links but work on https
+
+
+def secure(url):
+    """The https version of a link, for sites we've checked work on it."""
+    for h in HTTPS_HOSTS:
+        if (url or "").startswith(f"http://{h}/"):
+            return "https" + url[4:]
+    return url
+
+
 def _job(title, loc, url, posted=None, remote=False, type=None, dept=None, salary=None, desc=None):
-    return dict(title=(title or "").strip(), loc=loc or "", url=url, posted=posted, remote=bool(remote),
+    return dict(title=(title or "").strip(), loc=loc or "", url=secure(url), posted=posted, remote=bool(remote),
                 type=type, dept=dept, salary=salary, desc=skills.strip_html(desc)[:MAX_DESC] if desc else "")
 
 
