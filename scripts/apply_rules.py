@@ -9,6 +9,9 @@ Four kinds of hide, all from data/title_rules.json:
 - "employers": every role at one employer, with the reason, for example ship crew
   jobs that are listed under a London office. Matched on the full employer name.
 
+It also moves adverts first posted over two years ago (OLD_DAYS) off the main list. Many
+are forgotten pages that still load. A few are rolling roles, so they stay findable.
+
 The full refresh applies both too, but it only runs twice a day. This runs in
 seconds whenever the rules change, so a Hide shows on the site within a couple
 of minutes. Undo of a report and turning Always hide off apply here too; Keep takes
@@ -18,6 +21,7 @@ from __future__ import annotations
 
 import json
 import sys
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import eligibility
@@ -26,6 +30,7 @@ import signals
 ROOT = Path(__file__).resolve().parent.parent
 JOBS = ROOT / "site" / "data" / "jobs.json"
 RULES = ROOT / "data" / "title_rules.json"
+OLD_DAYS = 730  # adverts first posted longer ago than this go off the main list
 
 
 def _key(s: str) -> str:
@@ -74,10 +79,17 @@ def auto_codes(job: dict, auto: set[str]) -> list[str]:
     return sorted(auto & found)
 
 
+def is_old(job: dict, now: datetime | None = None) -> bool:
+    """True if the advert was first posted over OLD_DAYS ago. No date means we can't tell, so False."""
+    posted = (job.get("p") or "")[:10]
+    cutoff = (now or datetime.now(timezone.utc)) - timedelta(days=OLD_DAYS)
+    return bool(posted) and posted < cutoff.strftime("%Y-%m-%d")
+
+
 def decide(job: dict, reported: list[dict], auto: set[str], employers: dict[str, str] | None = None) -> None:
     """Apply the owner's decisions to one job, in place.
     Reported or individually hidden: "x", never shown on the site.
-    Warning sign set to Always hide, or an employer rule: "u", shown only under "Include roles unlikely to
+    Warning sign set to Always hide, an employer rule, or an old advert: "u", shown only under "Include roles unlikely to
     qualify", with the reasons in "uw" (a job with no "uw" is below the skill level)."""
     if is_reported(job, reported):
         job["el"] = "x"
@@ -87,6 +99,8 @@ def decide(job: dict, reported: list[dict], auto: set[str], employers: dict[str,
     why = (employers or {}).get(_key(job.get("c"))) or (employers or {}).get(_key(job.get("sp")))
     if why:
         codes = sorted(set(codes) | {why})
+    if is_old(job):
+        codes = sorted(set(codes) | {"old"})
     if not codes:
         return
     if job.get("el") == "u":

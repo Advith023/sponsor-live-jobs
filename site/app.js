@@ -116,7 +116,7 @@
   }
 
   // Why a role is under "Include roles unlikely to qualify" (codes from scripts/signals.py)
-  const WHY = { skill: "Below skill level", pt: "Part-time", tmp: "Seasonal, casual or freelance", ns: "Says it can't sponsor", hr: "Low hourly pay", sea: "Ship or offshore role" };
+  const WHY = { skill: "Below skill level", pt: "Part-time", tmp: "Seasonal, casual or freelance", ns: "Says it can't sponsor", hr: "Low hourly pay", sea: "Ship or offshore role", old: "First posted over 2 years ago" };
   const WHY_ORDER = Object.values(WHY);
   const reasons = (j) => (j.el === "u" ? (j.uw && j.uw.length ? j.uw : ["skill"]).map((c) => WHY[c] || c) : []);
 
@@ -304,7 +304,7 @@
     add("📍 " + j.l);
     if (j._dup) add(`${j._dup + 1} openings like this`, "tag info");
     const when = ago(j.p);
-    add(when, when === "Today" || when === "Yesterday" ? "new" : "");
+    add(when || "Date not given", when === "Today" || when === "Yesterday" ? "new" : "");
     if (j.nr) add("Not refreshed since " + new Date(j.nr).toLocaleDateString("en-GB", { day: "numeric", month: "short" }), "tag info");
     if (j.r) add("Remote-friendly", "tag");
     if (j.ty) add(j.ty, "tag");
@@ -315,7 +315,11 @@
     if (j.lv === "Entry") add("Entry level", "tag");
     else if (j.lv) add(j.lv + " level", "tag");
     if (j.el === "s") add("Shortage list role", "tag info");
-    if (j.el === "u") add(`${reasons(j).join(", ")}: unlikely to qualify`, "tag warn");
+    if (j.el === "u") {  // an old advert may still qualify, so it only gets its age
+      const why = reasons(j), fit = why.filter((r) => r !== WHY.old);
+      if (fit.length) add(`${fit.join(", ")}: unlikely to qualify`, "tag warn");
+      if (why.includes(WHY.old)) add(`${WHY.old}: check it's still open`, "tag warn");
+    }
     add("via " + j.src);
     const tr = new URLSearchParams({ add: "1", employer: j.c, title: j.t, location: j.l, url: j.u });
     if (j._m) tr.set("fit", j._m.pct);

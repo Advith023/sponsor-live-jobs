@@ -2,7 +2,7 @@
 window.SPONSORLIVE_CONFIG = {
   "siteName": "Sponsor Scout",
   "headline": "UK visa sponsorship jobs, live from licensed sponsors",
-  "intro": "Every role comes straight from the company's own careers page, and every company is on the Home Office register of licensed Skilled Worker sponsors. No reposts, no ghost listings.",
+  "intro": "Every role comes straight from the company's own careers page, and every company is on the Home Office register of licensed Skilled Worker sponsors. No reposts, and older adverts are kept off the main list.",
   "notice": "What we can tell you: the role is live on the company's site and the company holds a Skilled Worker sponsor licence. Sponsorship for a specific role is the employer's decision, so ask the recruiter before you apply.",
   "ownerName": "Advith Ashok",
   "brandColor": "#7A3500",
