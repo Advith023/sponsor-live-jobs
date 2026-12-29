@@ -1,19 +1,36 @@
 {
- "generated": "2026-12-28T23:30:22.091349+00:00",
- "sponsors": 119966,
- "sponsors_checked": 119966,
+ "generated": "2026-12-29T13:35:54.312520+00:00",
+ "sponsors": 119948,
+ "sponsors_checked": 119948,
  "boards": 2422,
- "jobs": 15245,
- "companies": 1351,
+ "jobs": 15262,
+ "companies": 1352,
  "held": {},
- "unreachable": [],
+ "unreachable": [
+  {
+   "sponsor": "easyHotel UK Ltd",
+   "source": "BambooHR",
+   "reason": "HTTP 401",
+   "partly": false,
+   "last_worked": "2026-12-28T23:30:22.091349+00:00",
+   "jobs_kept": 0
+  },
+  {
+   "sponsor": "VA TECHNOLOGY LTD",
+   "source": "BambooHR",
+   "reason": "HTTP 401",
+   "partly": false,
+   "last_worked": "2026-12-28T23:30:22.091349+00:00",
+   "jobs_kept": 0
+  }
+ ],
  "quality": {
-  "hidden_by_pay": 59,
-  "hidden_by_employer_profile": 394,
+  "hidden_by_pay": 62,
+  "hidden_by_employer_profile": 392,
   "review": [
    {
     "phrase": "team leader",
-    "jobs": 155,
+    "jobs": 153,
     "example": "Team Leader - Kitchen - Pret a Manger",
     "company": "Carebrook",
     "auto": true
@@ -34,14 +51,14 @@
    },
    {
     "phrase": "field care supervisor",
-    "jobs": 23,
+    "jobs": 24,
     "example": "Field Care Supervisor",
     "company": "Home Instead",
     "auto": true
    },
    {
     "phrase": "supervisor",
-    "jobs": 22,
+    "jobs": 20,
     "example": "Supervisor",
     "company": "Aramark",
     "auto": true
@@ -230,7 +247,7 @@
    },
    {
     "phrase": "assistant manager",
-    "jobs": 22,
+    "jobs": 23,
     "example": "Assistant Manager",
     "company": "Aramark",
     "auto": false
@@ -244,7 +261,7 @@
    },
    {
     "phrase": "general manager",
-    "jobs": 15,
+    "jobs": 19,
     "example": "General Manager - The Wild Rabbit & Daylesford Cottages",
     "company": "Bamford Collection",
     "auto": false
@@ -264,17 +281,17 @@
     "auto": false
    },
    {
-    "phrase": "deputy manager",
-    "jobs": 7,
-    "example": "Deputy Manager",
-    "company": "CareTech Holdings",
-    "auto": false
-   },
-   {
     "phrase": "scheduling administrator",
     "jobs": 7,
     "example": "Scheduling Administrator",
     "company": "Securitas",
+    "auto": false
+   },
+   {
+    "phrase": "deputy manager",
+    "jobs": 6,
+    "example": "Deputy Manager",
+    "company": "CareTech Holdings",
     "auto": false
    },
    {
@@ -296,6 +313,13 @@
     "jobs": 5,
     "example": "Marketing Associate",
     "company": "Home Instead",
+    "auto": false
+   },
+   {
+    "phrase": "kitchen domestic",
+    "jobs": 5,
+    "example": "Kitchen Domestic",
+    "company": "Colten Care",
     "auto": false
    },
    {
@@ -331,13 +355,6 @@
     "jobs": 4,
     "example": "English Teacher",
     "company": "CareTech Holdings",
-    "auto": false
-   },
-   {
-    "phrase": "kitchen domestic",
-    "jobs": 4,
-    "example": "Kitchen Domestic",
-    "company": "Colten Care",
     "auto": false
    },
    {
@@ -504,32 +521,32 @@
   ],
   "signals": {
    "ns": 298,
-   "hr": 350,
-   "pt": 1117,
+   "hr": 354,
+   "pt": 1112,
    "tmp": 36
   },
   "build": "ss6460bf0ecc"
  },
  "eligibility": {
-  "eligible": 2657,
+  "eligible": 2655,
   "shortage_list": 251,
-  "unlikely": 5153,
+  "unlikely": 5169,
   "removed_by_owner": 9,
-  "unlabelled": 7175
+  "unlabelled": 7178
  },
  "sources": {
   "Ashby": 1898,
-  "BambooHR": 617,
+  "BambooHR": 616,
   "Breezy": 235,
-  "Greenhouse": 3790,
-  "Lever": 549,
-  "Oracle": 585,
-  "Personio": 93,
-  "Pinpoint": 1458,
+  "Greenhouse": 3788,
+  "Lever": 548,
+  "Oracle": 600,
+  "Personio": 94,
+  "Pinpoint": 1460,
   "Recruitee": 219,
-  "SmartRecruiters": 3637,
-  "Teamtailor": 2043,
-  "Workday": 121
+  "SmartRecruiters": 3640,
+  "Teamtailor": 2044,
+  "Workday": 120
  },
  "suggestions_unmatched": [],
  "suggestions_closest": {},
@@ -562,22 +579,22 @@
   "J Sainsbury Plc": {
    "sponsor": "J Sainsbury Plc",
    "boards": 1,
-   "jobs": 106
+   "jobs": 122
   },
   "JPMorgan Chase Bank": {
    "sponsor": "JPMorgan Chase Bank, National Association",
    "boards": 1,
-   "jobs": 479
+   "jobs": 478
   },
   "Kpler": {
    "sponsor": "Kpler Limited",
    "boards": 1,
-   "jobs": 24
+   "jobs": 23
   },
   "Monzo Bank": {
    "sponsor": "Monzo Bank Ltd",
    "boards": 1,
-   "jobs": 52
+   "jobs": 51
   },
   "Octopus Energy": {
    "sponsor": "Octopus Energy Limited",
