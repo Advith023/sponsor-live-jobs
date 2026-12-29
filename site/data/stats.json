@@ -1,9 +1,9 @@
 {
- "generated": "2026-12-29T13:35:54.312520+00:00",
+ "generated": "2026-12-29T20:57:14.937387+00:00",
  "sponsors": 119948,
  "sponsors_checked": 119948,
- "boards": 2422,
- "jobs": 15262,
+ "boards": 2420,
+ "jobs": 15260,
  "companies": 1352,
  "held": {},
  "unreachable": [
@@ -25,8 +25,8 @@
   }
  ],
  "quality": {
-  "hidden_by_pay": 62,
-  "hidden_by_employer_profile": 392,
+  "hidden_by_pay": 63,
+  "hidden_by_employer_profile": 393,
   "review": [
    {
     "phrase": "team leader",
@@ -37,7 +37,7 @@
    },
    {
     "phrase": "kitchen team leader",
-    "jobs": 54,
+    "jobs": 55,
     "example": "Kitchen Team Leader",
     "company": "Greene King",
     "auto": true
@@ -51,16 +51,16 @@
    },
    {
     "phrase": "field care supervisor",
-    "jobs": 24,
+    "jobs": 23,
     "example": "Field Care Supervisor",
     "company": "Home Instead",
     "auto": true
    },
    {
     "phrase": "supervisor",
-    "jobs": 20,
+    "jobs": 21,
     "example": "Supervisor",
-    "company": "Aramark",
+    "company": "Belstaff International",
     "auto": true
    },
    {
@@ -246,13 +246,6 @@
     "auto": false
    },
    {
-    "phrase": "assistant manager",
-    "jobs": 23,
-    "example": "Assistant Manager",
-    "company": "Aramark",
-    "auto": false
-   },
-   {
     "phrase": "care coordinator",
     "jobs": 22,
     "example": "Care Coordinator",
@@ -260,8 +253,15 @@
     "auto": false
    },
    {
+    "phrase": "assistant manager",
+    "jobs": 21,
+    "example": "Assistant Manager",
+    "company": "Aramark",
+    "auto": false
+   },
+   {
     "phrase": "general manager",
-    "jobs": 19,
+    "jobs": 17,
     "example": "General Manager - The Wild Rabbit & Daylesford Cottages",
     "company": "Bamford Collection",
     "auto": false
@@ -351,6 +351,13 @@
     "auto": false
    },
    {
+    "phrase": "area manager",
+    "jobs": 4,
+    "example": "Area Manager",
+    "company": "Aramark",
+    "auto": false
+   },
+   {
     "phrase": "english teacher",
     "jobs": 4,
     "example": "English Teacher",
@@ -369,13 +376,6 @@
     "jobs": 4,
     "example": "Team Manager - Argos",
     "company": "J Sainsbury",
-    "auto": false
-   },
-   {
-    "phrase": "area manager",
-    "jobs": 3,
-    "example": "Area Manager",
-    "company": "Aramark",
     "auto": false
    },
    {
@@ -521,31 +521,31 @@
   ],
   "signals": {
    "ns": 298,
-   "hr": 354,
-   "pt": 1112,
+   "hr": 358,
+   "pt": 1110,
    "tmp": 36
   },
   "build": "ss6460bf0ecc"
  },
  "eligibility": {
-  "eligible": 2655,
-  "shortage_list": 251,
-  "unlikely": 5169,
+  "eligible": 2657,
+  "shortage_list": 249,
+  "unlikely": 5168,
   "removed_by_owner": 9,
-  "unlabelled": 7178
+  "unlabelled": 7177
  },
  "sources": {
-  "Ashby": 1898,
+  "Ashby": 1903,
   "BambooHR": 616,
-  "Breezy": 235,
-  "Greenhouse": 3788,
-  "Lever": 548,
-  "Oracle": 600,
-  "Personio": 94,
-  "Pinpoint": 1460,
-  "Recruitee": 219,
-  "SmartRecruiters": 3640,
-  "Teamtailor": 2044,
+  "Breezy": 236,
+  "Greenhouse": 3789,
+  "Lever": 545,
+  "Oracle": 603,
+  "Personio": 93,
+  "Pinpoint": 1458,
+  "Recruitee": 218,
+  "SmartRecruiters": 3637,
+  "Teamtailor": 2042,
   "Workday": 120
  },
  "suggestions_unmatched": [],
@@ -584,7 +584,7 @@
   "JPMorgan Chase Bank": {
    "sponsor": "JPMorgan Chase Bank, National Association",
    "boards": 1,
-   "jobs": 478
+   "jobs": 481
   },
   "Kpler": {
    "sponsor": "Kpler Limited",
@@ -594,7 +594,7 @@
   "Monzo Bank": {
    "sponsor": "Monzo Bank Ltd",
    "boards": 1,
-   "jobs": 51
+   "jobs": 50
   },
   "Octopus Energy": {
    "sponsor": "Octopus Energy Limited",
