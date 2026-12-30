@@ -1,10 +1,10 @@
 {
- "generated": "2026-12-29T20:57:14.937387+00:00",
- "sponsors": 119948,
- "sponsors_checked": 119948,
- "boards": 2420,
- "jobs": 15260,
- "companies": 1352,
+ "generated": "2026-12-30T12:53:31.447960+00:00",
+ "sponsors": 119815,
+ "sponsors_checked": 119815,
+ "boards": 2417,
+ "jobs": 15287,
+ "companies": 1348,
  "held": {},
  "unreachable": [
   {
@@ -13,6 +13,14 @@
    "reason": "HTTP 401",
    "partly": false,
    "last_worked": "2026-12-28T23:30:22.091349+00:00",
+   "jobs_kept": 0
+  },
+  {
+   "sponsor": "Glass Canvas Group Limited",
+   "source": "BambooHR",
+   "reason": "HTTP 401",
+   "partly": false,
+   "last_worked": "2026-12-29T20:57:14.937387+00:00",
    "jobs_kept": 0
   },
   {
@@ -26,11 +34,11 @@
  ],
  "quality": {
   "hidden_by_pay": 63,
-  "hidden_by_employer_profile": 393,
+  "hidden_by_employer_profile": 398,
   "review": [
    {
     "phrase": "team leader",
-    "jobs": 153,
+    "jobs": 154,
     "example": "Team Leader - Kitchen - Pret a Manger",
     "company": "Carebrook",
     "auto": true
@@ -44,8 +52,15 @@
    },
    {
     "phrase": "sale associate",
-    "jobs": 30,
+    "jobs": 31,
     "example": "Sales Associate",
+    "company": "Belstaff International",
+    "auto": true
+   },
+   {
+    "phrase": "supervisor",
+    "jobs": 23,
+    "example": "Supervisor",
     "company": "Belstaff International",
     "auto": true
    },
@@ -57,17 +72,17 @@
     "auto": true
    },
    {
-    "phrase": "supervisor",
-    "jobs": 21,
-    "example": "Supervisor",
-    "company": "Belstaff International",
-    "auto": true
-   },
-   {
     "phrase": "customer host supervisor",
     "jobs": 13,
     "example": "Customer Host Supervisor (18 HRS)",
     "company": "White stuff",
+    "auto": true
+   },
+   {
+    "phrase": "maintenance operative",
+    "jobs": 6,
+    "example": "Maintenance Operative",
+    "company": "CareTech Holdings",
     "auto": true
    },
    {
@@ -81,13 +96,6 @@
     "phrase": "residential childcare worker",
     "jobs": 5,
     "example": "Residential Childcare Worker",
-    "company": "CareTech Holdings",
-    "auto": true
-   },
-   {
-    "phrase": "maintenance operative",
-    "jobs": 5,
-    "example": "Maintenance Operative",
     "company": "CareTech Holdings",
     "auto": true
    },
@@ -246,17 +254,17 @@
     "auto": false
    },
    {
+    "phrase": "assistant manager",
+    "jobs": 23,
+    "example": "Assistant Manager",
+    "company": "Aramark",
+    "auto": false
+   },
+   {
     "phrase": "care coordinator",
     "jobs": 22,
     "example": "Care Coordinator",
     "company": "Home Instead",
-    "auto": false
-   },
-   {
-    "phrase": "assistant manager",
-    "jobs": 21,
-    "example": "Assistant Manager",
-    "company": "Aramark",
     "auto": false
    },
    {
@@ -278,6 +286,13 @@
     "jobs": 8,
     "example": "Care Manager",
     "company": "Home Instead",
+    "auto": false
+   },
+   {
+    "phrase": "logistic responsible",
+    "jobs": 7,
+    "example": "Logistics Responsible - Newport - 40h/week",
+    "company": "Jysk",
     "auto": false
    },
    {
@@ -372,13 +387,6 @@
     "auto": false
    },
    {
-    "phrase": "team manager",
-    "jobs": 4,
-    "example": "Team Manager - Argos",
-    "company": "J Sainsbury",
-    "auto": false
-   },
-   {
     "phrase": "senior administrator",
     "jobs": 3,
     "example": "Senior Administrator",
@@ -414,6 +422,13 @@
     "auto": false
    },
    {
+    "phrase": "team manager",
+    "jobs": 3,
+    "example": "Team Manager - Argos",
+    "company": "J Sainsbury",
+    "auto": false
+   },
+   {
     "phrase": "training manager",
     "jobs": 2,
     "example": "Training Manager",
@@ -425,6 +440,13 @@
     "jobs": 2,
     "example": "Group Manager",
     "company": "Aramark",
+    "auto": false
+   },
+   {
+    "phrase": "operation manager",
+    "jobs": 2,
+    "example": "Operations Manager | London",
+    "company": "Blank Street",
     "auto": false
    },
    {
@@ -503,50 +525,36 @@
     "example": "Unit Manager",
     "company": "Holcim",
     "auto": false
-   },
-   {
-    "phrase": "payroll manager",
-    "jobs": 2,
-    "example": "Payroll Manager",
-    "company": "Holcim",
-    "auto": false
-   },
-   {
-    "phrase": "mechanical fitter",
-    "jobs": 2,
-    "example": "Mechanical Fitter",
-    "company": "Holcim",
-    "auto": false
    }
   ],
   "signals": {
-   "ns": 298,
-   "hr": 358,
-   "pt": 1110,
+   "ns": 299,
+   "hr": 359,
+   "pt": 1122,
    "tmp": 36
   },
   "build": "ss6460bf0ecc"
  },
  "eligibility": {
-  "eligible": 2657,
-  "shortage_list": 249,
-  "unlikely": 5168,
+  "eligible": 2654,
+  "shortage_list": 248,
+  "unlikely": 5186,
   "removed_by_owner": 9,
-  "unlabelled": 7177
+  "unlabelled": 7190
  },
  "sources": {
-  "Ashby": 1903,
-  "BambooHR": 616,
-  "Breezy": 236,
-  "Greenhouse": 3789,
-  "Lever": 545,
-  "Oracle": 603,
+  "Ashby": 1905,
+  "BambooHR": 615,
+  "Breezy": 235,
+  "Greenhouse": 3800,
+  "Lever": 546,
+  "Oracle": 602,
   "Personio": 93,
-  "Pinpoint": 1458,
-  "Recruitee": 218,
-  "SmartRecruiters": 3637,
-  "Teamtailor": 2042,
-  "Workday": 120
+  "Pinpoint": 1448,
+  "Recruitee": 217,
+  "SmartRecruiters": 3654,
+  "Teamtailor": 2051,
+  "Workday": 121
  },
  "suggestions_unmatched": [],
  "suggestions_closest": {},
@@ -569,22 +577,22 @@
   "Funding Circle": {
    "sponsor": "FUNDING CIRCLE LTD",
    "boards": 1,
-   "jobs": 16
+   "jobs": 17
   },
   "GoCardless": {
    "sponsor": "GoCardless Limited",
    "boards": 1,
-   "jobs": 11
+   "jobs": 10
   },
   "J Sainsbury Plc": {
    "sponsor": "J Sainsbury Plc",
    "boards": 1,
-   "jobs": 122
+   "jobs": 124
   },
   "JPMorgan Chase Bank": {
    "sponsor": "JPMorgan Chase Bank, National Association",
    "boards": 1,
-   "jobs": 481
+   "jobs": 478
   },
   "Kpler": {
    "sponsor": "Kpler Limited",
