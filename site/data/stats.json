@@ -1,10 +1,10 @@
 {
- "generated": "2026-12-30T23:40:35.570734+00:00",
- "sponsors": 119815,
- "sponsors_checked": 119815,
- "boards": 2417,
- "jobs": 15270,
- "companies": 1350,
+ "generated": "2026-12-31T13:11:13.649629+00:00",
+ "sponsors": 119819,
+ "sponsors_checked": 119819,
+ "boards": 2418,
+ "jobs": 15251,
+ "companies": 1349,
  "held": {},
  "unreachable": [
   {
@@ -24,36 +24,36 @@
    "jobs_kept": 0
   },
   {
-   "sponsor": "TRINITY INTERNATIONAL LLP",
-   "source": "Workday",
-   "reason": "HTTP Error 429: Too Many Requests, GET https://trinity.wd1.myworkdayjobs.com/wday/cxs/trinity/Trinity_University/jobs",
-   "partly": false,
-   "last_worked": "2026-12-30T12:53:31.447960+00:00",
-   "jobs_kept": 0
-  },
-  {
    "sponsor": "VA TECHNOLOGY LTD",
    "source": "BambooHR",
    "reason": "HTTP 401",
    "partly": false,
    "last_worked": "2026-12-28T23:30:22.091349+00:00",
    "jobs_kept": 0
+  },
+  {
+   "sponsor": "Vitabiotics Limited",
+   "source": "Workable",
+   "reason": "HTTP Error 429: Too Many Requests, GET https://apply.workable.com/api/v1/widget/accounts/vitabiotics?details=true",
+   "partly": false,
+   "last_worked": "2026-12-30T23:40:35.570734+00:00",
+   "jobs_kept": 0
   }
  ],
  "quality": {
   "hidden_by_pay": 62,
-  "hidden_by_employer_profile": 404,
+  "hidden_by_employer_profile": 393,
   "review": [
    {
     "phrase": "team leader",
-    "jobs": 152,
+    "jobs": 153,
     "example": "Team Leader - Kitchen - Pret a Manger",
     "company": "Carebrook",
     "auto": true
    },
    {
     "phrase": "kitchen team leader",
-    "jobs": 55,
+    "jobs": 56,
     "example": "Kitchen Team Leader",
     "company": "Greene King",
     "auto": true
@@ -67,7 +67,7 @@
    },
    {
     "phrase": "supervisor",
-    "jobs": 24,
+    "jobs": 23,
     "example": "Supervisor",
     "company": "Aramark",
     "auto": true
@@ -84,13 +84,6 @@
     "jobs": 13,
     "example": "Maintenance Operative",
     "company": "CareTech Holdings",
-    "auto": true
-   },
-   {
-    "phrase": "customer host supervisor",
-    "jobs": 13,
-    "example": "Customer Host Supervisor (18 HRS)",
-    "company": "White stuff",
     "auto": true
    },
    {
@@ -255,17 +248,24 @@
     "auto": true
    },
    {
+    "phrase": "cafe team leader",
+    "jobs": 1,
+    "example": "Cafe Team Leader",
+    "company": "Aramark",
+    "auto": true
+   },
+   {
+    "phrase": "assistant manager",
+    "jobs": 28,
+    "example": "Assistant Manager",
+    "company": "Aramark",
+    "auto": false
+   },
+   {
     "phrase": "register your interest",
     "jobs": 26,
     "example": "Register Your Interest",
     "company": "Reiss",
-    "auto": false
-   },
-   {
-    "phrase": "assistant manager",
-    "jobs": 23,
-    "example": "Assistant Manager",
-    "company": "Aramark",
     "auto": false
    },
    {
@@ -374,13 +374,6 @@
     "auto": false
    },
    {
-    "phrase": "english teacher",
-    "jobs": 4,
-    "example": "English Teacher",
-    "company": "CareTech Holdings",
-    "auto": false
-   },
-   {
     "phrase": "site agent",
     "jobs": 4,
     "example": "Site Agent -",
@@ -392,6 +385,20 @@
     "jobs": 4,
     "example": "Hotel Staff",
     "company": "Greene King",
+    "auto": false
+   },
+   {
+    "phrase": "team manager",
+    "jobs": 4,
+    "example": "Team Manager - Argos",
+    "company": "J Sainsbury",
+    "auto": false
+   },
+   {
+    "phrase": "english teacher",
+    "jobs": 3,
+    "example": "English Teacher",
+    "company": "CareTech Holdings",
     "auto": false
    },
    {
@@ -430,13 +437,6 @@
     "auto": false
    },
    {
-    "phrase": "team manager",
-    "jobs": 3,
-    "example": "Team Manager - Argos",
-    "company": "J Sainsbury",
-    "auto": false
-   },
-   {
     "phrase": "training manager",
     "jobs": 2,
     "example": "Training Manager",
@@ -455,13 +455,6 @@
     "jobs": 2,
     "example": "Operations Manager | London",
     "company": "Blank Street",
-    "auto": false
-   },
-   {
-    "phrase": "teacher",
-    "jobs": 2,
-    "example": "Teacher",
-    "company": "CareTech Holdings",
     "auto": false
    },
    {
@@ -533,35 +526,42 @@
     "example": "Unit Manager",
     "company": "Holcim",
     "auto": false
+   },
+   {
+    "phrase": "payroll manager",
+    "jobs": 2,
+    "example": "Payroll Manager",
+    "company": "Holcim",
+    "auto": false
    }
   ],
   "signals": {
-   "ns": 297,
-   "hr": 357,
-   "pt": 1118,
-   "tmp": 36
+   "ns": 299,
+   "hr": 361,
+   "pt": 1108,
+   "tmp": 35
   },
   "build": "ss6460bf0ecc"
  },
  "eligibility": {
-  "eligible": 2658,
-  "shortage_list": 249,
-  "unlikely": 5173,
-  "removed_by_owner": 9,
-  "unlabelled": 7181
+  "eligible": 2651,
+  "shortage_list": 248,
+  "unlikely": 5170,
+  "removed_by_owner": 8,
+  "unlabelled": 7174
  },
  "sources": {
-  "Ashby": 1900,
-  "BambooHR": 614,
-  "Breezy": 233,
-  "Greenhouse": 3801,
+  "Ashby": 1898,
+  "BambooHR": 610,
+  "Breezy": 232,
+  "Greenhouse": 3798,
   "Lever": 544,
-  "Oracle": 602,
+  "Oracle": 596,
   "Personio": 93,
-  "Pinpoint": 1449,
+  "Pinpoint": 1452,
   "Recruitee": 215,
-  "SmartRecruiters": 3647,
-  "Teamtailor": 2052,
+  "SmartRecruiters": 3638,
+  "Teamtailor": 2055,
   "Workday": 120
  },
  "suggestions_unmatched": [],
@@ -580,7 +580,7 @@
   "Deliveroo": {
    "sponsor": "Roofoods Ltd t/a Deliveroo",
    "boards": 2,
-   "jobs": 133
+   "jobs": 135
   },
   "Funding Circle": {
    "sponsor": "FUNDING CIRCLE LTD",
@@ -595,12 +595,12 @@
   "J Sainsbury Plc": {
    "sponsor": "J Sainsbury Plc",
    "boards": 1,
-   "jobs": 123
+   "jobs": 121
   },
   "JPMorgan Chase Bank": {
    "sponsor": "JPMorgan Chase Bank, National Association",
    "boards": 1,
-   "jobs": 479
+   "jobs": 475
   },
   "Kpler": {
    "sponsor": "Kpler Limited",
