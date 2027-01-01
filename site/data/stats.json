@@ -1,9 +1,9 @@
 {
- "generated": "2027-01-01T13:42:55.650122+00:00",
+ "generated": "2027-01-01T21:00:18.401648+00:00",
  "sponsors": 119819,
  "sponsors_checked": 119819,
  "boards": 2414,
- "jobs": 15251,
+ "jobs": 15249,
  "companies": 1351,
  "held": {},
  "unreachable": [
@@ -32,14 +32,6 @@
    "jobs_kept": 0
   },
   {
-   "sponsor": "TRINITY INTERNATIONAL LLP",
-   "source": "Workday",
-   "reason": "HTTP Error 429: Too Many Requests, GET https://trinity.wd1.myworkdayjobs.com/wday/cxs/trinity/Trinity_University/jobs",
-   "partly": false,
-   "last_worked": "2026-12-31T13:11:13.649629+00:00",
-   "jobs_kept": 0
-  },
-  {
    "sponsor": "VA TECHNOLOGY LTD",
    "source": "BambooHR",
    "reason": "HTTP 401",
@@ -50,7 +42,7 @@
  ],
  "quality": {
   "hidden_by_pay": 64,
-  "hidden_by_employer_profile": 409,
+  "hidden_by_employer_profile": 408,
   "review": [
    {
     "phrase": "team leader",
@@ -165,6 +157,13 @@
     "auto": true
    },
    {
+    "phrase": "senior service advisor",
+    "jobs": 2,
+    "example": "Senior Service Advisor",
+    "company": "Charles Hurst",
+    "auto": true
+   },
+   {
     "phrase": "senior residential childcare worker",
     "jobs": 2,
     "example": "Senior Residential Childcare Worker",
@@ -176,13 +175,6 @@
     "jobs": 2,
     "example": "Sessional Residential Childcare Worker",
     "company": "CareTech Holdings",
-    "auto": true
-   },
-   {
-    "phrase": "senior service advisor",
-    "jobs": 2,
-    "example": "Senior Service Advisor",
-    "company": "Charles Hurst",
     "auto": true
    },
    {
@@ -545,28 +537,28 @@
   ],
   "signals": {
    "ns": 300,
-   "hr": 350,
    "pt": 1106,
+   "hr": 350,
    "tmp": 35
   },
   "build": "ss6460bf0ecc"
  },
  "eligibility": {
-  "eligible": 2647,
+  "eligible": 2648,
   "shortage_list": 48,
-  "unlikely": 5368,
+  "unlikely": 5364,
   "removed_by_owner": 8,
-  "unlabelled": 7180
+  "unlabelled": 7181
  },
  "sources": {
   "Ashby": 1898,
   "BambooHR": 614,
   "Breezy": 233,
-  "Greenhouse": 3793,
+  "Greenhouse": 3795,
   "Lever": 544,
-  "Oracle": 614,
+  "Oracle": 609,
   "Personio": 93,
-  "Pinpoint": 1443,
+  "Pinpoint": 1444,
   "Recruitee": 215,
   "SmartRecruiters": 3633,
   "Teamtailor": 2045,
@@ -604,7 +596,7 @@
   "J Sainsbury Plc": {
    "sponsor": "J Sainsbury Plc",
    "boards": 1,
-   "jobs": 139
+   "jobs": 134
   },
   "JPMorgan Chase Bank": {
    "sponsor": "JPMorgan Chase Bank, National Association",
