@@ -1,10 +1,10 @@
 {
- "generated": "2026-12-31T20:41:16.300294+00:00",
+ "generated": "2027-01-01T13:42:55.650122+00:00",
  "sponsors": 119819,
  "sponsors_checked": 119819,
- "boards": 2415,
- "jobs": 15269,
- "companies": 1352,
+ "boards": 2414,
+ "jobs": 15251,
+ "companies": 1351,
  "held": {},
  "unreachable": [
   {
@@ -21,6 +21,14 @@
    "reason": "HTTP 401",
    "partly": false,
    "last_worked": "2026-12-29T20:57:14.937387+00:00",
+   "jobs_kept": 0
+  },
+  {
+   "sponsor": "Grant Thornton (NI) LLP",
+   "source": "BambooHR",
+   "reason": "HTTP 401",
+   "partly": false,
+   "last_worked": "2026-12-31T20:41:16.300294+00:00",
    "jobs_kept": 0
   },
   {
@@ -41,12 +49,12 @@
   }
  ],
  "quality": {
-  "hidden_by_pay": 63,
-  "hidden_by_employer_profile": 393,
+  "hidden_by_pay": 64,
+  "hidden_by_employer_profile": 409,
   "review": [
    {
     "phrase": "team leader",
-    "jobs": 153,
+    "jobs": 152,
     "example": "Team Leader - Kitchen - Pret a Manger",
     "company": "Carebrook",
     "auto": true
@@ -69,7 +77,7 @@
     "phrase": "supervisor",
     "jobs": 23,
     "example": "Supervisor",
-    "company": "Belstaff International",
+    "company": "Aramark",
     "auto": true
    },
    {
@@ -101,6 +109,13 @@
     "auto": true
    },
    {
+    "phrase": "service advisor",
+    "jobs": 4,
+    "example": "Service Advisor",
+    "company": "Charles Hurst",
+    "auto": true
+   },
+   {
     "phrase": "mobile team leader",
     "jobs": 4,
     "example": "Mobile Team Leader (South East)",
@@ -119,6 +134,13 @@
     "jobs": 3,
     "example": "Luxury Skincare Advisor",
     "company": "Space NK",
+    "auto": true
+   },
+   {
+    "phrase": "financial crime team leader",
+    "jobs": 3,
+    "example": "Financial Crime Team Leader - Complex Cases and Escalations",
+    "company": "Together Group Holdings",
     "auto": true
    },
    {
@@ -157,17 +179,17 @@
     "auto": true
    },
    {
+    "phrase": "senior service advisor",
+    "jobs": 2,
+    "example": "Senior Service Advisor",
+    "company": "Charles Hurst",
+    "auto": true
+   },
+   {
     "phrase": "multi skilled operative",
     "jobs": 2,
     "example": "Multi-Skilled Operative",
     "company": "Holcim",
-    "auto": true
-   },
-   {
-    "phrase": "uk team leader",
-    "jobs": 2,
-    "example": "UK Team Leader",
-    "company": "Mountain Warehouse",
     "auto": true
    },
    {
@@ -241,20 +263,6 @@
     "auto": true
    },
    {
-    "phrase": "park team leader",
-    "jobs": 1,
-    "example": "Park Team Leader",
-    "company": "Aramark",
-    "auto": true
-   },
-   {
-    "phrase": "chef assistant",
-    "jobs": 1,
-    "example": "Chef Assistant",
-    "company": "Aramark",
-    "auto": true
-   },
-   {
     "phrase": "assistant manager",
     "jobs": 28,
     "example": "Assistant Manager",
@@ -284,284 +292,284 @@
    },
    {
     "phrase": "sale manager",
-    "jobs": 12,
-    "example": "Sales Manager | Vigo Street Central London",
-    "company": "Reiss",
+    "jobs": 14,
+    "example": "Sales Manager",
+    "company": "Charles Hurst",
     "auto": false
    },
    {
-    "phrase": "care manager",
-    "jobs": 8,
-    "example": "Care Manager",
-    "company": "Home Instead",
+    "phrase": "growth marketing specialist",
+    "jobs": 11,
+    "example": "Growth Marketing Specialist",
+    "company": "Private Equity Insights",
     "auto": false
    },
    {
-    "phrase": "deputy manager",
-    "jobs": 8,
-    "example": "Deputy Manager",
-    "company": "CareTech Holdings",
+    "phrase": "digital marketing specialist",
+    "jobs": 10,
+    "example": "Digital Marketing Specialist",
+    "company": "Private Equity Insights",
     "auto": false
    },
    {
-    "phrase": "scheduling administrator",
-    "jobs": 7,
-    "example": "Scheduling Administrator",
-    "company": "Securitas",
+    "phrase": "go",
+    "jobs": 10,
+    "example": "Go-To-Market",
+    "company": "Private Equity Insights",
     "auto": false
    },
    {
-    "phrase": "assistant general manager",
-    "jobs": 5,
-    "example": "Assistant General Manager | Durham",
-    "company": "Blank Street",
+    "phrase": "cost negotiator",
+    "jobs": 9,
+    "example": "Costs Negotiator",
+    "company": "Davies Group",
     "auto": false
    },
    {
-    "phrase": "scheduler",
-    "jobs": 5,
-    "example": "Scheduler",
-    "company": "Home Instead",
+    "phrase": "institutional investor engagement",
+    "jobs": 9,
+    "example": "Institutional Investor Engagement",
+    "company": "Private Equity Insights",
     "auto": false
    },
    {
-    "phrase": "marketing associate",
-    "jobs": 5,
-    "example": "Marketing Associate",
-    "company": "Home Instead",
+    "phrase": "institutional investor engagement analyst",
+    "jobs": 9,
+    "example": "Institutional Investor Engagement Analyst",
+    "company": "Private Equity Insights",
     "auto": false
    },
    {
-    "phrase": "kitchen domestic",
-    "jobs": 5,
-    "example": "Kitchen Domestic",
-    "company": "Colten Care",
+    "phrase": "institutional investor engagement associate",
+    "jobs": 9,
+    "example": "Institutional Investor Engagement Associate",
+    "company": "Private Equity Insights",
     "auto": false
    },
    {
-    "phrase": "field service engineer",
-    "jobs": 5,
-    "example": "Field Service Engineer (West Sussex)",
-    "company": "InPost",
+    "phrase": "institutional investor engagement consultant",
+    "jobs": 9,
+    "example": "Institutional Investor Engagement Consultant",
+    "company": "Private Equity Insights",
     "auto": false
    },
    {
-    "phrase": "logistic responsible",
-    "jobs": 5,
-    "example": "Logistics Responsible - Swansea",
-    "company": "Jysk",
+    "phrase": "institutional investor engagement manager",
+    "jobs": 9,
+    "example": "Institutional Investor Engagement Manager",
+    "company": "Private Equity Insights",
     "auto": false
    },
    {
-    "phrase": "nursery manager",
-    "jobs": 5,
-    "example": "Nursery Manager",
-    "company": "St Georges Nursery",
+    "phrase": "institutional investor engagement specialist",
+    "jobs": 9,
+    "example": "Institutional Investor Engagement Specialist",
+    "company": "Private Equity Insights",
     "auto": false
    },
    {
-    "phrase": "travelling hca",
-    "jobs": 4,
-    "example": "Travelling HCAs - Multiple Locations",
-    "company": "Advantage Angels",
+    "phrase": "institutional investor relation",
+    "jobs": 9,
+    "example": "Institutional Investor Relations",
+    "company": "Private Equity Insights",
     "auto": false
    },
    {
-    "phrase": "area manager",
-    "jobs": 4,
-    "example": "Area Manager",
-    "company": "Aramark",
+    "phrase": "institutional investor relation analyst",
+    "jobs": 9,
+    "example": "Institutional Investor Relations Analyst",
+    "company": "Private Equity Insights",
     "auto": false
    },
    {
-    "phrase": "site agent",
-    "jobs": 4,
-    "example": "Site Agent -",
-    "company": "Joseph gallagher",
+    "phrase": "institutional investor relation associate",
+    "jobs": 9,
+    "example": "Institutional Investor Relations Associate",
+    "company": "Private Equity Insights",
     "auto": false
    },
    {
-    "phrase": "hotel staff",
-    "jobs": 4,
-    "example": "Hotel Staff",
-    "company": "Greene King",
+    "phrase": "institutional investor relation consultant",
+    "jobs": 9,
+    "example": "Institutional Investor Relations Consultant",
+    "company": "Private Equity Insights",
     "auto": false
    },
    {
-    "phrase": "team manager",
-    "jobs": 4,
-    "example": "Team Manager - Argos",
-    "company": "J Sainsbury",
+    "phrase": "institutional investor relation manager",
+    "jobs": 9,
+    "example": "Institutional Investor Relations Manager",
+    "company": "Private Equity Insights",
     "auto": false
    },
    {
-    "phrase": "english teacher",
-    "jobs": 3,
-    "example": "English Teacher",
-    "company": "CareTech Holdings",
+    "phrase": "institutional investor relation specialist",
+    "jobs": 9,
+    "example": "Institutional Investor Relations Specialist",
+    "company": "Private Equity Insights",
     "auto": false
    },
    {
-    "phrase": "senior administrator",
-    "jobs": 3,
-    "example": "Senior Administrator",
-    "company": "Colten Care",
+    "phrase": "investor development",
+    "jobs": 9,
+    "example": "Investor Development",
+    "company": "Private Equity Insights",
     "auto": false
    },
    {
-    "phrase": "nursery deputy manager",
-    "jobs": 3,
-    "example": "Nursery Deputy Manager",
-    "company": "Fennies Day Nurseries",
+    "phrase": "investor development analyst",
+    "jobs": 9,
+    "example": "Investor Development Analyst",
+    "company": "Private Equity Insights",
     "auto": false
    },
    {
-    "phrase": "loneliness companion",
-    "jobs": 3,
-    "example": "Loneliness Companion \u2013 Personal Care",
-    "company": "Guardian Angel Carers",
+    "phrase": "investor development associate",
+    "jobs": 9,
+    "example": "Investor Development Associate",
+    "company": "Private Equity Insights",
     "auto": false
    },
    {
-    "phrase": "mobile patrol officer",
-    "jobs": 3,
-    "example": "Mobile Patrol Officer",
-    "company": "Securitas",
+    "phrase": "investor development consultant",
+    "jobs": 9,
+    "example": "Investor Development Consultant",
+    "company": "Private Equity Insights",
     "auto": false
    },
    {
-    "phrase": "deputy nursery manager",
-    "jobs": 3,
-    "example": "Deputy Nursery Manager",
-    "company": "Storal Learning",
+    "phrase": "investor development manager",
+    "jobs": 9,
+    "example": "Investor Development Manager",
+    "company": "Private Equity Insights",
     "auto": false
    },
    {
-    "phrase": "operation manager",
-    "jobs": 2,
-    "example": "Operations Manager | London",
-    "company": "Blank Street",
+    "phrase": "investor development specialist",
+    "jobs": 9,
+    "example": "Investor Development Specialist",
+    "company": "Private Equity Insights",
     "auto": false
    },
    {
-    "phrase": "training manager",
-    "jobs": 2,
-    "example": "Training Manager",
-    "company": "Aramark",
+    "phrase": "investor engagement",
+    "jobs": 9,
+    "example": "Investor Engagement",
+    "company": "Private Equity Insights",
     "auto": false
    },
    {
-    "phrase": "group manager",
-    "jobs": 2,
-    "example": "Group Manager",
-    "company": "Aramark",
+    "phrase": "investor engagement analyst",
+    "jobs": 9,
+    "example": "Investor Engagement Analyst",
+    "company": "Private Equity Insights",
     "auto": false
    },
    {
-    "phrase": "conference and event lead",
-    "jobs": 2,
-    "example": "Conference & Events Lead",
-    "company": "Convene UK Holdings",
+    "phrase": "investor engagement associate",
+    "jobs": 9,
+    "example": "Investor Engagement Associate",
+    "company": "Private Equity Insights",
     "auto": false
    },
    {
-    "phrase": "female care assisstant",
-    "jobs": 2,
-    "example": "Female Care Assisstant",
-    "company": "Cera Care",
+    "phrase": "investor engagement consultant",
+    "jobs": 9,
+    "example": "Investor Engagement Consultant",
+    "company": "Private Equity Insights",
     "auto": false
    },
    {
-    "phrase": "service support officer",
-    "jobs": 2,
-    "example": "Service Support Officer",
-    "company": "Cera Care",
+    "phrase": "investor engagement manager",
+    "jobs": 9,
+    "example": "Investor Engagement Manager",
+    "company": "Private Equity Insights",
     "auto": false
    },
    {
-    "phrase": "regional operation manager",
-    "jobs": 2,
-    "example": "Regional Operations Manager",
-    "company": "Cera Care",
+    "phrase": "investor engagement specialist",
+    "jobs": 9,
+    "example": "Investor Engagement Specialist",
+    "company": "Private Equity Insights",
     "auto": false
    },
    {
-    "phrase": "rota coordinator",
-    "jobs": 2,
-    "example": "Rota Coordinator",
-    "company": "Cera Care",
+    "phrase": "investor recruitment",
+    "jobs": 9,
+    "example": "Investor Recruitment",
+    "company": "Private Equity Insights",
     "auto": false
    },
    {
-    "phrase": "business development coordinator",
-    "jobs": 2,
-    "example": "Business Development Coordinator (20 hours/week)",
-    "company": "GoodOaks Homecare",
+    "phrase": "investor recruitment analyst",
+    "jobs": 9,
+    "example": "Investor Recruitment Analyst",
+    "company": "Private Equity Insights",
     "auto": false
    },
    {
-    "phrase": "elderly care specialist",
-    "jobs": 2,
-    "example": "Elderly Care Specialist - Set Hours",
-    "company": "GoodOaks Homecare",
+    "phrase": "investor recruitment associate",
+    "jobs": 9,
+    "example": "Investor Recruitment Associate",
+    "company": "Private Equity Insights",
     "auto": false
    },
    {
-    "phrase": "third",
-    "jobs": 2,
-    "example": "Third in Charge",
-    "company": "Fennies Day Nurseries",
+    "phrase": "investor recruitment manager",
+    "jobs": 9,
+    "example": "Investor Recruitment Manager",
+    "company": "Private Equity Insights",
     "auto": false
    },
    {
-    "phrase": "female loneliness companion",
-    "jobs": 2,
-    "example": "Female Loneliness Companion",
-    "company": "Guardian Angel Carers",
+    "phrase": "investor recruitment specialist",
+    "jobs": 9,
+    "example": "Investor Recruitment Specialist",
+    "company": "Private Equity Insights",
     "auto": false
    },
    {
-    "phrase": "unit manager",
-    "jobs": 2,
-    "example": "Unit Manager",
-    "company": "Holcim",
+    "phrase": "investor relation",
+    "jobs": 9,
+    "example": "Investor Relations",
+    "company": "Private Equity Insights",
     "auto": false
    },
    {
-    "phrase": "payroll manager",
-    "jobs": 2,
-    "example": "Payroll Manager",
-    "company": "Holcim",
+    "phrase": "investor relation analyst",
+    "jobs": 9,
+    "example": "Investor Relations Analyst",
+    "company": "Private Equity Insights",
     "auto": false
    }
   ],
   "signals": {
    "ns": 300,
-   "pt": 1109,
-   "hr": 361,
+   "hr": 350,
+   "pt": 1106,
    "tmp": 35
   },
   "build": "ss6460bf0ecc"
  },
  "eligibility": {
-  "eligible": 2655,
-  "shortage_list": 248,
-  "unlikely": 5178,
+  "eligible": 2647,
+  "shortage_list": 48,
+  "unlikely": 5368,
   "removed_by_owner": 8,
   "unlabelled": 7180
  },
  "sources": {
-  "Ashby": 1902,
+  "Ashby": 1898,
   "BambooHR": 614,
   "Breezy": 233,
-  "Greenhouse": 3796,
+  "Greenhouse": 3793,
   "Lever": 544,
-  "Oracle": 602,
+  "Oracle": 614,
   "Personio": 93,
-  "Pinpoint": 1452,
+  "Pinpoint": 1443,
   "Recruitee": 215,
-  "SmartRecruiters": 3638,
-  "Teamtailor": 2054,
+  "SmartRecruiters": 3633,
+  "Teamtailor": 2045,
   "Workable": 6,
   "Workday": 120
  },
@@ -596,12 +604,12 @@
   "J Sainsbury Plc": {
    "sponsor": "J Sainsbury Plc",
    "boards": 1,
-   "jobs": 128
+   "jobs": 139
   },
   "JPMorgan Chase Bank": {
    "sponsor": "JPMorgan Chase Bank, National Association",
    "boards": 1,
-   "jobs": 474
+   "jobs": 475
   },
   "Kpler": {
    "sponsor": "Kpler Limited",
