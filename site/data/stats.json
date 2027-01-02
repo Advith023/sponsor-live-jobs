@@ -1,9 +1,9 @@
 {
- "generated": "2027-01-01T21:00:18.401648+00:00",
+ "generated": "2027-01-02T12:18:25.044028+00:00",
  "sponsors": 119819,
  "sponsors_checked": 119819,
- "boards": 2414,
- "jobs": 15249,
+ "boards": 2413,
+ "jobs": 15238,
  "companies": 1351,
  "held": {},
  "unreachable": [
@@ -42,7 +42,7 @@
  ],
  "quality": {
   "hidden_by_pay": 64,
-  "hidden_by_employer_profile": 408,
+  "hidden_by_employer_profile": 410,
   "review": [
    {
     "phrase": "team leader",
@@ -53,7 +53,7 @@
    },
    {
     "phrase": "kitchen team leader",
-    "jobs": 56,
+    "jobs": 57,
     "example": "Kitchen Team Leader",
     "company": "Greene King",
     "auto": true
@@ -122,6 +122,13 @@
     "auto": true
    },
    {
+    "phrase": "senior sale associate",
+    "jobs": 3,
+    "example": "Senior Sales Associate",
+    "company": "Reiss",
+    "auto": true
+   },
+   {
     "phrase": "luxury skincare advisor",
     "jobs": 3,
     "example": "Luxury Skincare Advisor",
@@ -182,13 +189,6 @@
     "jobs": 2,
     "example": "Multi-Skilled Operative",
     "company": "Holcim",
-    "auto": true
-   },
-   {
-    "phrase": "senior sale associate",
-    "jobs": 2,
-    "example": "Senior Sales Associate (FT & PT) | Bicester Village",
-    "company": "Reiss",
     "auto": true
    },
    {
@@ -277,7 +277,7 @@
    },
    {
     "phrase": "general manager",
-    "jobs": 18,
+    "jobs": 17,
     "example": "General Manager - The Wild Rabbit & Daylesford Cottages",
     "company": "Bamford Collection",
     "auto": false
@@ -536,32 +536,32 @@
    }
   ],
   "signals": {
-   "ns": 300,
-   "pt": 1106,
-   "hr": 350,
+   "ns": 307,
+   "hr": 349,
+   "pt": 1108,
    "tmp": 35
   },
   "build": "ss6460bf0ecc"
  },
  "eligibility": {
-  "eligible": 2648,
+  "eligible": 2646,
   "shortage_list": 48,
-  "unlikely": 5364,
+  "unlikely": 5369,
   "removed_by_owner": 8,
-  "unlabelled": 7181
+  "unlabelled": 7167
  },
  "sources": {
-  "Ashby": 1898,
+  "Ashby": 1897,
   "BambooHR": 614,
-  "Breezy": 233,
-  "Greenhouse": 3795,
+  "Breezy": 234,
+  "Greenhouse": 3792,
   "Lever": 544,
-  "Oracle": 609,
+  "Oracle": 608,
   "Personio": 93,
-  "Pinpoint": 1444,
-  "Recruitee": 215,
-  "SmartRecruiters": 3633,
-  "Teamtailor": 2045,
+  "Pinpoint": 1435,
+  "Recruitee": 221,
+  "SmartRecruiters": 3630,
+  "Teamtailor": 2044,
   "Workable": 6,
   "Workday": 120
  },
@@ -596,7 +596,7 @@
   "J Sainsbury Plc": {
    "sponsor": "J Sainsbury Plc",
    "boards": 1,
-   "jobs": 134
+   "jobs": 133
   },
   "JPMorgan Chase Bank": {
    "sponsor": "JPMorgan Chase Bank, National Association",
